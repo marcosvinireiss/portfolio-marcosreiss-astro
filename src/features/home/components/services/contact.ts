@@ -1,4 +1,4 @@
-// src/features/home/components/services/lib/contact.ts
+// src/features/home/components/services/contact.ts
 
 import { siteSettings } from "@/data/site-settings";
 

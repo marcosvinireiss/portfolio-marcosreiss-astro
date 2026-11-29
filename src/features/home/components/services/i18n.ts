@@ -1,4 +1,4 @@
-// src/features/home/components/services/data/services.ts
+// src/features/home/components/services/i18n.ts
 
 export type Lang = "pt" | "en";
 export type ServiceId = "systems" | "sites" | "apis";

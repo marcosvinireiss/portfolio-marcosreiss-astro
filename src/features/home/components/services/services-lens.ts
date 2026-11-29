@@ -1,4 +1,4 @@
-// src/features/home/components/services/scripts/services-lens.ts
+// src/features/home/components/services/services-lens.ts
 
 /**
  * Lente "ver por dentro".

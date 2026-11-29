@@ -7,7 +7,7 @@ import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import { getLangFromUrl } from "@/i18n/utils";
 
-import { buildContactLink } from "../services/lib/contact";
+import { buildContactLink } from "../services/contact";
 import { processCopy } from "./data/process";
 
 const lang = getLangFromUrl(Astro.url) === "en" ? "en" : "pt";

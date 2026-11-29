@@ -9,8 +9,8 @@ import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 
-import { servicesCopy } from "./data/services";
-import { buildContactLink } from "./lib/contact";
+import { servicesCopy } from "./i18n";
+import { buildContactLink } from "./contact";
 import {
   Piece1Inside,
   Piece1Outside,
@@ -194,5 +194,5 @@ const closingLink = buildContactLink(copy.closing.message);
 </section>
 
 <script>
-  import "./scripts/services-lens";
+  import "./services-lens";
 </script>
