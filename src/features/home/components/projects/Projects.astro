@@ -19,7 +19,8 @@ const labels = {
   pt: {
     title: "Problemas diferentes. Soluções que saíram do papel.",
     allProjects: "Explorar todos os projetos",
-    closing: "Cada negócio pede uma solução própria. Estes são alguns exemplos.",
+    closing:
+      "Cada negócio pede uma solução própria. Estes são alguns exemplos.",
   },
   en: {
     title: "Different problems. Solutions put into practice.",
@@ -40,24 +41,26 @@ const allProjectsHref = lang === "en" ? "/en/projects/" : "/projetos/";
   <Container size="wide">
     <header class="prj-section-header">
       <div>
-        <Eyebrow className="mb-6 text-primary-text">
-          {copy.eyebrow}
-        </Eyebrow>
+        <Eyebrow className="mb-6 text-primary-text">{copy.eyebrow}</Eyebrow>
 
         <h2 id="projects-title" class="prj-section-title">
           {labels.title}
         </h2>
       </div>
 
-      <p class="prj-section-description">
-        {copy.description}
-      </p>
+      <a class="prj-link" href={allProjectsHref}>
+        {labels.allProjects}
+        <span aria-hidden="true">↗</span>
+      </a>
     </header>
-
 
     <nav
       class="prj-progress"
-      aria-label={lang === "en" ? "Featured project navigation" : "Navegação dos projetos em destaque"}
+      aria-label={
+        lang === "en"
+          ? "Featured project navigation"
+          : "Navegação dos projetos em destaque"
+      }
       data-project-progress
     >
       <div class="prj-progress-track" aria-hidden="true">
@@ -65,35 +68,24 @@ const allProjectsHref = lang === "en" ? "/en/projects/" : "/projetos/";
       </div>
 
       <ol class="prj-progress-items">
-        {
-          chapters.map((chapter, index) => (
-            <li>
-              <a
-                href={`#project-${chapter.id}`}
-                data-project-nav={chapter.id}
-              >
-                <span class="prj-progress-number" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+        {chapters.map((chapter, index) => (
+          <li>
+            <a href={`#project-${chapter.id}`} data-project-nav={chapter.id}>
+              <span class="prj-progress-number" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
 
-                <span class="prj-progress-name">{chapter.title}</span>
-              </a>
-            </li>
-          ))
-        }
+              <span class="prj-progress-name">{chapter.title}</span>
+            </a>
+          </li>
+        ))}
       </ol>
     </nav>
 
     <div class="prj-chapters">
-      {
-        chapters.map((chapter) => (
-          <ProjectChapter
-            chapter={chapter}
-            lang={lang}
-            total={chapters.length}
-          />
-        ))
-      }
+      {chapters.map((chapter) => (
+        <ProjectChapter chapter={chapter} lang={lang} total={chapters.length} />
+      ))}
     </div>
 
     <footer class="prj-section-footer">

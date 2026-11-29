@@ -5,10 +5,10 @@
 ======================================== */
 
 .tm-section {
-  --tm-space: clamp(5rem, 8vw, 8rem);
   --tm-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  padding-block: var(--tm-space);
+  padding-top: 130px;
+  padding-bottom: 80px;
 }
 
 .tm-section [hidden] {

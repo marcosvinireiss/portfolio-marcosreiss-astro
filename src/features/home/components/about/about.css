@@ -5,12 +5,11 @@
 ======================================== */
 
 .about-section {
-  --about-space: clamp(5rem, 9vw, 8rem);
   --about-photo-width: 19rem;
   --about-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   position: relative;
-  padding-block: var(--about-space);
+  padding-top: 130px;
 }
 
 .about-header {

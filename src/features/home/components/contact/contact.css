@@ -1,10 +1,10 @@
 /* src/features/home/components/contact/contact.css */
 
 .contact-section {
-  --contact-space: clamp(5rem, 10vw, 9rem);
+  
 
   position: relative;
-  padding-block: var(--contact-space);
+  padding-top: 130px;
   border-top: 1px solid var(--border);
   background: var(--surface-elevated);
 }

@@ -1,10 +1,8 @@
 /* src/features/home/components/projects/styles/section.css */
 
 .prj-section {
-  --prj-space: clamp(5rem, 10vw, 9rem);
-
   position: relative;
-  padding-block: var(--prj-space);
+  padding-top: 130px;
 }
 
 .prj-section-header {
