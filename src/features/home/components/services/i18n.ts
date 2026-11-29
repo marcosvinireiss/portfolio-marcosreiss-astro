@@ -31,7 +31,6 @@ export type ServicesCopy = {
     showOutside: string;
     lensHint: string;
     lensLabel: string;
-
   };
   services: Service[];
   closing: {
@@ -74,7 +73,13 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           project: "Jardim di Berlim",
           text: "corretores, administração e investidores no mesmo sistema, com mapa de 171 lotes.",
         },
-        pricing: { type: "custom", text: "Conforme a complexidade" },
+        pricing: { type: "tiers", tiers: [
+          {
+            name: "Sistemas Web personalizados (conforme complexidade)",
+            time: "a partir de 30 dias",
+            price: "R$ 1500"
+          }
+        ] },
         cta: {
           label: "Conversar sobre sistemas",
           message:
@@ -199,7 +204,16 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
           project: "Jardim di Berlim",
           text: "brokers, admins and investors in the same system, with a map of 171 lots.",
         },
-        pricing: { type: "custom", text: "Depends on complexity" },
+        pricing: {
+          type: "tiers",
+          tiers: [
+            {
+              name: "Custom web systems (based on complexity)",
+              time: "from 30 days",
+              price: "R$ 1,500",
+            },
+          ],
+        },
         cta: {
           label: "Talk about systems",
           message:
