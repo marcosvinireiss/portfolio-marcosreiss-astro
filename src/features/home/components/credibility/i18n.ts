@@ -8,13 +8,13 @@ export type CredibilityItem = {
   proof: {
     project: string;
     launch: string; // YYYY-MM-DD
+    detailsLink: string;
     note?: string;
   };
   testimonial?: {
     quote: string;
     author: string;
     role: string;
-    mock?: boolean; // some do build de produção quando false/ausente
   };
 };
 
@@ -24,146 +24,140 @@ export type CredibilityCopy = {
   description: string;
   liveLabel: string; // "no ar há"
   daysUnit: string; // "dias"
-  metaProjects: string; // "projetos em destaque"
   metaDays: string; // "dias de operação acumulados"
   items: CredibilityItem[];
   ledgerTitle: string;
-  offlineNote: string;
   bridgeText: string;
   bridgeCta: string;
 };
-
-/** Projetos do relógio de produção (ordem cronológica). */
-export const ledgerProjects = [
-  { name: "Gestão Treinamento", launch: "2024-10-16" },
-  { name: "Midas", launch: "2025-07-15" },
-  { name: "Verto", launch: "2025-10-02" },
-  { name: "Jardim di Berlim", launch: "2025-12-24" },
-  { name: "Sindjusma", launch: "2026-03-30" },
-  { name: "Staff Control", launch: "2026-06-11", private: true },
-] as const;
 
 export const credibilityCopy: Record<Lang, CredibilityCopy> = {
   pt: {
     eyebrow: "Projetos reais · Desde 2024",
     title: "Experiência construída em projetos reais.",
     description:
-      "Atendi mais de 20 clientes desde 2024, e 10 desses projetos estão no ar hoje. Antes de contratar um desenvolvedor, quase todo mundo tem as mesmas dúvidas. Estas são elas, com o que já entreguei como resposta.",
+      "Não sabe o que esperar ao contratar um desenvolvedor? Baseado em mais de 30 atendimentos desde 2024, listei as principais dúvidas dos meus clientes mostrando exatamente o que já entreguei para resolvê-las.",
     liveLabel: "no ar há",
     daysUnit: "dias",
-    metaProjects: "projetos em destaque",
     metaDays: "dias de operação acumulados",
     items: [
       {
         question: "E se eu precisar de ajuda depois da entrega?",
         answer:
-          "Todo projeto tem 30 dias de suporte gratuito, direto no WhatsApp, e costumo responder em menos de meia hora. Na Gestão Treinamento, desenvolvi um painel simples, sob medida, para gerenciar professores, cursos e categorias. Treinei o uso depois da entrega e, até hoje, quando surge uma dúvida, ele me chama e eu resolvo. Se o cliente quiser continuidade, existe plano mensal ou proposta para melhorias pontuais.",
-        proof: { project: "Gestão Treinamento", launch: "2024-10-16" },
+          "Todo projeto tem 30 dias de suporte gratuito, direto no WhatsApp com resposta em menos de meia hora. Na Gestão Treinamento meu cliente já é mais idoso, desenvolvi um painel simples, sob medida, para gerenciar professores, cursos e categorias. Treinei o uso depois da entrega e, até hoje, quando surge uma dúvida, ele chama e eu resolvo. Se o você quiser continuidade, existe plano mensal de suporte ou proposta para melhorias pontuais.",
+        proof: {
+          project: "Gestão Treinamento",
+          launch: "2024-10-16",
+          detailsLink: "/projetos/gestão-treinamento",
+        },
       },
       {
         question: "Vou depender de um programador para qualquer mudança?",
         answer:
-          "No site do Sindjusma, a equipe do sindicato edita tudo, do menu ao rodapé, pelo próprio painel. Montei como um construtor de páginas porque o conteúdo muda toda semana e esperar por um programador não funciona. Depois da entrega, fiz reuniões para ensinar o uso, e hoje eles publicam cerca de 3 notícias por semana sozinhos.",
+          "De jeito nenhum. O site precisa trabalhar para a sua equipe, e não virar um gargalo. No Sindjusma, criei uma experiência de edição visual completa: do menu ao rodapé, eles criam novas páginas e reorganizam blocos como galerias e listas interativas sozinhos. Entreguei o projeto com treinamento prático e, hoje, a rotina de publicar 3 notícias por semana roda 100% dentro de casa.",
         proof: {
           project: "Sindjusma",
           launch: "2026-03-30",
-          note: "~3 notícias por semana",
+          detailsLink: "/projetos/sindjus-ma",
+          note: "+3 publicações semanais",
         },
         // MOCK: substituir pelo depoimento real e remover `mock`
         testimonial: {
           quote: "Depoimento do cliente a ser inserido.",
-          author: "Nome do cliente",
-          role: "Cargo, Organização",
-          mock: true,
+          author: "Cris",
+          role: "Diretor de publicidade, SINDJUS-MA",
         },
       },
       {
         question: "Ele entende o meu negócio ou só programa?",
         answer:
-          "No Jardim di Berlim, o sistema segue o jeito que a Appia Engenharia realmente vende: o administrador gera um link único, o corretor se cadastra e aguarda aprovação, reserva lotes e a gestão acompanha tudo com relatórios. Um mapa do loteamento mostra, entre 171 lotes, o que está livre, reservado ou vendido. A landing page seguiu o guia de estilo do marketing deles.",
+          "Meu trabalho é transformar o seu modelo de negócio em um processo digital fluido. Para a Appia Engenharia, criei um ecossistema de vendas sob medida para o Jardim di Berlim: a empresa aprova imobiliárias parceiras via link exclusivo, os corretores reservam lotes para seus leads e a equipe interna da Appia conduz o fechamento da venda com controle total. Tudo isso integrado a um mapa interativo que mostra em tempo real a disponibilidade dos 171 lotes e respeita fielmente o manual da marca.",
         proof: {
           project: "Jardim di Berlim",
           launch: "2025-12-24",
-          note: "171 lotes",
+          detailsLink: "/projetos/jardim-di-berlim",
+          note: "+20 lotes já vendidos",
         },
       },
       {
         question: "Vai entregar no prazo e dar resultado?",
         answer:
-          "Prefiro menos projetos, bem feitos. Reservo na agenda o tempo de cada um antes de fechar, então não assumo mais do que consigo entregar. A Midas recebeu um site institucional de alto padrão, que reflete sua identidade de tecnologia e negócio, dentro do prazo de 30 dias. O objetivo nunca é só entregar um site ou um sistema: é organizar processos, trazer clientes e ajudar a decidir melhor.",
+          "Não trabalho no volume, trabalho com agenda fechada por projeto. Só assumo o que consigo entregar com excelência, reservando tempo dedicado para cada cliente. Foi assim com a Midas: entregamos um site institucional de alto padrão, fiel ao posicionamento tecnológico da marca, rigorosamente dentro dos 30 dias combinados. Meu foco não é despachar código, mas entregar uma ferramenta pronta para atrair clientes e fortalecer seu negócio.",
         proof: {
           project: "Midas",
           launch: "2025-07-15",
-          note: "prazo de 30 dias cumprido",
+          detailsLink: "/projetos/midas-desenvolvimento",
+          note: "prazo, excelência e suporte",
         },
       },
     ],
     ledgerTitle: "Relógio de produção",
-    offlineNote:
-      "Alguns sites que entreguei saíram do ar quando o cliente decidiu não renovar a hospedagem. O trabalho foi entregue e funcionou.",
     bridgeText:
       "Tudo começa com uma conversa sobre o que você precisa mudar no seu negócio.",
-    bridgeCta: "Ver o que posso desenvolver",
+    bridgeCta: "Vamos conversar sobre a sua ideia?",
   },
 
   en: {
     eyebrow: "Real projects · Since 2024",
     title: "Experience built on real projects.",
     description:
-      "I've worked with 20+ clients since 2024, and 10 of those projects are live today. Before hiring a developer, almost everyone has the same doubts. Here they are, answered with what I've already delivered.",
+      "Not sure what to expect when hiring a developer? Based on 30+ client engagements since 2024, I’ve listed the questions clients ask most and shown exactly what I’ve delivered to answer them.",
     liveLabel: "live for",
     daysUnit: "days",
-    metaProjects: "featured projects",
-    metaDays: "days of operation combined",
+    metaDays: "days of operation",
     items: [
       {
         question: "What if I need help after delivery?",
         answer:
-          "Every project includes 30 days of free support, straight on WhatsApp, and I usually reply in under half an hour. At Gestão Treinamento I built a simple, tailor-made panel to manage teachers, courses and categories. I trained the client after delivery and, to this day, when a question comes up he messages me and I sort it out. If a client wants ongoing help, there is a monthly plan or a quote for one-off improvements.",
-        proof: { project: "Gestão Treinamento", launch: "2024-10-16" },
+          "Every project includes 30 days of free support, directly on WhatsApp, with replies in under half an hour. For Gestão Treinamento, whose client is older, I built a simple custom panel to manage teachers, courses and categories. I trained him after delivery, and whenever a question comes up, he messages me and I take care of it. For ongoing support, there’s a monthly plan or a quote for specific improvements.",
+        proof: {
+          project: "Gestão Treinamento",
+          launch: "2024-10-16",
+          detailsLink: "/projetos/gestão-treinamento",
+        },
       },
       {
         question: "Will I depend on a developer for every change?",
         answer:
-          "On the Sindjusma website, the union's team edits everything, from menu to footer, through their own panel. I built it as a page builder because the content changes every week and waiting for a developer doesn't work. After delivery I ran sessions to teach the team, and today they publish about 3 news posts a week on their own.",
+          "Not at all. The website should work for your team, not become a bottleneck. For Sindjusma, I built a complete visual editing experience: the team creates pages and rearranges blocks such as galleries and interactive lists, from menu to footer. I delivered the project with hands-on training, and today they publish three news stories a week entirely in-house.",
         proof: {
           project: "Sindjusma",
           launch: "2026-03-30",
+          detailsLink: "/projetos/sindjus-ma",
           note: "~3 posts per week",
         },
         testimonial: {
           quote: "Client testimonial to be added.",
-          author: "Client name",
-          role: "Role, Organization",
-          mock: true,
+          author: "Cris",
+          role: "Advertising Director, SINDJUS-MA",
         },
       },
       {
         question: "Does he understand my business, or just code?",
         answer:
-          "At Jardim di Berlim, the system follows how Appia Engenharia actually sells: the admin generates a unique link, the broker signs up and waits for approval, reserves lots, and management tracks everything with reports. A map of the development shows, across 171 lots, what is available, reserved or sold. The landing page followed their marketing style guide.",
+          "My work is to turn your business model into a smooth digital process. For Appia Engenharia, I built a custom sales ecosystem for Jardim di Berlim: the company approves partner real estate agencies through an exclusive link, brokers reserve lots for their leads, and Appia’s internal team manages each sale through closing. It all connects to an interactive map showing real-time availability across 171 lots, faithfully following the brand guidelines.",
         proof: {
           project: "Jardim di Berlim",
           launch: "2025-12-24",
-          note: "171 lots",
+          detailsLink: "/projetos/jardim-di-berlim",
+          note: "+20 lots sold",
         },
       },
       {
         question: "Will it be delivered on time, and will it work?",
         answer:
-          "I prefer fewer projects, done well. I block time in my schedule for each one before signing, so I don't take on more than I can deliver. Midas received a high-standard corporate website reflecting its technology and business identity, within the 30-day deadline. The goal is never just a website or a system: it is organizing processes, bringing in clients and supporting better decisions.",
+          "I don’t work at volume; I keep a dedicated schedule for each project. I only take on what I can deliver excellently, setting aside focused time for every client. For Midas, we delivered a high-quality corporate website that reflects the brand’s technology positioning, right within the agreed 30 days. My goal isn’t to rush out code, but to deliver a tool ready to attract clients and strengthen the business.",
         proof: {
           project: "Midas",
           launch: "2025-07-15",
-          note: "30-day deadline met",
+          detailsLink: "/projetos/midas-desenvolvimento",
+          note: "on time, quality and support",
         },
       },
     ],
     ledgerTitle: "Production clock",
-    offlineNote:
-      "Some sites I delivered went offline when the client chose not to renew hosting. The work was delivered and it worked.",
     bridgeText:
       "It all starts with a conversation about what you need to change in your business.",
-    bridgeCta: "See what I can build",
+    bridgeCta: "Shall we talk about your idea?",
   },
 };

@@ -21,12 +21,9 @@ function initCredibilityDays() {
     if (iso) el.textContent = nf.format(daysSince(iso));
   });
 
-  const total = Array.from(
-    root.querySelectorAll<HTMLElement>(".cr-ledger [data-days]"),
-  ).reduce((sum, el) => sum + daysSince(el.dataset.days ?? ""), 0);
-
   root.querySelectorAll<HTMLElement>("[data-days-total]").forEach((el) => {
-    el.textContent = nf.format(total);
+    const startDate = el.dataset.daysTotal;
+    if (startDate) el.textContent = nf.format(daysSince(startDate));
   });
 }
 
