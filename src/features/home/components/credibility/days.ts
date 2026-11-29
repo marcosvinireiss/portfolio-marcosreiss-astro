@@ -1,4 +1,4 @@
-// src/features/home/components/credibility/lib/days.ts
+// src/features/home/components/credibility/days.ts
 
 /** Dias corridos desde uma data ISO (YYYY-MM-DD), sem sofrer com fuso horário. */
 export function daysSince(iso: string, now: Date = new Date()): number {

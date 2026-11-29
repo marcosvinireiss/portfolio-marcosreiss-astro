@@ -1,4 +1,4 @@
-// src/features/home/components/credibility/scripts/credibility-days.ts
+// src/features/home/components/credibility/scripts.ts
 
 /**
  * Recalcula os "dias no ar" no navegador.
@@ -6,7 +6,7 @@
  * aqui eles são atualizados para o dia real da visita (sem animação de contagem).
  */
 
-import { daysSince } from "../lib/days";
+import { daysSince } from "./days";
 
 function initCredibilityDays() {
   const root = document.querySelector<HTMLElement>("[data-credibility]");

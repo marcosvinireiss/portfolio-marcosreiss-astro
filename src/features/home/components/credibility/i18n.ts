@@ -1,4 +1,4 @@
-// src/features/home/components/credibility/data/credibility.ts
+// src/features/home/components/credibility/i18n.ts
 
 export type Lang = "pt" | "en";
 

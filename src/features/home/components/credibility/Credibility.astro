@@ -8,8 +8,8 @@ import { getLangFromUrl } from "@/i18n/utils";
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 
-import { credibilityCopy, ledgerProjects } from "./data/credibility";
-import { daysSince } from "./lib/days";
+import { credibilityCopy, ledgerProjects } from "./i18n";
+import { daysSince } from "./days";
 
 const lang = getLangFromUrl(Astro.url) === "en" ? "en" : "pt";
 const copy = credibilityCopy[lang];
@@ -26,7 +26,7 @@ const total = String(copy.items.length).padStart(2, "0");
   data-credibility
   data-lang={lang}
   aria-labelledby="credibility-title"
-  class="cr relative pb-24 pt-(--cr-pt,8rem) lg:pb-32"
+  class="cr relative pt-6 lg:pt-24"
 >
   <Container
     size="wide"
@@ -51,12 +51,12 @@ const total = String(copy.items.length).padStart(2, "0");
         <span class="cr-dot" aria-hidden="true"></span>
         <span>
           <b class="font-semibold text-foreground">{ledgerProjects.length}</b>
-          {copy.metaProjects}
+          {" "}{copy.metaProjects}
         </span>
         <span aria-hidden="true">·</span>
         <span>
           <b class="font-semibold text-foreground tabular-nums" data-days-total>{nf.format(totalDays)}</b>
-          {copy.metaDays}
+          {" "}{copy.metaDays}
         </span>
       </p>
     </header>
@@ -104,9 +104,9 @@ const total = String(copy.items.length).padStart(2, "0");
                     <span class="cr-proof-name">{item.proof.project}</span>
                     <span aria-hidden="true">·</span>
                     <span>
-                      {copy.liveLabel}
+                      {copy.liveLabel}{" "}
                       <b class="tabular-nums" data-days={item.proof.launch}>{fmtDays(item.proof.launch)}</b>
-                      {copy.daysUnit}
+                      {" "}{copy.daysUnit}
                     </span>
                     {item.proof.note && (
                       <span class="cr-proof-note">{item.proof.note}</span>
@@ -146,7 +146,7 @@ const total = String(copy.items.length).padStart(2, "0");
               <span class="cr-ledger-name">{p.name}</span>
               <span class="cr-ledger-days">
                 <b data-days={p.launch}>{fmtDays(p.launch)}</b>
-                {copy.daysUnit}
+                {" "}{copy.daysUnit}
               </span>
             </li>
           ))}
@@ -172,5 +172,5 @@ const total = String(copy.items.length).padStart(2, "0");
 </section>
 
 <script>
-  import "./scripts/credibility-days";
+  import "./scripts";
 </script>
