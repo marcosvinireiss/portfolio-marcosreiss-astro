@@ -1,4 +1,4 @@
-// src/features/home/components/projects/lib/chapter.ts
+// src/features/home/components/projects/chapter.ts
 
 import type { CollectionEntry } from "astro:content";
 
@@ -8,7 +8,7 @@ import {
 } from "@/features/home/data/featured-projects";
 import { SHOWCASE_SLOTS, type ShowcaseVariant } from "@/utils/showcase";
 
-import type { Lang } from "../data/projects-section";
+import type { Lang } from "./i18n";
 
 type Project = CollectionEntry<"projects">;
 

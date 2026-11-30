@@ -8,8 +8,8 @@ import Eyebrow from "@/components/ui/Eyebrow.astro";
 import { getLangFromUrl } from "@/i18n/utils";
 
 import ProjectChapter from "./components/ProjectChapter.astro";
-import { projectsSectionCopy } from "./data/projects-section";
-import { getChapters } from "./lib/chapter";
+import { projectsSectionCopy } from "./i18n";
+import { getChapters } from "./chapter";
 
 const lang = getLangFromUrl(Astro.url) === "en" ? "en" : "pt";
 const copy = projectsSectionCopy[lang];
