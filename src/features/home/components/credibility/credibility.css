@@ -1,11 +1,7 @@
 /* src/features/home/components/credibility/credibility.css */
 
-/* ========================================
-   Estado padrão (sem suporte ou reduced-motion):
-   dúvida riscada + resposta visível. Nada fica escondido.
-======================================== */
-
-.cr-q-text {
+/* Question: default struck-through appearance when scroll animations are unavailable. */
+.credibility-question-text {
   color: var(--muted);
   background-image: linear-gradient(
     color-mix(in srgb, var(--foreground) 75%, transparent),
@@ -18,11 +14,8 @@
   box-decoration-break: clone;
 }
 
-.cr-wrap {
-  --cr-line: var(--border);
-}
-
-.cr-rail {
+/* Progress rail: vertical track and animated fill. */
+.credibility-rail {
   position: absolute;
   top: 0;
   bottom: 0;
@@ -31,98 +24,103 @@
   background: var(--border);
 }
 
-.cr-rail-fill {
+.credibility-rail-fill {
   position: absolute;
   inset: 0;
   background: var(--primary-text);
   transform-origin: top;
 }
 
-.cr-check path {
+/* Check icon: prepares the SVG path for the drawing animation. */
+.credibility-check path {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
 
-/* ========================================
-   Enhancement: animação ligada ao scroll
-   (CSS scroll-driven; sem JS)
-======================================== */
-
+/* Scroll-driven animations: enabled only when supported and motion is allowed. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .cr-wrap {
-      view-timeline: --cr-list block;
+    .credibility-list {
+      view-timeline: --credibility-list block;
     }
 
-    .cr-item {
-      view-timeline: --cr-item block;
+    .credibility-item {
+      view-timeline: --credibility-item block;
     }
 
-    /* 1) A dúvida é riscada */
-    .cr-q-text {
-      animation: cr-strike linear both;
-      animation-timeline: --cr-item;
+    /* Question: progressively reveals the strike-through. */
+    .credibility-question-text {
+      animation: credibility-strike linear both;
+      animation-timeline: --credibility-item;
       animation-range: cover 38% cover 52%;
     }
 
-    /* 2) A resposta entra */
-    .cr-a {
-      animation: cr-answer ease-out both;
-      animation-timeline: --cr-item;
+    /* Answer: fades in and moves upward as the item enters view. */
+    .credibility-answer {
+      animation: credibility-answer ease-out both;
+      animation-timeline: --credibility-item;
       animation-range: cover 50% cover 66%;
     }
 
-    /* 3) O check se desenha */
-    .cr-check path {
-      animation: cr-draw linear both;
-      animation-timeline: --cr-item;
+    /* Check icon: draws the SVG path progressively. */
+    .credibility-check path {
+      animation: credibility-draw linear both;
+      animation-timeline: --credibility-item;
       animation-range: cover 44% cover 54%;
     }
 
-    /* Trilho que preenche conforme a leitura */
-    .cr-rail-fill {
-      animation: cr-fill linear both;
-      animation-timeline: --cr-list;
+    /* Progress rail: fills according to the list's scroll position. */
+    .credibility-rail-fill {
+      animation: credibility-fill linear both;
+      animation-timeline: --credibility-list;
       animation-range: cover 18% cover 82%;
     }
   }
 }
 
-@keyframes cr-strike {
+/* Animates the question strike-through and text color. */
+@keyframes credibility-strike {
   from {
     color: var(--foreground);
     background-size: 0% 0.07em;
   }
+
   to {
     color: var(--muted);
     background-size: 100% 0.07em;
   }
 }
 
-@keyframes cr-answer {
+/* Reveals the answer with a vertical entrance. */
+@keyframes credibility-answer {
   from {
     opacity: 0;
     translate: 0 1.25rem;
   }
+
   to {
     opacity: 1;
     translate: 0 0;
   }
 }
 
-@keyframes cr-draw {
+/* Draws the check mark from its initial stroke offset. */
+@keyframes credibility-draw {
   from {
     stroke-dashoffset: 1;
   }
+
   to {
     stroke-dashoffset: 0;
   }
 }
 
-@keyframes cr-fill {
+/* Progressively fills the vertical rail from top to bottom. */
+@keyframes credibility-fill {
   from {
     transform: scaleY(0);
   }
+
   to {
     transform: scaleY(1);
   }
