@@ -1,10 +1,8 @@
-
 ---
-// Caminho: src/components/layout/Header.astro
+/* src/components/layout/Header.astro */
 
 import { siteSettings } from "@/data/site-settings";
 import type { Language } from "@/i18n/ui";
-import { useTranslations } from "@/i18n/utils";
 
 import Container from "../ui/Container.astro";
 import Button from "../ui/Button.astro";
@@ -17,21 +15,49 @@ interface Props {
 }
 
 const { lang = "pt-br", alternateUrl } = Astro.props;
-const t = useTranslations(lang);
 
 const isEnglish = lang === "en";
 const homePath = isEnglish ? "/en/" : "/";
 const isHome = Astro.url.pathname === homePath;
 
+const labels = isEnglish
+  ? {
+      home: "Home",
+      projects: "Projects",
+      about: "About me",
+      contact: "Contact",
+      questions: "Questions",
+      talk: "Let's talk",
+      switchLanguage: "Switch to Portuguese",
+      navigation: "Main navigation",
+      mobileNavigation: "Mobile navigation",
+      openNavigation: "Open navigation",
+    }
+  : {
+      home: "Início",
+      projects: "Projetos",
+      about: "Sobre mim",
+      contact: "Contato",
+      questions: "Dúvidas",
+      talk: "Vamos conversar",
+      switchLanguage: "Mudar para inglês",
+      navigation: "Navegação principal",
+      mobileNavigation: "Navegação móvel",
+      openNavigation: "Abrir navegação",
+    };
+
 const navigation = [
-  { label: t.nav.home, href: `${homePath}#inicio` },
-  { label: t.nav.projects, href: `${homePath}#projetos` },
-  { label: t.nav.about, href: `${homePath}#sobre` },
-  { label: t.nav.contact, href: `${homePath}#contato` },
-].map((item) => ({
-  ...item,
-  href: isHome ? item.href.replace(homePath, "") : item.href,
-}));
+  { label: labels.home, href: `${homePath}#inicio` },
+  { label: labels.projects, href: `${homePath}#projetos` },
+  { label: labels.about, href: `${homePath}#sobre` },
+  { label: labels.contact, href: `${homePath}#contato` },
+  { label: labels.questions, href: `${homePath}#duvidas` },
+]
+  .filter((item) => item.label)
+  .map((item) => ({
+    ...item,
+    href: isHome ? item.href.replace(homePath, "") : item.href,
+  }));
 
 const languageUrl = alternateUrl ?? (isEnglish ? "/" : "/en/");
 
@@ -44,54 +70,72 @@ const logoLight = siteSettings.branding.logoLight;
 const logoDark = siteSettings.branding.logoDark;
 ---
 
-<header class="sticky top-0 z-50 border-b border-border bg-background">
+<header
+  class:list={["sticky top-0 z-50", "border-b border-border bg-background"]}
+>
   <Container className="flex min-h-19 items-center justify-between gap-4">
     <a
       href={homePath}
-      class="inline-flex shrink-0 items-center gap-2.5"
       aria-label="Marcos Reis - Home"
+      class:list={["inline-flex shrink-0 items-center gap-2.5"]}
     >
       {logoLight && logoDark ? (
-        <span class="site-logo">
+        <span class:list={["inline-flex items-center"]}>
           <img
             src={logoLight}
             alt="Marcos Reis"
-            class="site-logo-light"
+            class:list={[
+              "block h-9 w-auto object-contain",
+              "[html.dark_&]:hidden",
+            ]}
           />
 
           <img
             src={logoDark}
             alt="Marcos Reis"
-            class="site-logo-dark"
+            class:list={[
+              "hidden h-9 w-auto object-contain",
+              "[html.dark_&]:block",
+            ]}
           />
         </span>
       ) : (
-        <span class="font-bold text-primary-text">
+        <span class:list={["font-bold text-primary-text"]}>
           marcosvinireiss
         </span>
       )}
     </a>
 
     <nav
-      class="hidden items-center gap-8 md:flex"
-      aria-label={isEnglish ? "Main navigation" : "Navegação principal"}
+      aria-label={labels.navigation}
+      class:list={["hidden items-center gap-8", "md:flex"]}
     >
       {navigation.map((item) => (
         <a
           href={item.href}
-          class="text-sm font-medium text-muted transition-colors hover:text-primary-text"
+          class:list={[
+            "text-sm font-medium text-muted",
+            "transition-colors duration-180",
+            "hover:text-primary-text",
+            "focus-visible:text-primary-text",
+          ]}
         >
           {item.label}
         </a>
       ))}
     </nav>
 
-    <div class="flex shrink-0 items-center gap-3">
+    <div class:list={["flex shrink-0 items-center gap-3"]}>
       <a
         href={languageUrl}
-        class="text-xs font-semibold text-muted transition-colors hover:text-primary-text"
-        aria-label={t.nav.switchLanguage}
-        title={t.nav.switchLanguage}
+        aria-label={labels.switchLanguage}
+        title={labels.switchLanguage}
+        class:list={[
+          "text-xs font-semibold text-muted",
+          "transition-colors duration-180",
+          "hover:text-primary-text",
+          "focus-visible:text-primary-text",
+        ]}
       >
         {isEnglish ? "PT" : "EN"}
       </a>
@@ -104,24 +148,48 @@ const logoDark = siteSettings.branding.logoDark;
           external
           className="hidden min-w-45 px-4! py-3! text-xs sm:inline-flex"
         >
-        {t.nav.talk} <ArrowUpRight className="h-5 w-5"  />
+          {labels.talk}
+          <ArrowUpRight className="h-5 w-5" />
         </Button>
       )}
 
-      <details class="group relative md:hidden">
+      <details class:list={["group relative", "md:hidden"]}>
         <summary
-          class="grid size-10 cursor-pointer list-none place-items-center border border-border text-foreground marker:hidden"
-          aria-label={isEnglish ? "Open navigation" : "Abrir navegação"}
+          aria-label={labels.openNavigation}
+          class:list={[
+            "grid size-10 cursor-pointer list-none",
+            "place-items-center border border-border",
+            "text-foreground marker:hidden",
+            "[&::-webkit-details-marker]:hidden",
+          ]}
         >
-          <span class="font-mono text-xl group-open:hidden">☰</span>
-          <span class="hidden font-mono text-xl group-open:inline">×</span>
+          <span class:list={["font-mono text-xl", "group-open:hidden"]}>
+            ☰
+          </span>
+
+          <span class:list={["hidden font-mono text-xl", "group-open:inline"]}>
+            ×
+          </span>
         </summary>
 
-        <nav class="absolute right-0 top-14 flex min-w-56 flex-col border border-border bg-background p-3 shadow-lg">
+        <nav
+          aria-label={labels.mobileNavigation}
+          class:list={[
+            "absolute right-0 top-14 flex min-w-56",
+            "flex-col border border-border",
+            "bg-background p-3 shadow-lg",
+          ]}
+        >
           {navigation.map((item) => (
             <a
               href={item.href}
-              class="px-3 py-3 text-sm font-medium text-muted transition-colors hover:bg-primary-soft hover:text-primary-text"
+              class:list={[
+                "px-3 py-3 text-sm font-medium",
+                "text-muted transition-colors duration-180",
+                "hover:bg-primary-soft hover:text-primary-text",
+                "focus-visible:bg-primary-soft",
+                "focus-visible:text-primary-text",
+              ]}
             >
               {item.label}
             </a>
@@ -132,9 +200,14 @@ const logoDark = siteSettings.branding.logoDark;
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="mt-2 bg-primary px-3 py-3 text-sm font-semibold text-on-primary"
+              class:list={[
+                "mt-2 bg-primary px-3 py-3",
+                "text-sm font-semibold text-on-primary",
+                "transition-colors duration-180",
+                "hover:bg-primary-hover",
+              ]}
             >
-              {t.nav.talk} ↗
+              {labels.talk} ↗
             </a>
           )}
         </nav>
@@ -142,31 +215,3 @@ const logoDark = siteSettings.branding.logoDark;
     </div>
   </Container>
 </header>
-
-<style>
-  .site-logo {
-    position: relative;
-    display: block;
-    width: auto;
-    height: 36px;
-  }
-
-  .site-logo img {
-    display: block;
-    width: auto;
-    height: 36px;
-    object-fit: contain;
-  }
-
-  .site-logo-dark {
-    display: none !important;
-  }
-
-  :global(html.dark) .site-logo-light {
-    display: none !important;
-  }
-
-  :global(html.dark) .site-logo-dark {
-    display: block !important;
-  }
-</style>
