@@ -1,7 +1,5 @@
 ---
-// src/features/home/components/contact/Contact.astro
-
-import "./contact.css";
+/* src/features/home/components/contact/Contact.astro */
 
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
@@ -60,78 +58,165 @@ const emailHref = email
 const primaryHref = whatsappHref ?? emailHref;
 ---
 
-{
-  primaryHref && (
-    <section
-      id="contato"
-      class="contact-section"
-      aria-labelledby="contact-title"
-      data-contact-section
-    >
-      <Container size="wide">
-        <div class="contact-content">
-          <Eyebrow className="mb-7 text-primary-text">
-            {copy.eyebrow}
-          </Eyebrow>
+{primaryHref && (
+  <section
+    id="contato"
+    aria-labelledby="contact-title"
+    data-contact-section
+    class:list={[
+      "relative border-t border-border",
+      "pt-32.5 bg-surface-elevated",
+    ]}
+  >
+    <Container size="wide">
+      <div class:list={["max-w-260"]}>
+        <Eyebrow className="mb-7 text-primary-text">{copy.eyebrow}</Eyebrow>
 
-          <h2 id="contact-title" class="contact-title">
-            {copy.title}
-          </h2>
+        <h2
+          id="contact-title"
+          class:list={[
+            "m-0 max-w-[18ch] text-foreground",
+            "font-heading",
+            "text-[clamp(2.6rem,6.5vw,6rem)]",
+            "font-medium leading-[1.04] tracking-[-0.06em]",
+          ]}
+        >
+          {copy.title}
+        </h2>
 
-          <p class="contact-description">{copy.description}</p>
+        <p
+          class:list={[
+            "mt-7 mb-0 max-w-[45ch]",
+            "text-muted",
+            "text-[clamp(1rem,1.5vw,1.2rem)]",
+            "leading-[1.8]",
+          ]}
+        >
+          {copy.description}
+        </p>
 
-          <div class="contact-actions">
-            <a
-              class="contact-primary"
-              href={primaryHref}
-              target={whatsappHref ? "_blank" : undefined}
-              rel={whatsappHref ? "noopener noreferrer" : undefined}
+        <div class:list={["mt-10 flex flex-col items-start gap-4"]}>
+          <a
+            href={primaryHref}
+            target={whatsappHref ? "_blank" : undefined}
+            rel={whatsappHref ? "noopener noreferrer" : undefined}
+            class:list={[
+              "group inline-flex min-h-14 items-center justify-between",
+              "gap-8 border border-accent",
+              "bg-accent px-[1.4rem] py-4",
+              "text-[0.95rem] font-semibold leading-normal",
+              "text-on-accent no-underline",
+              "transition-colors duration-180",
+              "hover:border-accent-hover hover:bg-accent-hover",
+              "focus-visible:outline-2 focus-visible:outline-offset-4",
+              "focus-visible:outline-accent",
+              "max-[639px]:w-full",
+              "motion-reduce:transition-none",
+            ]}
+          >
+            {whatsappHref ? copy.whatsapp : copy.email}
+
+            <span
+              aria-hidden="true"
+              class:list={[
+                "text-xl",
+                "transition-transform duration-180 ease-out",
+                "group-hover:translate-x-0.75",
+                "group-hover:-translate-y-0.75",
+                "group-focus-visible:translate-x-0.75",
+                "group-focus-visible:-translate-y-0.75",
+                "motion-reduce:transition-none",
+              ]}
             >
-              {whatsappHref ? copy.whatsapp : copy.email}
-              <span aria-hidden="true">↗</span>
-            </a>
+              ↗
+            </span>
+          </a>
 
-            <p class="contact-note">{copy.note}</p>
-          </div>
-
-          {email && (
-            <div class="contact-email-block">
-              <p class="contact-email-label">
-                {whatsappHref ? copy.emailAlternative : copy.email}
-              </p>
-
-              <div class="contact-email-row">
-                <a class="contact-email" href={emailHref}>
-                  {email}
-                  <span aria-hidden="true">↗</span>
-                </a>
-
-                <button
-                  type="button"
-                  class="contact-copy"
-                  data-copy-email={email}
-                  data-label-default={copy.copy}
-                  data-label-success={copy.copied}
-                  data-label-error={copy.copyError}
-                  hidden
-                >
-                  {copy.copy}
-                </button>
-              </div>
-
-              <p
-                class="contact-status"
-                role="status"
-                aria-atomic="true"
-                data-copy-status
-              />
-            </div>
-          )}
+          <p
+            class:list={[
+              "m-0 text-muted",
+              "font-(family-name:--font-code)",
+              "text-[0.7rem] leading-[1.7]",
+            ]}
+          >
+            {copy.note}
+          </p>
         </div>
-      </Container>
-    </section>
-  )
-}
+
+        {email && (
+          <div class:list={["mt-[clamp(2.5rem,5vw,4rem)]"]}>
+            <p class:list={["mb-2 mt-0 text-[0.85rem]", "text-muted"]}>
+              {whatsappHref ? copy.emailAlternative : copy.email}
+            </p>
+
+            <div
+              class:list={["flex flex-wrap items-center", "gap-x-6 gap-y-2"]}
+            >
+              <a
+                href={emailHref}
+                class:list={[
+                  "inline-flex min-w-0 items-baseline gap-2.5",
+                  "py-2 text-foreground",
+                  "font-heading",
+                  "text-[clamp(1rem,2vw,1.6rem)]",
+                  "leading-normal tracking-tight",
+                  "break-all underline decoration-border-strong",
+                  "underline-offset-[0.3em]",
+                  "hover:text-primary-text",
+                  "focus-visible:outline-2 focus-visible:outline-offset-4",
+                  "focus-visible:outline-primary-text",
+                ]}
+              >
+                {email}
+
+                <span
+                  aria-hidden="true"
+                  class:list={["shrink-0 text-primary-text"]}
+                >
+                  ↗
+                </span>
+              </a>
+
+              <button
+                type="button"
+                data-copy-email={email}
+                data-label-default={copy.copy}
+                data-label-success={copy.copied}
+                data-label-error={copy.copyError}
+                hidden
+                class:list={[
+                  "inline-flex min-h-11 items-center",
+                  "border-0 bg-transparent py-2",
+                  "font-(family-name:--font-code)",
+                  "text-[0.7rem] text-primary-text",
+                  "underline underline-offset-[0.3em]",
+                  "hover:text-foreground",
+                  "focus-visible:outline-2 focus-visible:outline-offset-4",
+                  "focus-visible:outline-primary-text",
+                  "disabled:cursor-wait disabled:opacity-50",
+                  "[[hidden]]:hidden!",
+                ]}
+              >
+                {copy.copy}
+              </button>
+            </div>
+
+            <p
+              role="status"
+              aria-atomic="true"
+              data-copy-status
+              class:list={[
+                "mt-2 mb-0 min-h-[1.5em]",
+                "text-[0.8rem] leading-normal",
+                "text-muted",
+              ]}
+            />
+          </div>
+        )}
+      </div>
+    </Container>
+  </section>
+)}
 
 <script>
   function initContactCopy() {
