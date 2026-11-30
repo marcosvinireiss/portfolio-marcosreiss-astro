@@ -1,4 +1,4 @@
-// src/features/home/components/about/data/about.ts
+// src/features/home/components/about/i18n.ts
 
 export type Lang = "pt" | "en";
 

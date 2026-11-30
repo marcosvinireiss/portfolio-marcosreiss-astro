@@ -9,7 +9,7 @@ import Eyebrow from "@/components/ui/Eyebrow.astro";
 import { siteSettings } from "@/data/site-settings";
 import { getLangFromUrl } from "@/i18n/utils";
 
-import { aboutCopy } from "./about";
+import { aboutCopy } from "./i18n";
 
 const lang = getLangFromUrl(Astro.url) === "en" ? "en" : "pt";
 const copy = aboutCopy[lang];
