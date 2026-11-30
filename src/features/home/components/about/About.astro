@@ -1,7 +1,5 @@
 ---
-// src/features/home/components/about/About.astro
-
-import "./about.css";
+/* src/features/home/components/about/About.astro */
 
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
@@ -16,25 +14,15 @@ const copy = aboutCopy[lang];
 
 const { personal, contact } = siteSettings;
 
-/* Fotografia em public/uploads, sem criar um segundo fluxo de imagens. */
 const portrait = {
   src: "/uploads/marcos-reis-about.png",
   position: "50% 35%",
 };
 
 const professionalLinks = [
-  {
-    label: "GitHub",
-    href: contact.social.github,
-  },
-  {
-    label: "LinkedIn",
-    href: contact.social.linkedin,
-  },
-  {
-    label: copy.resume,
-    href: contact.resumeUrl,
-  },
+  { label: "GitHub", href: contact.social.github },
+  { label: "LinkedIn", href: contact.social.linkedin },
+  { label: copy.resume, href: contact.resumeUrl },
 ].filter(
   (link): link is { label: string; href: string } =>
     typeof link.href === "string" && link.href.trim().length > 0,
@@ -43,28 +31,71 @@ const professionalLinks = [
 
 <section
   id="sobre"
-  class="about-section"
+  class:list={["relative pt-32.5"]}
   aria-labelledby="about-title"
 >
   <Container size="wide">
-    <header class="about-header">
-      <Eyebrow className="mb-6 text-primary-text">
-        {copy.eyebrow}
-      </Eyebrow>
+    <header class:list={["mb-[clamp(2.5rem,5vw,4rem)]"]}>
+      <Eyebrow className="mb-6 text-primary-text">{copy.eyebrow}</Eyebrow>
 
-      <h2 id="about-title" class="about-title">
+      <h2
+        id="about-title"
+        class:list={[
+          "m-0 text-foreground",
+          "font-heading",
+          "text-[clamp(2.75rem,6vw,5.5rem)]",
+          "font-medium leading-none tracking-[-0.06em]",
+        ]}
+      >
         {copy.title}
       </h2>
     </header>
 
-    <div class="about-letter">
-      <div class="about-opening">
-        <p class="about-introduction">{copy.introduction}</p>
-        <p>{copy.story}</p>
+    <div
+      class:list={[
+        "grid max-w-272 gap-10",
+        "[grid-template-areas:'opening''portrait''continuation''signature']",
+        "min-[900px]:grid-cols-[minmax(0,1fr)_minmax(15rem,19rem)]",
+        "min-[900px]:[grid-template-areas:'opening_portrait''continuation_portrait''signature_signature']",
+        "min-[900px]:items-start min-[900px]:gap-x-[clamp(3rem,6vw,6rem)]",
+        "min-[900px]:gap-y-8",
+      ]}
+    >
+      <div class:list={["[grid-area:opening] min-w-0"]}>
+        <p
+          class:list={[
+            "m-0 max-w-[58ch] text-foreground",
+            "text-[clamp(1.1rem,1.6vw,1.3rem)]",
+            "leading-[1.75]",
+          ]}
+        >
+          {copy.introduction}
+        </p>
+
+        <p
+          class:list={[
+            "mt-6 m-0 max-w-[58ch] text-muted",
+            "text-base leading-[1.9]",
+          ]}
+        >
+          {copy.story}
+        </p>
       </div>
 
-      <figure class="about-portrait">
-        <div class="about-portrait-frame">
+      <figure
+        class:list={[
+          "m-0 w-full max-w-76 justify-self-center",
+          "[grid-area:portrait] self-start",
+          "min-[900px]:max-w-none min-[900px]:justify-self-end",
+          "min-[900px]:mt-[0.35rem]",
+        ]}
+      >
+        <div
+          class:list={[
+            "aspect-9/16 overflow-hidden",
+            "bg-surface-elevated",
+          ]}
+        >
           <img
             src={portrait.src}
             alt={copy.photoAlt}
@@ -73,58 +104,174 @@ const professionalLinks = [
             loading="lazy"
             decoding="async"
             style={`object-position: ${portrait.position};`}
+            class:list={["block h-full w-full", "aspect-9/16 object-cover"]}
           />
         </div>
 
-        <figcaption>
-          <span class="about-caption-line" aria-hidden="true"></span>
+        <figcaption
+          class:list={[
+            "mt-[0.85rem] flex items-center gap-[0.7rem]",
+            "text-muted",
+            "font-(family-name:--font-code)",
+            "text-[0.65rem] leading-[1.6] tracking-[0.04em]",
+          ]}
+        >
+          <span
+            aria-hidden="true"
+            class:list={["h-px w-7 shrink-0", "bg-border-strong"]}
+          />
           {copy.photoCaption}
         </figcaption>
       </figure>
 
-      <div class="about-continuation">
-        <p class="about-perspective">{copy.perspective}</p>
+      <div class:list={["min-w-0 [grid-area:continuation]"]}>
+        <p
+          class:list={[
+            "mb-7 mt-0 max-w-[24ch]",
+            "text-primary-text",
+            "font-heading",
+            "text-[clamp(1.65rem,2.8vw,2.5rem)]",
+            "font-medium leading-[1.2] tracking-[-0.04em]",
+          ]}
+        >
+          {copy.perspective}
+        </p>
 
-        <p>{copy.continuity}</p>
+        <p
+          class:list={[
+            "m-0 max-w-[58ch] text-muted",
+            "text-base leading-[1.9]",
+          ]}
+        >
+          {copy.continuity}
+        </p>
 
-        <p class="about-personal">{copy.personal}</p>
+        <p
+          class:list={[
+            "mt-7 mb-0 max-w-[58ch]",
+            "text-base leading-[1.9] text-muted",
+          ]}
+        >
+          {copy.personal}
+        </p>
       </div>
 
-      <footer class="about-signature">
-        <div class="about-signature-name">
-          <span class="about-signature-line" aria-hidden="true"></span>
+      <footer
+        class:list={[
+          "border-t border-border pt-7",
+          "[grid-area:signature]",
+          "min-[900px]:mt-2",
+          "min-[900px]:grid min-[900px]:grid-cols-2",
+          "min-[900px]:items-start min-[900px]:gap-x-12",
+          "min-[900px]:gap-y-6",
+        ]}
+      >
+        <div class:list={["flex items-start gap-[0.85rem]"]}>
+          <span
+            aria-hidden="true"
+            class:list={[
+              "mt-[0.65rem] h-0.5 w-6 shrink-0",
+              "bg-primary-text",
+            ]}
+          />
 
           <div>
-            <p class="about-name">{personal.professionalName}</p>
-            <p class="about-role">{copy.signatureRole}</p>
+            <p
+              class:list={[
+                "m-0 text-foreground",
+                "font-heading",
+                "text-xl font-medium leading-[1.4]",
+                "tracking-tight",
+              ]}
+            >
+              {personal.professionalName}
+            </p>
+
+            <p
+              class:list={[
+                "mt-[0.35rem] mb-0",
+                "font-(family-name:--font-code)",
+                "text-[0.7rem] leading-[1.6]",
+                "text-muted",
+              ]}
+            >
+              {copy.signatureRole}
+            </p>
           </div>
         </div>
 
-        <p class="about-education">
-          <span>{copy.educationLabel}</span>
+        <p
+          class:list={[
+            "mt-6 mb-0 max-w-[48ch]",
+            "text-[0.85rem] leading-[1.7]",
+            "text-muted",
+            "min-[900px]:mt-0 min-[900px]:justify-self-end",
+          ]}
+        >
+          <span
+            class:list={[
+              "mb-[0.3rem] block",
+              "font-(family-name:--font-code)",
+              "text-[0.65rem] uppercase tracking-wider",
+              "text-foreground",
+            ]}
+          >
+            {copy.educationLabel}
+          </span>
           {copy.education}
         </p>
 
-        {
-          professionalLinks.length > 0 && (
-            <nav class="about-links" aria-label={copy.linksLabel}>
-              <ul>
-                {professionalLinks.map((link) => (
-                  <li>
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+        {professionalLinks.length > 0 && (
+          <nav
+            aria-label={copy.linksLabel}
+            class:list={["mt-6", "min-[900px]:col-span-full min-[900px]:mt-0"]}
+          >
+            <ul
+              class:list={[
+                "m-0 flex list-none flex-wrap",
+                "gap-x-7 gap-y-3 p-0",
+              ]}
+            >
+              {professionalLinks.map((link) => (
+                <li class:list={["list-none"]}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class:list={[
+                      "group inline-flex min-h-11 items-center gap-[0.45rem]",
+                      "text-[0.9rem] font-medium",
+                      "text-foreground",
+                      "underline decoration-border-strong",
+                      "underline-offset-[0.4em]",
+                      "transition-colors duration-180",
+                      "hover:text-primary-text",
+                      "hover:decoration-primary-text",
+                      "focus-visible:text-primary-text",
+                      "focus-visible:decoration-primary-text",
+                      "motion-reduce:transition-none",
+                    ]}
+                  >
+                    {link.label}
+
+                    <span
+                      aria-hidden="true"
+                      class:list={[
+                        "inline-block text-primary-text",
+                        "transition-transform duration-200 ease-out",
+                        "group-hover:translate-x-0.5",
+                        "group-hover:-translate-y-0.5",
+                        "motion-reduce:transition-none",
+                      ]}
                     >
-                      {link.label}
-                      <span aria-hidden="true">↗</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          )
-        }
+                      ↗
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </footer>
     </div>
   </Container>
