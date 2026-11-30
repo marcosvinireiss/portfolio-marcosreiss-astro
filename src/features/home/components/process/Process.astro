@@ -1,5 +1,5 @@
 ---
-// src/features/home/components/process/Process.astro
+/* src/features/home/components/process/Process.astro */
 
 import "./process.css";
 
@@ -18,135 +18,358 @@ const initialId = "system";
 
 <section
   id="processo"
-  class="process-section"
-  aria-labelledby="process-title"
   data-process
+  aria-labelledby="process-title"
+  class:list={["pt-32.5"]}
 >
   <Container size="wide">
-    <header class="process-header">
+    <header
+      class:list={[
+        "grid gap-6",
+        "lg:grid-cols-[minmax(0,1.4fr)_minmax(0,.7fr)]",
+        "lg:items-end lg:gap-16",
+      ]}
+    >
       <div>
-        <Eyebrow className="mb-6 text-primary-text">
-          {copy.eyebrow}
-        </Eyebrow>
+        <Eyebrow className="mb-6 text-primary-text">{copy.eyebrow}</Eyebrow>
 
-        <h2 id="process-title" class="process-title">
+        <h2
+          id="process-title"
+          class:list={[
+            "m-0 max-w-[21ch] font-heading",
+            "text-[clamp(2rem,4vw,3.5rem)]",
+            "font-semibold leading-[1.08] tracking-tighter",
+            "text-foreground",
+          ]}
+        >
           {copy.title}
         </h2>
       </div>
 
-      <p class="process-description">{copy.description}</p>
+      <p
+        class:list={[
+          "m-0 max-w-[35ch] text-base",
+          "leading-[1.8] text-muted",
+          "lg:text-lg",
+        ]}
+      >
+        {copy.description}
+      </p>
     </header>
 
-    <div class="process-conversation">
-      <span class="process-conversation-mark" aria-hidden="true">↗</span>
+    <!-- Introductory conversation -->
+    <div
+      class:list={[
+        "mt-10 flex max-w-216 items-start gap-5",
+        "border-l-2 border-primary-text pl-5",
+      ]}
+    >
+      <span
+        class:list={["text-2xl leading-none text-primary-text"]}
+        aria-hidden="true"
+      >
+        ↗
+      </span>
 
       <div>
-        <h3>{copy.conversation.title}</h3>
-        <p>{copy.conversation.description}</p>
+        <h3
+          class:list={[
+            "mb-[.65rem] mt-0 font-heading",
+            "text-[1.15rem] font-medium leading-[1.4]",
+            "text-foreground",
+          ]}
+        >
+          {copy.conversation.title}
+        </h3>
+
+        <p
+          class:list={[
+            "m-0 max-w-[70ch] text-[.95rem]",
+            "leading-[1.8] text-muted",
+          ]}
+        >
+          {copy.conversation.description}
+        </p>
       </div>
     </div>
 
+    <!-- Interactive project type selector -->
     <div
-      class="process-tabs"
+      class:list={[
+        "mt-12 flex w-fit max-w-full gap-1",
+        "overflow-x-auto border border-border-strong",
+        "bg-surface p-[.3rem]",
+      ]}
       data-process-tabs
       role="tablist"
       aria-label={copy.selectorLabel}
       hidden
     >
-      {
-        copy.options.map((option) => (
-          <button
-            id={`process-tab-${option.id}`}
-            type="button"
-            role="tab"
-            aria-selected={option.id === initialId ? "true" : "false"}
-            aria-controls={`process-panel-${option.id}`}
-            tabindex={option.id === initialId ? 0 : -1}
-            data-process-tab={option.id}
+      {copy.options.map((option) => (
+        <button
+          id={`process-tab-${option.id}`}
+          type="button"
+          role="tab"
+          aria-selected={option.id === initialId ? "true" : "false"}
+          aria-controls={`process-panel-${option.id}`}
+          tabindex={option.id === initialId ? 0 : -1}
+          data-process-tab={option.id}
+          class:list={[
+            "min-h-11 shrink-0 border-0 px-4 py-[.7rem]",
+            "bg-transparent font-(family-name:--font-code)",
+            "text-[.7rem] leading-[1.4] text-muted",
+            "transition-colors duration-180",
+            "hover:bg-surface-elevated hover:text-foreground",
+            "aria-selected:bg-primary",
+            "aria-selected:text-on-primary",
+            "motion-reduce:transition-none",
+          ]}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Project type panels -->
+    <div>
+      {copy.options.map((option) => {
+        const contact = buildContactLink(option.message);
+
+        return (
+          <div
+            id={`process-panel-${option.id}`}
+            class:list={["process-panel mt-8"]}
+            data-process-panel={option.id}
           >
-            {option.label}
-          </button>
-        ))
-      }
-    </div>
-
-    <div class="process-panels">
-      {
-        copy.options.map((option) => {
-          const contact = buildContactLink(option.message);
-
-          return (
-            <div
-              id={`process-panel-${option.id}`}
-              class="process-panel"
-              data-process-panel={option.id}
+            <header
+              class:list={[
+                "grid gap-5 border-b border-border pb-8",
+                "lg:grid-cols-[minmax(0,1fr)_auto]",
+                "lg:items-start lg:gap-x-12",
+              ]}
             >
-              <header class="process-summary">
-                <h3 class="process-option-name">{option.label}</h3>
+              <h3
+                class:list={[
+                  "m-0 font-heading text-[1.35rem]",
+                  "font-medium tracking-tight",
+                  "text-foreground",
+                ]}
+              >
+                {option.label}
+              </h3>
 
-                <dl class="process-estimate">
-                  <div>
-                    <dt>{copy.timeLabel}</dt>
-                    <dd>{option.time}</dd>
-                  </div>
+              <dl class:list={["m-0 flex flex-wrap gap-x-10 gap-y-5"]}>
+                <div>
+                  <dt
+                    class:list={[
+                      "mb-[.4rem] font-(family-name:--font-code)",
+                      "text-[.65rem] tracking-[.04em] text-muted",
+                    ]}
+                  >
+                    {copy.timeLabel}
+                  </dt>
 
-                  <div>
-                    <dt>{copy.priceLabel}</dt>
-                    <dd>{option.price}</dd>
-                  </div>
-                </dl>
+                  <dd
+                    class:list={[
+                      "m-0 font-heading text-xl",
+                      "leading-[1.3] tracking-tight",
+                      "text-primary-text",
+                    ]}
+                  >
+                    {option.time}
+                  </dd>
+                </div>
 
-                <p class="process-estimate-note">{option.note}</p>
-              </header>
+                <div>
+                  <dt
+                    class:list={[
+                      "mb-[.4rem] font-(family-name:--font-code)",
+                      "text-[.65rem] tracking-[.04em] text-muted",
+                    ]}
+                  >
+                    {copy.priceLabel}
+                  </dt>
 
-              <ol class="process-steps" aria-label={copy.stepsLabel}>
-                {option.steps.map((step, index) => (
-                  <li class="process-step">
-                    <div class="process-step-marker" aria-hidden="true">
-                      <span>{String(index + 1).padStart(2, "0")}</span>
-                    </div>
+                  <dd
+                    class:list={[
+                      "m-0 font-heading text-xl",
+                      "leading-[1.3] tracking-tight",
+                      "text-primary-text",
+                    ]}
+                  >
+                    {option.price}
+                  </dd>
+                </div>
+              </dl>
 
-                    <h4>{step.title}</h4>
-                    <p class="process-step-description">{step.description}</p>
+              <p
+                class:list={[
+                  "m-0 max-w-[45ch] text-[.8rem]",
+                  "leading-[1.7] text-muted",
+                  "lg:col-span-full",
+                ]}
+              >
+                {option.note}
+              </p>
+            </header>
 
-                    <div class="process-delivery">
-                      <span>{copy.deliveryLabel}</span>
-                      <p>{step.delivery}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-
-              <div class="process-panel-footer">
-                <a
-                  class="process-cta"
-                  href={contact.href}
-                  target={contact.external ? "_blank" : undefined}
-                  rel={contact.external ? "noopener noreferrer" : undefined}
+            <!-- Project steps -->
+            <ol
+              class:list={[
+                "mt-10 grid list-none grid-cols-1 gap-0 p-0",
+                "lg:grid-cols-4",
+              ]}
+              aria-label={copy.stepsLabel}
+            >
+              {option.steps.map((step, index) => (
+                <li
+                  class:list={[
+                    "process-step relative flex min-w-0",
+                    "flex-col pb-10 pl-13",
+                    "last:pb-0",
+                    "lg:pb-0 lg:pl-0 lg:pr-7",
+                    "lg:last:pr-0",
+                  ]}
                 >
-                  {copy.cta}
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
+                  <div
+                    class:list={[
+                      "absolute left-0 top-0 grid size-7",
+                      "place-items-center border border-border-strong",
+                      "bg-background font-(family-name:--font-code)",
+                      "text-[.65rem] text-primary-text",
+                      "lg:static lg:mb-6",
+                    ]}
+                    aria-hidden="true"
+                  >
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                  </div>
+
+                  <h4
+                    class:list={[
+                      "mb-3 mt-0 font-heading text-xl",
+                      "font-medium leading-[1.3]",
+                      "tracking-tight text-foreground",
+                      "lg:min-h-[2.6em]",
+                    ]}
+                  >
+                    {step.title}
+                  </h4>
+
+                  <p
+                    class:list={[
+                      "m-0 text-[.9rem] leading-[1.8]",
+                      "text-muted lg:mb-6",
+                    ]}
+                  >
+                    {step.description}
+                  </p>
+
+                  <div
+                    class:list={[
+                      "mt-5 border-t border-border pt-4",
+                      "lg:mt-auto",
+                    ]}
+                  >
+                    <span
+                      class:list={[
+                        "font-(family-name:--font-code)",
+                        "text-[.65rem] tracking-[.04em]",
+                        "text-primary-text uppercase",
+                      ]}
+                    >
+                      {copy.deliveryLabel}
+                    </span>
+
+                    <p
+                      class:list={[
+                        "mb-0 mt-2 text-[.85rem]",
+                        "leading-[1.65] text-foreground",
+                      ]}
+                    >
+                      {step.delivery}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <!-- Contact call to action -->
+            <div class:list={["mt-10 flex justify-end"]}>
+              <a
+                class:list={[
+                  "inline-flex min-h-12 items-center justify-center",
+                  "gap-3 border border-accent bg-accent",
+                  "px-5 py-3 text-center",
+                  "text-[.9rem] font-semibold leading-[1.4]",
+                  "text-on-accent no-underline",
+                  "transition-colors duration-180",
+                  "hover:border-accent-hover hover:bg-accent-hover",
+                  "motion-reduce:transition-none",
+                  "max-[639px]:w-full",
+                ]}
+                href={contact.href}
+                target={contact.external ? "_blank" : undefined}
+                rel={contact.external ? "noopener noreferrer" : undefined}
+              >
+                {copy.cta}
+
+                <span
+                  class:list={[
+                    "transition-transform duration-180",
+                    "group-hover:-translate-y-0.5",
+                    "group-hover:translate-x-0.5",
+                    "motion-reduce:transition-none",
+                    "motion-reduce:transform-none",
+                  ]}
+                  aria-hidden="true"
+                >
+                  ↗
+                </span>
+              </a>
             </div>
-          );
-        })
-      }
+          </div>
+        );
+      })}
     </div>
 
-    <div class="process-agreements">
-      {
-        copy.agreements.map((agreement) => (
-          <details>
-            <summary>
-              {agreement.title}
-              <span class="process-details-icon" aria-hidden="true" />
-            </summary>
+    <!-- Additional project agreements -->
+    <div
+      class:list={[
+        "mt-12 grid gap-x-10 border-t border-border",
+        "lg:grid-cols-2",
+      ]}
+    >
+      {copy.agreements.map((agreement) => (
+        <details class:list={["min-w-0 border-b border-border"]}>
+          <summary
+            class:list={[
+              "flex min-h-14 items-center justify-between",
+              "gap-6 py-4 text-[.9rem] font-medium",
+              "text-foreground list-none",
+              "[&::-webkit-details-marker]:hidden",
+            ]}
+          >
+            {agreement.title}
 
-            <p>{agreement.description}</p>
-          </details>
-        ))
-      }
+            <span
+              class:list={[
+                "process-details-icon relative size-3 shrink-0",
+                "text-primary-text",
+              ]}
+              aria-hidden="true"
+            />
+          </summary>
+
+          <p
+            class:list={[
+              "m-0 max-w-[65ch] pb-6",
+              "text-[.9rem] leading-[1.8] text-muted",
+            ]}
+          >
+            {agreement.description}
+          </p>
+        </details>
+      ))}
     </div>
   </Container>
 </section>
