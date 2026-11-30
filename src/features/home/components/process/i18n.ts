@@ -1,4 +1,4 @@
-// src/features/home/components/process/data/process.ts
+// src/features/home/components/process/i18n.ts
 
 export type Lang = "pt" | "en";
 

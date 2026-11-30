@@ -1,4 +1,4 @@
-// src/features/home/components/process/scripts/process.ts
+// src/features/home/components/process/scripts.ts
 
 function initProcess(root: HTMLElement): () => void {
   const controller = new AbortController();

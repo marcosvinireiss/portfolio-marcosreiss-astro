@@ -8,7 +8,7 @@ import Eyebrow from "@/components/ui/Eyebrow.astro";
 import { getLangFromUrl } from "@/i18n/utils";
 
 import { buildContactLink } from "../services/contact";
-import { processCopy } from "./data/process";
+import { processCopy } from "./i18n";
 
 const lang = getLangFromUrl(Astro.url) === "en" ? "en" : "pt";
 const copy = processCopy[lang];
@@ -152,5 +152,5 @@ const initialId = "system";
 </section>
 
 <script>
-  import "./scripts/process";
+  import "./scripts";
 </script>
