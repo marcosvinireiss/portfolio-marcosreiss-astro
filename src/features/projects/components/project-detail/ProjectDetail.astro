@@ -1,5 +1,5 @@
 ---
-// src/features/projects/components/ProjectDetail.astro
+// src/features/projects/components/project-detail/ProjectDetail.astro
 
 import "./project-detail.css";
 
@@ -9,12 +9,7 @@ import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 
 import { siteSettings } from "@/data/site-settings";
-
-import {
-  projectsListCopy,
-  type ProjectsLang,
-} from "../project-list/i18n";
-
+import { projectsListCopy, type ProjectsLang } from "../project-list/i18n";
 import { projectDetailCopy } from "./i18n";
 import { getProjectDetail } from "./get-project-detail";
 
@@ -34,21 +29,13 @@ const labels = projectsListCopy[lang];
 const base = lang === "en" ? "/en/projects/" : "/projetos/";
 
 const narrative = [
-  {
-    id: "context",
-    title: copy.context,
-    content: detail.caseStudy.context,
-  },
+  { id: "context", title: copy.context, content: detail.caseStudy.context },
   {
     id: "challenge",
     title: copy.challenge,
     content: detail.caseStudy.challenge,
   },
-  {
-    id: "solution",
-    title: copy.solution,
-    content: detail.caseStudy.solution,
-  },
+  { id: "solution", title: copy.solution, content: detail.caseStudy.solution },
 ].filter((section) => section.content?.trim());
 
 const hasTechnical =
@@ -60,7 +47,6 @@ const hasTechnical =
 const whatsapp = siteSettings.contact.whatsapp?.replace(/\D/g, "");
 const email = siteSettings.contact.email.trim();
 const message = copy.contactMessage(detail.title);
-
 const contactHref = whatsapp
   ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`
   : email
@@ -68,56 +54,122 @@ const contactHref = whatsapp
     : undefined;
 ---
 
-<article class="project-detail" aria-labelledby="project-title">
+<article
+  class:list={["py-[clamp(3rem,6vw,5rem)]"]}
+  aria-labelledby="project-title"
+>
   <Container size="wide">
-    <a class="pd-back" href={base}>
+    <a
+      class:list={[
+        "inline-flex min-h-11 items-center gap-[0.6rem]",
+        "text-[0.85rem] text-primary-text underline underline-offset-[0.35em]",
+      ]}
+      href={base}
+    >
       <span aria-hidden="true">←</span>
       {copy.back}
     </a>
 
-    <header class="pd-header">
+    <header class:list={["mt-8 mb-10 max-w-260"]}>
       <Eyebrow className="mb-6 text-primary-text">
         {labels.categories[detail.category]}
       </Eyebrow>
 
-      <h1 id="project-title">{detail.title}</h1>
+      <h1
+        class:list={[
+          "m-0 font-heading text-[clamp(2.75rem,6.5vw,6rem)]",
+          "font-medium leading-[1.03] tracking-[-0.055em] text-foreground",
+        ]}
+        id="project-title"
+      >
+        {detail.title}
+      </h1>
 
-      <p class="pd-subtitle">{detail.presentation.subtitle}</p>
+      <p
+        class:list={[
+          "mt-6 max-w-[34ch]",
+          "font-heading text-[clamp(1.35rem,2.5vw,2rem)] leading-[1.35] tracking-tight text-foreground",
+        ]}
+      >
+        {detail.presentation.subtitle}
+      </p>
 
-      {
-        detail.presentation.description && (
-          <p class="pd-description">
-            {detail.presentation.description}
-          </p>
-        )
-      }
+      {detail.presentation.description && (
+        <p
+          class:list={["mt-5 max-w-[65ch] text-base leading-[1.8] text-muted"]}
+        >
+          {detail.presentation.description}
+        </p>
+      )}
 
-      <div class="pd-facts">
-        <span class="pd-status" data-status={detail.status}>
-          <i aria-hidden="true"></i>
+      <div class:list={["mt-8 flex flex-wrap items-start", "gap-x-8 gap-y-5"]}>
+        <span
+          class:list={[
+            "inline-flex items-center gap-2",
+            "font-mono text-[0.7rem] leading-[1.6] text-muted",
+          ]}
+        >
+          <i
+            class:list={[
+              "size-[0.4rem] rounded-full",
+              detail.status === "live"
+                ? "bg-success"
+                : detail.status === "migrating"
+                  ? "bg-warning"
+                  : "bg-muted",
+            ]}
+            aria-hidden="true"
+          ></i>
           {labels.status[detail.status]}
         </span>
 
         {detail.client && (
-          <p>
-            <span>{copy.client}</span>
+          <p
+            class:list={[
+              "m-0 flex flex-col gap-[0.35rem]",
+              "text-[0.85rem] leading-normal text-foreground",
+            ]}
+          >
+            <span
+              class:list={[
+                "font-mono text-[0.65rem] leading-[1.6]",
+                "tracking-wider text-muted uppercase",
+              ]}
+            >
+              {copy.client}
+            </span>
             {detail.client}
           </p>
         )}
 
         {detail.launchDate && (
-          <p>
-            <span>{copy.launched}</span>
+          <p
+            class:list={[
+              "m-0 flex flex-col gap-[0.35rem]",
+              "text-[0.85rem] leading-normal text-foreground",
+            ]}
+          >
+            <span
+              class:list={[
+                "font-mono text-[0.65rem] leading-[1.6]",
+                "tracking-wider text-muted uppercase",
+              ]}
+            >
+              {copy.launched}
+            </span>
             <time datetime={detail.isoDate}>{detail.launchDate}</time>
           </p>
         )}
       </div>
 
       {(detail.liveUrl || detail.repoUrl) && (
-        <div class="pd-links">
+        <div class:list={["mt-6 flex flex-wrap gap-x-7 gap-y-2"]}>
           {detail.liveUrl && (
             <a
-              class="pd-link"
+              class:list={[
+                "inline-flex min-h-11 items-center gap-[0.6rem]",
+                "text-[0.85rem] text-primary-text underline underline-offset-[0.35em]",
+              ]}
               href={detail.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -126,10 +178,12 @@ const contactHref = whatsapp
               <span aria-hidden="true">↗</span>
             </a>
           )}
-
           {detail.repoUrl && (
             <a
-              class="pd-link"
+              class:list={[
+                "inline-flex min-h-11 items-center gap-[0.6rem]",
+                "text-[0.85rem] text-primary-text underline underline-offset-[0.35em]",
+              ]}
               href={detail.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -143,8 +197,17 @@ const contactHref = whatsapp
     </header>
 
     {detail.coverSrc && (
-      <figure class="pd-cover">
+      <figure
+        class:list={[
+          "m-0 overflow-hidden border border-border",
+          "bg-surface-elevated",
+        ]}
+      >
         <img
+          class:list={[
+            "block aspect-16/10 h-auto w-full",
+            "object-cover object-top",
+          ]}
           src={detail.coverSrc}
           alt={detail.coverAlt}
           width="1440"
@@ -156,41 +219,93 @@ const contactHref = whatsapp
     )}
 
     {detail.highlight?.outcome && (
-      <section class="pd-highlight" aria-labelledby="project-outcome-title">
+      <section
+        class:list={[
+          "mb-[clamp(3rem,6vw,5rem)] grid gap-8",
+          "border-b border-border py-8",
+          "min-[900px]:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] min-[900px]:items-start min-[900px]:gap-12",
+        ]}
+        aria-labelledby="project-outcome-title"
+      >
         <div>
-          <p class="pd-label">{copy.results}</p>
-          <h2 id="project-outcome-title">{detail.highlight.outcome}</h2>
+          <p
+            class:list={[
+              "mb-3 font-mono text-[0.65rem] leading-[1.6] tracking-wider text-muted uppercase",
+            ]}
+          >
+            {copy.results}
+          </p>
+          <h2
+            class:list={[
+              "m-0 max-w-[35ch] font-heading text-[clamp(1.3rem,2vw,1.75rem)]",
+              "font-medium leading-[1.4] tracking-tight text-foreground",
+            ]}
+            id="project-outcome-title"
+          >
+            {detail.highlight.outcome}
+          </h2>
         </div>
-
         {detail.highlight.metrics.length > 0 && (
-          <dl class="pd-metrics">
-            {detail.highlight.metrics.map((metric: { label: unknown; value: unknown; }) => (
-              <div>
-                <dt>{metric.label}</dt>
-                <dd>{metric.value}</dd>
-              </div>
-            ))}
+          <dl class:list={["m-0 flex flex-wrap gap-x-10 gap-y-6"]}>
+            {detail.highlight.metrics.map(
+              (metric: { label: unknown; value: unknown }) => (
+                <div class:list={["flex flex-col gap-2"]}>
+                  <dt
+                    class:list={[
+                      "max-w-[20ch] text-[0.8rem] leading-normal text-muted",
+                    ]}
+                  >
+                    {metric.label}
+                  </dt>
+                  <dd
+                    class:list={[
+                      "order-first m-0 font-heading text-[clamp(2rem,4vw,3rem)]",
+                      "leading-none tracking-[-0.045em] text-primary-text tabular-nums",
+                    ]}
+                  >
+                    {metric.value}
+                  </dd>
+                </div>
+              ),
+            )}
           </dl>
         )}
       </section>
     )}
 
     {narrative.length > 0 && (
-      <div class="pd-narrative">
+      <div
+        class:list={[
+          "my-[clamp(3rem,6vw,5rem)] grid gap-[clamp(3rem,6vw,5rem)]",
+        ]}
+      >
         {narrative.map((section, index) => (
           <section
-            class="pd-text-section"
+            class:list={[
+              "grid gap-5",
+              "min-[900px]:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] min-[900px]:gap-12",
+            ]}
             aria-labelledby={`project-section-${section.id}`}
           >
-            <div class="pd-section-heading">
-              <span class="pd-label" aria-hidden="true">
+            <div>
+              <span
+                class:list={[
+                  "mb-[0.6rem] block font-mono text-[0.65rem] leading-[1.6] tracking-wider text-muted uppercase",
+                ]}
+                aria-hidden="true"
+              >
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h2 id={`project-section-${section.id}`}>
+              <h2
+                class:list={[
+                  "m-0 font-heading text-[clamp(1.4rem,2.4vw,2rem)]",
+                  "font-medium leading-tight tracking-[-0.035em] text-foreground",
+                ]}
+                id={`project-section-${section.id}`}
+              >
                 {section.title}
               </h2>
             </div>
-
             <ProjectMarkdown content={section.content} />
           </section>
         ))}
@@ -198,25 +313,53 @@ const contactHref = whatsapp
     )}
 
     {detail.caseStudy.features.length > 0 && (
-      <section class="pd-feature-section" aria-labelledby="project-features-title">
-        <h2 id="project-features-title">{copy.features}</h2>
-
-        <ul class="pd-feature-list">
+      <section
+        class:list={["my-[clamp(3rem,6vw,5rem)]"]}
+        aria-labelledby="project-features-title"
+      >
+        <h2
+          class:list={[
+            "m-0 font-heading text-[clamp(1.4rem,2.4vw,2rem)]",
+            "font-medium leading-tight tracking-[-0.035em] text-foreground",
+          ]}
+          id="project-features-title"
+        >
+          {copy.features}
+        </h2>
+        <ul
+          class:list={[
+            "mt-6 grid list-none gap-0 p-0",
+            "min-[900px]:grid-cols-2 min-[900px]:gap-x-8",
+          ]}
+        >
           {detail.caseStudy.features.map((feature: string | undefined) => (
-            <li><ProjectMarkdown content={feature} /></li>
+            <li class:list={["border-b border-border py-4"]}>
+              <ProjectMarkdown content={feature} />
+            </li>
           ))}
         </ul>
       </section>
     )}
 
     {detail.images.length > 0 && (
-      <section class="pd-gallery" aria-labelledby="project-gallery-title">
-        <h2 id="project-gallery-title">{copy.gallery}</h2>
-
-        <div class="pd-gallery-grid">
+      <section
+        class:list={["my-[clamp(3rem,6vw,5rem)]"]}
+        aria-labelledby="project-gallery-title"
+      >
+        <h2
+          class:list={[
+            "m-0 font-heading text-[clamp(1.4rem,2.4vw,2rem)]",
+            "font-medium leading-tight tracking-[-0.035em] text-foreground",
+          ]}
+          id="project-gallery-title"
+        >
+          {copy.gallery}
+        </h2>
+        <div class:list={["mt-6 grid gap-10"]}>
           {detail.images.map((image) => (
-            <figure>
+            <figure class:list={["m-0 min-w-0"]}>
               <a
+                class:list={["block bg-surface-elevated"]}
                 href={image.src}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -227,17 +370,33 @@ const contactHref = whatsapp
                 }
               >
                 <img
+                  class:list={["block h-auto w-full border border-border"]}
                   src={image.src}
                   alt={image.alt || image.title || detail.title}
                   loading="lazy"
                   decoding="async"
                 />
               </a>
-
               {(image.title || image.description) && (
-                <figcaption>
-                  {image.title && <h3>{image.title}</h3>}
-                  {image.description && <p>{image.description}</p>}
+                <figcaption class:list={["mt-4 max-w-[65ch]"]}>
+                  {image.title && (
+                    <h3
+                      class:list={[
+                        "m-0 text-[0.9rem] font-medium text-foreground",
+                      ]}
+                    >
+                      {image.title}
+                    </h3>
+                  )}
+                  {image.description && (
+                    <p
+                      class:list={[
+                        "mt-2 mb-0 text-[0.85rem] leading-[1.7] text-muted",
+                      ]}
+                    >
+                      {image.description}
+                    </p>
+                  )}
                 </figcaption>
               )}
             </figure>
@@ -247,8 +406,9 @@ const contactHref = whatsapp
     )}
 
     {detail.video?.src && (
-      <div class="pd-video">
+      <div class:list={["my-[clamp(3rem,6vw,5rem)]"]}>
         <video
+          class:list={["block max-h-[80vh] w-full bg-surface-elevated"]}
           controls
           playsinline
           preload="none"
@@ -264,55 +424,119 @@ const contactHref = whatsapp
     )}
 
     {detail.caseStudy.results.length > 0 && (
-      <section class="pd-results" aria-labelledby="project-results-title">
-        <h2 id="project-results-title">{copy.results}</h2>
-
-        <ul>
+      <section
+        class:list={["my-[clamp(3rem,6vw,5rem)]"]}
+        aria-labelledby="project-results-title"
+      >
+        <h2
+          class:list={[
+            "m-0 font-heading text-[clamp(1.4rem,2.4vw,2rem)]",
+            "font-medium leading-tight tracking-[-0.035em] text-foreground",
+          ]}
+          id="project-results-title"
+        >
+          {copy.results}
+        </h2>
+        <ul class:list={["mt-6 grid list-none gap-0 p-0"]}>
           {detail.caseStudy.results.map((result: string | undefined) => (
-            <li><ProjectMarkdown content={result} /></li>
+            <li class:list={["border-b border-border py-4"]}>
+              <ProjectMarkdown content={result} />
+            </li>
           ))}
         </ul>
       </section>
     )}
 
     {hasTechnical && (
-      <details class="pd-technical">
-        <summary>
+      <details
+        class:list={[
+          "group my-[clamp(3rem,6vw,5rem)] border-y border-border-strong",
+        ]}
+      >
+        <summary
+          class:list={[
+            "flex min-h-16 list-none items-center justify-between gap-4 py-4",
+            "font-heading text-[1.15rem] text-foreground [&::-webkit-details-marker]:hidden",
+          ]}
+        >
           {copy.technical}
-          <span aria-hidden="true">+</span>
+          <span
+            class:list={["text-2xl text-primary-text", "group-open:rotate-45"]}
+            aria-hidden="true"
+          >
+            +
+          </span>
         </summary>
-
-        <div class="pd-technical-content">
+        <div
+          class:list={[
+            "grid gap-8 pb-8",
+            "min-[900px]:ml-auto min-[900px]:max-w-208",
+          ]}
+        >
           {detail.caseStudy.role && (
             <section>
-              <h3>{copy.role}</h3>
+              <h3
+                class:list={[
+                  "mb-[0.85rem] font-heading text-[1.1rem] font-medium text-foreground",
+                ]}
+              >
+                {copy.role}
+              </h3>
               <ProjectMarkdown content={detail.caseStudy.role} />
             </section>
           )}
-
           {detail.caseStudy.architecture && (
             <section>
-              <h3>{copy.architecture}</h3>
+              <h3
+                class:list={[
+                  "mb-[0.85rem] font-heading text-[1.1rem] font-medium text-foreground",
+                ]}
+              >
+                {copy.architecture}
+              </h3>
               <ProjectMarkdown content={detail.caseStudy.architecture} />
             </section>
           )}
-
           {detail.caseStudy.challenges.length > 0 && (
             <section>
-              <h3>{copy.challenges}</h3>
-              <ul>
-                {detail.caseStudy.challenges.map((challenge: string | undefined) => (
-                  <li><ProjectMarkdown content={challenge} /></li>
-                ))}
+              <h3
+                class:list={[
+                  "mb-[0.85rem] font-heading text-[1.1rem] font-medium text-foreground",
+                ]}
+              >
+                {copy.challenges}
+              </h3>
+              <ul class:list={["pl-5 text-muted"]}>
+                {detail.caseStudy.challenges.map(
+                  (challenge: string | undefined) => (
+                    <li>
+                      <ProjectMarkdown content={challenge} />
+                    </li>
+                  ),
+                )}
               </ul>
             </section>
           )}
-
           {detail.stack.length > 0 && (
             <section>
-              <h3>{copy.stack}</h3>
-              <ul class="pd-stack">
-                {detail.stack.map((technology) => <li>{technology}</li>)}
+              <h3
+                class:list={[
+                  "mb-[0.85rem] font-heading text-[1.1rem] font-medium text-foreground",
+                ]}
+              >
+                {copy.stack}
+              </h3>
+              <ul class:list={["m-0 flex list-none flex-wrap gap-2 p-0"]}>
+                {detail.stack.map((technology) => (
+                  <li
+                    class:list={[
+                      "border border-border px-[0.65rem] py-[0.4rem]",
+                      "font-mono text-[0.7rem] text-muted",
+                    ]}
+                  >
+                    {technology}
+                  </li>
+                ))}
               </ul>
             </section>
           )}
@@ -321,13 +545,32 @@ const contactHref = whatsapp
     )}
 
     {contactHref && (
-      <section class="pd-contact" aria-labelledby="project-contact-title">
+      <section
+        class:list={[
+          "mt-[clamp(3rem,6vw,5rem)] flex flex-wrap items-center justify-between gap-8",
+          "bg-surface-elevated p-[clamp(1.5rem,4vw,3rem)]",
+        ]}
+        aria-labelledby="project-contact-title"
+      >
         <div>
-          <h2 id="project-contact-title">{copy.contactTitle}</h2>
-          <p>{copy.contactDescription}</p>
+          <h2
+            class:list={[
+              "m-0 max-w-[26ch] font-heading text-[clamp(1.5rem,2.5vw,2rem)]",
+              "font-medium leading-[1.2] tracking-[-0.035em] text-foreground",
+            ]}
+            id="project-contact-title"
+          >
+            {copy.contactTitle}
+          </h2>
+          <p class:list={["mt-4 mb-0 max-w-[45ch] leading-[1.7] text-muted"]}>
+            {copy.contactDescription}
+          </p>
         </div>
-
         <a
+          class:list={[
+            "inline-flex min-h-12 w-full items-center justify-center gap-4 px-[1.1rem] py-[0.9rem]",
+            "bg-accent text-[0.9rem] font-semibold text-on-accent no-underline hover:bg-accent-hover sm:w-auto",
+          ]}
           href={contactHref}
           target={whatsapp ? "_blank" : undefined}
           rel={whatsapp ? "noopener noreferrer" : undefined}
@@ -338,16 +581,41 @@ const contactHref = whatsapp
       </section>
     )}
 
-    <footer class="pd-footer">
-      <a class="pd-link" href={base}>
+    <footer
+      class:list={[
+        "mt-[clamp(3rem,6vw,5rem)] flex flex-wrap items-center justify-between gap-8",
+        "border-t border-border pt-8",
+      ]}
+    >
+      <a
+        class:list={[
+          "inline-flex min-h-11 items-center gap-[0.6rem]",
+          "text-[0.85rem] text-primary-text underline underline-offset-[0.35em]",
+        ]}
+        href={base}
+      >
         <span aria-hidden="true">←</span>
         {copy.back}
       </a>
-
       {detail.next?.href && (
-        <a class="pd-next" href={detail.next.href}>
-          <span class="pd-label">{copy.next}</span>
-          <span>{detail.next.title} <span aria-hidden="true">↗</span></span>
+        <a
+          class:list={[
+            "flex flex-col gap-[0.6rem] text-foreground no-underline",
+            "min-[900px]:text-right",
+          ]}
+          href={detail.next.href}
+        >
+          <span
+            class:list={[
+              "font-mono text-[0.65rem] leading-[1.6]",
+              "tracking-wider text-muted uppercase",
+            ]}
+          >
+            {copy.next}
+          </span>
+          <span class:list={["font-heading text-[1.35rem] text-primary-text"]}>
+            {detail.next.title} <span aria-hidden="true">↗</span>
+          </span>
         </a>
       )}
     </footer>
