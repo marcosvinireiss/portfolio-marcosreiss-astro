@@ -1,11 +1,4 @@
-export const languages = {
-  "pt-br": "Português",
-  en: "English",
-} as const;
 
-export type Language = keyof typeof languages;
-
-export const defaultLang: Language = "pt-br";
 
 export const ui = {
   "pt-br": {

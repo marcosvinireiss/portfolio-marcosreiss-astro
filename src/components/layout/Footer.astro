@@ -1,19 +1,29 @@
 ---
-// Caminho: src/components/layout/Footer.astro
+// src/components/layout/Footer.astro
 
-import { siteSettings } from '@/data/site-settings';
-import type { Language } from '@/i18n/ui';
-import { useTranslations } from '@/i18n/utils';
-import Container from '../ui/Container.astro';
-
+import { siteSettings } from "@/data/site-settings";
+import type { Language } from "@/i18n/utils";
+import Container from "../ui/Container.astro";
 
 interface Props {
   lang?: Language;
 }
 
 const { lang = "pt-br" } = Astro.props;
-const t = useTranslations(lang);
 const homePath = lang === "en" ? "/en/" : "/";
+
+const content = {
+  "pt-br": {
+    ariaLabel: "Redes sociais",
+    description: "Construindo experiências digitais com propósito.",
+    tagline: "Projetado e desenvolvido com cuidado.",
+  },
+  en: {
+    ariaLabel: "Social media",
+    description: "Building digital experiences with purpose.",
+    tagline: "Designed and developed with care.",
+  },
+}[lang];
 
 const { contact } = siteSettings;
 
@@ -35,13 +45,13 @@ const emailUrl = contact.email ? `mailto:${contact.email}` : undefined;
         </a>
 
         <p class="mt-3 max-w-xs text-sm leading-relaxed text-muted">
-          {t.footer.description}
+          {content.description}
         </p>
       </div>
 
       <nav
         class="flex flex-wrap gap-x-6 gap-y-3"
-        aria-label={lang === "en" ? "Social media" : "Redes sociais"}
+        aria-label={content.ariaLabel}
       >
         {socialLinks.map((link) => (
           <a
@@ -67,7 +77,7 @@ const emailUrl = contact.email ? `mailto:${contact.email}` : undefined;
 
     <div class="flex flex-col justify-between gap-3 border-t border-border pt-5 font-mono text-[10px] text-muted sm:flex-row">
       <span>© {new Date().getFullYear()} Marcos Reis</span>
-      <span>{t.footer.tagline}</span>
+      <span>{content.tagline}</span>
     </div>
   </Container>
 </footer>
