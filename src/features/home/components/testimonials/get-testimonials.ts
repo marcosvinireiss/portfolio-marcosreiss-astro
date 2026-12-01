@@ -1,4 +1,4 @@
-// src/features/home/components/testimonials/lib/get-testimonials.ts
+// src/features/home/components/testimonials/get-testimonials.ts
 
 import { getCollection } from "astro:content";
 

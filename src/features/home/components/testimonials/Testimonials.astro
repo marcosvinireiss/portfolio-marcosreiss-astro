@@ -1,5 +1,5 @@
 ---
-// src/features/home/components/testimonials/Testimonials.astro
+/* src/features/home/components/testimonials/Testimonials.astro */
 
 import "./testimonials.css";
 
@@ -16,10 +16,7 @@ const lang = getLangFromUrl(Astro.url) === "en" ? "en" : "pt";
 const copy = testimonialsCopy[lang];
 
 const entries = await getTestimonials(lang);
-const projects = await getCollection(
-  "projects",
-  ({ data }) => data.published,
-);
+const projects = await getCollection("projects", ({ data }) => data.published);
 
 const projectBase = lang === "en" ? "/en/projects/" : "/projetos/";
 
@@ -33,8 +30,7 @@ const items = entries.map((entry, index) => {
   const projectHref = project
     ? project.data.kind === "detailed"
       ? `${projectBase}${project.id}/`
-      : project.data.status === "live" ||
-          project.data.status === "migrating"
+      : project.data.status === "live" || project.data.status === "migrating"
         ? project.data.links.liveUrl
         : undefined
     : undefined;
@@ -46,286 +42,320 @@ const items = entries.map((entry, index) => {
     projectHref,
     projectExternal: project?.data.kind === "external",
     attribution: [data.role, data.company].filter(Boolean).join(" · "),
-    searchText: [data.name, data.company, data.context]
-      .filter(Boolean)
-      .join(" "),
   };
 });
 
 const total = items.length;
 const hasMultiple = total > 1;
-const hasSearch = total >= 7;
-const pickerId = "testimonials-picker";
 ---
 
-{
-  total > 0 && (
-    <section
-      id="depoimentos"
-      class="tm-section"
-      aria-labelledby="testimonials-title"
-      data-testimonials
-      data-announcement-label={copy.testimonial}
-      data-position-word={copy.position}
-      data-results-label={copy.results}
-      data-choose-label={copy.choose}
-      data-close-label={copy.close}
-    >
-      <Container size="wide">
-        <header class="tm-header">
-          <Eyebrow className="mb-6 text-primary-text">
-            {copy.eyebrow}
-          </Eyebrow>
+{total > 0 && (
+  <section
+    id="depoimentos"
+    class:list={["pt-32.5", "pb-20"]}
+    aria-labelledby="testimonials-title"
+    data-testimonials
+    data-announcement-label={copy.testimonial}
+    data-position-word={copy.position}
+  >
+    <Container size="wide">
+      <header class:list={["mb-[clamp(2.5rem,5vw,4rem)]"]}>
+        <Eyebrow className="mb-6 text-primary-text">{copy.eyebrow}</Eyebrow>
 
-          <h2 id="testimonials-title" class="tm-title">
-            {copy.title}
-          </h2>
-        </header>
-
-        <div 
-            id="testimonials-reader"
-            class="tm-reader" 
-            data-testimonial-reader
+        <h2
+          id="testimonials-title"
+          class:list={[
+            "m-0",
+            "max-w-[23ch]",
+            "font-heading",
+            "text-[clamp(2rem,4vw,3.5rem)]",
+            "leading-[1.08]",
+            "font-medium",
+            "tracking-tighter",
+            "text-foreground",
+          ]}
         >
-          {items.map((item) => (
-            <figure
-              id={`testimonial-${item.index}`}
-              class="tm-testimonial"
-              data-testimonial
-              data-author={item.name}
-              aria-labelledby={`testimonial-author-${item.index}`}
-            >
-              <blockquote class="tm-quote">
-                <p>{item.quote}</p>
-              </blockquote>
+          {copy.title}
+        </h2>
+      </header>
 
-              <figcaption class="tm-caption">
-                <div class="tm-person">
-                  {item.avatar && (
-                    <img
-                      class="tm-avatar"
-                      src={item.avatar}
-                      alt=""
-                      width="56"
-                      height="56"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )}
-
-                  <div>
-                    <p
-                      id={`testimonial-author-${item.index}`}
-                      class="tm-author"
-                      data-testimonial-author
-                      tabindex="-1"
-                    >
-                      {item.name}
-                    </p>
-
-                    {item.attribution && (
-                      <p class="tm-attribution">
-                        {item.role}
-
-                        {item.role && item.company && (
-                          <span aria-hidden="true"> · </span>
-                        )}
-
-                        {item.company && (
-                          item.clientWebsite ? (
-                            <a
-                              href={item.clientWebsite}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              {item.company}
-                            </a>
-                          ) : (
-                            <span>{item.company}</span>
-                          )
-                        )}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                {item.context && (
-                  <div class="tm-context">
-                    <span>{copy.context}</span>
-                    <p>{item.context}</p>
-                  </div>
-                )}
-
-                {(item.projectHref || item.sourceUrl) && (
-                  <div class="tm-proof-links">
-                    {item.projectHref && (
-                      <a
-                        href={item.projectHref}
-                        target={item.projectExternal ? "_blank" : undefined}
-                        rel={
-                          item.projectExternal
-                            ? "noopener noreferrer"
-                            : undefined
-                        }
-                      >
-                        {copy.project}
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    )}
-
-                    {item.sourceUrl && (
-                      <a
-                        href={item.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {copy.source}
-                        <span aria-hidden="true">↗</span>
-                      </a>
-                    )}
-                  </div>
-                )}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
-        {hasMultiple && (
-          <div class="tm-browser" data-testimonial-browser hidden>
-            <nav
-              class="tm-navigation"
-              aria-label={copy.navigation}
-            >
-              <button
-                type="button"
-                class="tm-direction"
-                data-testimonial-previous
-                aria-controls="testimonials-reader"
-                disabled
+      <div
+        id="testimonials-reader"
+        class:list={[
+          "max-w-232",
+          "min-h-[clamp(16rem,26vw,20rem)]",
+        ]}
+        data-testimonial-reader
+      >
+        {items.map((item) => (
+          <figure
+            id={`testimonial-${item.index}`}
+            class:list={["m-0"]}
+            data-testimonial
+            data-author={item.name}
+            aria-labelledby={`testimonial-author-${item.index}`}
+          >
+            <blockquote class:list={["tm-quote", "m-0", "text-foreground"]}>
+              <p
+                class:list={[
+                  "m-0",
+                  "whitespace-pre-line",
+                  "wrap-break-word",
+                  "text-[clamp(1.15rem,2vw,1.8rem)]",
+                  "leading-[1.45]",
+                ]}
               >
-                <span aria-hidden="true">←</span>
-                {copy.previous}
-              </button>
-
-              <p class="tm-position">
-                <span data-testimonial-position>01</span>
-                {copy.position}
-                <span>{String(total).padStart(2, "0")}</span>
+                {item.quote}
               </p>
+            </blockquote>
 
-              <button
-                type="button"
-                class="tm-direction"
-                data-testimonial-next
-                aria-controls="testimonials-reader"
-              >
-                {copy.next}
-                <span aria-hidden="true">→</span>
-              </button>
-            </nav>
+            <figcaption class:list={["mt-8"]}>
+              <div class:list={["flex", "items-center", "gap-4"]}>
+                {item.avatar && (
+                  <img
+                    class:list={[
+                      "size-14",
+                      "shrink-0",
+                      "rounded-full",
+                      "object-cover",
+                      "bg-surface-elevated",
+                    ]}
+                    src={item.avatar}
+                    alt=""
+                    width="56"
+                    height="56"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
 
-            <button
-              type="button"
-              class="tm-picker-toggle"
-              data-testimonial-picker-toggle
-              aria-expanded="false"
-              aria-controls={pickerId}
-            >
-              <span data-testimonial-picker-label>{copy.choose}</span>
-              <span class="tm-picker-count">{total}</span>
-              <span class="tm-picker-icon" aria-hidden="true" />
-            </button>
+                <div>
+                  <p
+                    id={`testimonial-author-${item.index}`}
+                    class:list={["m-0", "font-medium", "text-foreground"]}
+                    data-testimonial-author
+                    tabindex="-1"
+                  >
+                    {item.name}
+                  </p>
 
-            <div
-              id={pickerId}
-              class="tm-picker"
-              data-testimonial-picker
-              hidden
-            >
-              {hasSearch && (
-                <div class="tm-search">
-                  <label for="testimonials-search">{copy.search}</label>
+                  {item.attribution && (
+                    <p class:list={["mt-1", "mb-0", "text-sm", "text-muted"]}>
+                      {item.role}
 
-                  <div class="tm-search-field">
-                    <input
-                      id="testimonials-search"
-                      type="search"
-                      autocomplete="off"
-                      data-testimonial-search
-                    />
+                      {item.role && item.company && (
+                        <span aria-hidden="true"> · </span>
+                      )}
 
-                    <button
-                      type="button"
-                      data-testimonial-clear
-                      hidden
-                    >
-                      {copy.clear}
-                    </button>
-                  </div>
+                      {item.company &&
+                        (item.clientWebsite ? (
+                          <a
+                            class:list={[
+                              "underline",
+                              "underline-offset-4",
+                              "decoration-border-strong",
+                              "transition-colors",
+                              "hover:text-foreground",
+                            ]}
+                            href={item.clientWebsite}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {item.company}
+                          </a>
+                        ) : (
+                          <span>{item.company}</span>
+                        ))}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {item.context && (
+                <div class:list={["mt-6", "max-w-[58ch]"]}>
+                  <span
+                    class:list={[
+                      "text-xs",
+                      "font-medium",
+                      "uppercase",
+                      "tracking-wider",
+                      "text-muted",
+                    ]}
+                  >
+                    {copy.context}
+                  </span>
+                  <p
+                    class:list={[
+                      "mt-2",
+                      "mb-0",
+                      "text-sm",
+                      "leading-relaxed",
+                      "text-foreground",
+                    ]}
+                  >
+                    {item.context}
+                  </p>
                 </div>
               )}
 
-              <ul class="tm-options">
-                {items.map((item) => (
-                  <li
-                    data-testimonial-option
-                    data-search-text={item.searchText}
-                  >
-                    <button
-                      type="button"
-                      class="tm-option"
-                      data-testimonial-select={item.index}
-                      aria-controls={`testimonial-${item.index}`}
-                      aria-current={item.index === 0 ? "true" : undefined}
+              {(item.projectHref || item.sourceUrl) && (
+                <div
+                  class:list={[
+                    "mt-6",
+                    "flex",
+                    "flex-wrap",
+                    "gap-x-6",
+                    "gap-y-2",
+                  ]}
+                >
+                  {item.projectHref && (
+                    <a
+                      class:list={[
+                        "inline-flex",
+                        "items-center",
+                        "gap-2",
+                        "text-sm",
+                        "text-primary-text",
+                        "transition-opacity",
+                        "hover:opacity-70",
+                      ]}
+                      href={item.projectHref}
+                      target={item.projectExternal ? "_blank" : undefined}
+                      rel={
+                        item.projectExternal ? "noopener noreferrer" : undefined
+                      }
                     >
-                      <span class="tm-option-details">
-                        <span class="tm-option-name">{item.name}</span>
+                      {copy.project}
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
 
-                        {item.company && (
-                          <span class="tm-option-company">
-                            {item.company}
-                          </span>
-                        )}
+                  {item.sourceUrl && (
+                    <a
+                      class:list={[
+                        "inline-flex",
+                        "items-center",
+                        "gap-2",
+                        "text-sm",
+                        "text-primary-text",
+                        "transition-opacity",
+                        "hover:opacity-70",
+                      ]}
+                      href={item.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {copy.source}
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
+              )}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
 
-                        {item.context && (
-                          <span class="tm-option-context">
-                            {item.context}
-                          </span>
-                        )}
-                      </span>
+      {hasMultiple && (
+        <div
+          class:list={[
+            "mt-10",
+            "max-w-232",
+            "border-t",
+            "border-border-strong",
+            "pt-4",
+          ]}
+          data-testimonial-browser
+          hidden
+        >
+          <nav
+            class:list={[
+              "grid",
+              "grid-cols-[1fr_auto_1fr]",
+              "items-center",
+              "gap-3",
+              "max-[639px]:grid-cols-2",
+            ]}
+            aria-label={copy.navigation}
+          >
+            <button
+              type="button"
+              class:list={[
+                "inline-flex",
+                "items-center",
+                "justify-self-start",
+                "gap-2",
+                "text-sm",
+                "text-foreground",
+                "transition-opacity",
+                "hover:opacity-70",
+                "disabled:cursor-not-allowed",
+                "disabled:opacity-35",
+                "max-[639px]:col-start-1",
+              ]}
+              data-testimonial-previous
+              aria-controls="testimonials-reader"
+              disabled
+            >
+              <span aria-hidden="true">←</span>
+              {copy.previous}
+            </button>
 
-                      <span class="tm-selected-label">
-                        {copy.selected}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
+            <p
+              class:list={[
+                "m-0",
+                "flex",
+                "items-center",
+                "gap-2",
+                "font-(family-name:--font-code)",
+                "text-xs",
+                "tabular-nums",
+                "text-muted",
+                "max-[639px]:col-span-2",
+                "max-[639px]:row-start-2",
+                "max-[639px]:justify-center",
+              ]}
+            >
+              <span data-testimonial-position>01</span>
+              {copy.position}
+              <span>{String(total).padStart(2, "0")}</span>
+            </p>
 
-              <p class="tm-empty" data-testimonial-empty hidden>
-                {copy.empty}
-              </p>
+            <button
+              type="button"
+              class:list={[
+                "inline-flex",
+                "items-center",
+                "justify-self-end",
+                "gap-2",
+                "text-sm",
+                "text-foreground",
+                "transition-opacity",
+                "hover:opacity-70",
+                "disabled:cursor-not-allowed",
+                "disabled:opacity-35",
+                "max-[639px]:col-start-2",
+              ]}
+              data-testimonial-next
+              aria-controls="testimonials-reader"
+            >
+              {copy.next}
+              <span aria-hidden="true">→</span>
+            </button>
+          </nav>
+        </div>
+      )}
 
-              <p
-                class="tm-sr-only"
-                role="status"
-                data-testimonial-search-status
-              />
-            </div>
-          </div>
-        )}
-
-        <p
-          class="tm-sr-only"
-          role="status"
-          aria-atomic="true"
-          data-testimonial-status
-        />
-      </Container>
-    </section>
-  )
-}
+      <p
+        class:list={["sr-only"]}
+        role="status"
+        aria-atomic="true"
+        data-testimonial-status
+      />
+    </Container>
+  </section>
+)}
 
 <script>
-  import "./testimonials";
+  import "./scripts";
 </script>
