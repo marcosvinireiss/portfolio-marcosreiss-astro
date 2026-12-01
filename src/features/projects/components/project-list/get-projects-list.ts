@@ -2,7 +2,7 @@
 
 import { getCollection, type CollectionEntry } from "astro:content";
 
-import type { ProjectsLang } from "../data/projects-list";
+import type { ProjectsLang } from "./i18n";
 
 type Project = CollectionEntry<"projects">;
 

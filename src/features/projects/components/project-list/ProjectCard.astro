@@ -1,11 +1,11 @@
 ---
 // src/features/projects/components/ProjectCard.astro
 
-import type { ProjectListItem } from "../lib/get-projects-list";
+import type { ProjectListItem } from "./get-projects-list";
 import {
   projectsListCopy,
   type ProjectsLang,
-} from "../data/projects-list";
+} from "./i18n";
 
 interface Props {
   project: ProjectListItem;

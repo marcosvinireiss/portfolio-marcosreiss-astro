@@ -87,19 +87,13 @@ const logoDark = siteSettings.branding.logoDark;
           <img
             src={logoLight}
             alt="Marcos Reis"
-            class:list={[
-              "block h-9 w-auto object-contain",
-              "[html.dark_&]:hidden",
-            ]}
+            class:list={["brand-logo-light h-9 w-auto object-contain"]}
           />
 
           <img
             src={logoDark}
             alt="Marcos Reis"
-            class:list={[
-              "hidden h-9 w-auto object-contain",
-              "[html.dark_&]:block",
-            ]}
+            class:list={["brand-logo-dark h-9 w-auto object-contain"]}
           />
         </span>
       ) : (
@@ -218,3 +212,17 @@ const logoDark = siteSettings.branding.logoDark;
     </div>
   </Container>
 </header>
+
+<style>
+  .brand-logo-dark {
+    display: none;
+  }
+
+  :global(html.dark) .brand-logo-light {
+    display: none;
+  }
+
+  :global(html.dark) .brand-logo-dark {
+    display: block;
+  }
+</style>

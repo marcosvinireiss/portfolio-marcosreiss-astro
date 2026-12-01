@@ -18,7 +18,7 @@
   color: var(--color-primary-text);
 }
 
-[data-testimonials][data-testimonials-ready] [data-testimonial]:not([hidden]) {
+[data-testimonials] .is-entering {
   animation: tm-enter 260ms var(--tm-ease) both;
 }
 
@@ -35,8 +35,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-testimonials][data-testimonials-ready]
-    [data-testimonial]:not([hidden]) {
+  [data-testimonials] .is-entering {
     animation: none;
   }
 }

@@ -13,12 +13,12 @@ import { siteSettings } from "@/data/site-settings";
 import {
   projectsListCopy,
   type ProjectsLang,
-} from "../data/projects-list";
+} from "../project-list/i18n";
 
-import { projectDetailCopy } from "../data/project-detail";
-import { getProjectDetail } from "../lib/get-project-detail";
+import { projectDetailCopy } from "./i18n";
+import { getProjectDetail } from "./get-project-detail";
 
-import ProjectMarkdown from "./ProjectMarkdown.astro";
+import ProjectMarkdown from "../ProjectMarkdown.astro";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -164,7 +164,7 @@ const contactHref = whatsapp
 
         {detail.highlight.metrics.length > 0 && (
           <dl class="pd-metrics">
-            {detail.highlight.metrics.map((metric) => (
+            {detail.highlight.metrics.map((metric: { label: unknown; value: unknown; }) => (
               <div>
                 <dt>{metric.label}</dt>
                 <dd>{metric.value}</dd>
@@ -202,7 +202,7 @@ const contactHref = whatsapp
         <h2 id="project-features-title">{copy.features}</h2>
 
         <ul class="pd-feature-list">
-          {detail.caseStudy.features.map((feature) => (
+          {detail.caseStudy.features.map((feature: string | undefined) => (
             <li><ProjectMarkdown content={feature} /></li>
           ))}
         </ul>
@@ -268,7 +268,7 @@ const contactHref = whatsapp
         <h2 id="project-results-title">{copy.results}</h2>
 
         <ul>
-          {detail.caseStudy.results.map((result) => (
+          {detail.caseStudy.results.map((result: string | undefined) => (
             <li><ProjectMarkdown content={result} /></li>
           ))}
         </ul>
@@ -301,7 +301,7 @@ const contactHref = whatsapp
             <section>
               <h3>{copy.challenges}</h3>
               <ul>
-                {detail.caseStudy.challenges.map((challenge) => (
+                {detail.caseStudy.challenges.map((challenge: string | undefined) => (
                   <li><ProjectMarkdown content={challenge} /></li>
                 ))}
               </ul>

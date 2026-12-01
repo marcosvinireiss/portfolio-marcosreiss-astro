@@ -12,9 +12,9 @@ import {
   projectsListCopy,
   type ProjectsLang,
   type ProjectCategory,
-} from "../data/projects-list";
+} from "./i18n";
 
-import { getProjectsList } from "../lib/get-projects-list";
+import { getProjectsList } from "./get-projects-list";
 
 interface Props {
   lang: ProjectsLang;
@@ -118,5 +118,5 @@ const categories = (
 </section>
 
 <script>
-  import "../scripts/projects-list";
+  import "./projects-list";
 </script>
