@@ -4,7 +4,7 @@
 import "@/features/home/components/hero/hero.css";
 
 import { siteSettings } from "@/data/site-settings";
-import { getLangFromUrl, useTranslations } from "@/i18n/utils";
+import { getLangFromUrl } from "@/i18n/utils";
 
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
@@ -15,37 +15,57 @@ import HeroMock from "@/features/home/components/hero/HeroMock.astro";
 import { ArrowUpRight } from "lucide-react";
 
 const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
+
+const content = {
+  "pt-br": {
+    eyebrow: "DESENVOLVIMENTO FULL STACK · SOLUÇÕES DIGITAIS",
+    title: "Seu negócio precisa de mais do que um site.",
+    highlight: "Precisa da solução certa.",
+    description:
+      "Desenvolvo sistemas web, sites e experiências digitais sob medida para empresas e empreendedores que querem organizar processos, fortalecer sua presença digital e tirar novos projetos do papel.",
+    contact: "Conversar sobre meu projeto",
+    projects: "Explorar projetos",
+    portfolio: "PORTFÓLIO",
+    location: "BRASIL · SÃO LUÍS, MA",
+    whatsappMessage:
+      "Olá! Encontrei seu portfólio e gostaria de conversar sobre um projeto.",
+    availability: {
+      available: "Disponível para projetos",
+      upcoming: "Disponível em breve",
+      unavailable: "Indisponível no momento",
+    },
+  },
+  en: {
+    eyebrow: "FULL STACK DEVELOPMENT · DIGITAL SOLUTIONS",
+    title: "Your business needs more than a website.",
+    highlight: "It needs the right solution.",
+    description:
+      "I build custom web systems, websites, and digital experiences for businesses and entrepreneurs looking to streamline processes, strengthen their digital presence, and bring new projects to life.",
+    contact: "Let's discuss your project",
+    projects: "Explore projects",
+    portfolio: "PORTFOLIO",
+    location: "BRAZIL · SÃO LUÍS, MA",
+    whatsappMessage:
+      "Hello! I found your portfolio and would like to discuss a project.",
+    availability: {
+      available: "Available for projects",
+      upcoming: "Available soon",
+      unavailable: "Currently unavailable",
+    },
+  },
+}[lang === "en" ? "en" : "pt-br"];
 
 const { personal, contact, availability } = siteSettings;
 
 const whatsappNumber = contact.whatsapp?.replace(/\D/g, "");
 
-const whatsappMessage =
-  contact.whatsappMessage ||
-  (lang === "en"
-    ? "Hello! I found your portfolio and would like to discuss a project."
-    : "Olá! Encontrei seu portfólio e gostaria de conversar sobre um projeto.");
+const whatsappMessage = contact.whatsappMessage || content.whatsappMessage;
 
 const contactHref = whatsappNumber
   ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`
   : `mailto:${contact.email}`;
 
-const availabilityLabels = {
-  pt: {
-    available: "Disponível para projetos",
-    upcoming: "Disponível em breve",
-    unavailable: "Indisponível no momento",
-  },
-  en: {
-    available: "Available for projects",
-    upcoming: "Available soon",
-    unavailable: "Currently unavailable",
-  },
-};
-
-const availabilityLabel =
-  availabilityLabels[lang === "en" ? "en" : "pt"][availability.status];
+const availabilityLabel = content.availability[availability.status];
 
 const availabilityVariants = {
   available: "success",
@@ -70,10 +90,10 @@ const tokenize = (text: string, endPause: number) => {
   });
 };
 
-const titleWords = tokenize(t.hero.title, 6);
-const highlightWords = tokenize(t.hero.highlight, 0);
+const titleWords = tokenize(content.title, 6);
+const highlightWords = tokenize(content.highlight, 0);
 const totalTicks = tick;
-const fullTitle = `${t.hero.title} ${t.hero.highlight}`;
+const fullTitle = `${content.title} ${content.highlight}`;
 ---
 
 <section
@@ -96,12 +116,15 @@ const fullTitle = `${t.hero.title} ${t.hero.highlight}`;
     <div data-hero-copy class="relative z-2 max-w-170">
       <!-- <Eyebrow className="hv-first mb-7 text-primary-text">
         <span class="size-2 shrink-0 rounded-full bg-primary" />
-        {t.hero.eyebrow}
+        {content.eyebrow}
       </Eyebrow> -->
 
       <!-- Disponibilidade -->
       {showAvailability && (
-        <div class="hv-after flex flex-wrap items-center gap-3 mb-5" style="--k:1">
+        <div
+          class="hv-after flex flex-wrap items-center gap-3 mb-5"
+          style="--k:1"
+        >
           <Badge variant={availabilityVariants[availability.status]} size="md">
             {availabilityLabel}
           </Badge>
@@ -126,13 +149,14 @@ const fullTitle = `${t.hero.title} ${t.hero.highlight}`;
       >
         <span class="sr-only">{fullTitle}</span>
 
-        
         <span aria-hidden="true">
           {titleWords.map((word, i) => (
             <>
               <span class="hv-word">
                 {word.map(({ ch, c }) => (
-                  <span class="hv-ch" data-c={c}>{ch}</span>
+                  <span class="hv-ch" data-c={c}>
+                    {ch}
+                  </span>
                 ))}
               </span>
               {i < titleWords.length - 1 && " "}
@@ -145,7 +169,9 @@ const fullTitle = `${t.hero.title} ${t.hero.highlight}`;
             <>
               <span class="hv-word">
                 {word.map(({ ch, c }) => (
-                  <span class="hv-ch" data-c={c}>{ch}</span>
+                  <span class="hv-ch" data-c={c}>
+                    {ch}
+                  </span>
                 ))}
               </span>
               {i < highlightWords.length - 1 && " "}
@@ -159,11 +185,14 @@ const fullTitle = `${t.hero.title} ${t.hero.highlight}`;
         class="hv-after mt-7 max-w-130 text-base leading-[1.8] text-muted sm:text-lg"
         style="--k:0"
       >
-        {t.hero.description}
+        {content.description}
       </p>
 
       <!-- CTA Buttons -->
-      <div class="hv-after mt-8 flex flex-wrap gap-3 max-sm:flex-col" style="--k:2">
+      <div
+        class="hv-after mt-8 flex flex-wrap gap-3 max-sm:flex-col"
+        style="--k:2"
+      >
         <Button
           href={contactHref}
           variant="accent"
@@ -171,7 +200,7 @@ const fullTitle = `${t.hero.title} ${t.hero.highlight}`;
           external={Boolean(whatsappNumber)}
           className="hv-cta max-sm:w-full"
         >
-          {t.hero.contact}
+          {content.contact}
           <ArrowUpRight class:list={"ml-2 h-4 w-4"} aria-hidden="true" />
         </Button>
 
@@ -181,7 +210,7 @@ const fullTitle = `${t.hero.title} ${t.hero.highlight}`;
           size="lg"
           className="hv-sec max-sm:w-full"
         >
-          {t.hero.projects}
+          {content.projects}
           <span aria-hidden="true">↓</span>
         </Button>
       </div>

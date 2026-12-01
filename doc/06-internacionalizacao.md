@@ -15,8 +15,6 @@ O português é o idioma padrão e ocupa a raiz do site. O inglês utiliza o pre
 
 Os recursos de internacionalização ficam em `src/i18n/`.
 
-O projeto utiliza `useTranslations(lang)` para obter os textos de interface correspondentes ao idioma. `getLangFromUrl()` identifica o idioma a partir da URL.
-
 Ao criar ou alterar textos da interface, manter as traduções sincronizadas nos arquivos de idioma existentes.
 
 ## Conteúdo dos projetos
