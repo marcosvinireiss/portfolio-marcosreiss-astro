@@ -1,6 +1,4 @@
 ---
-// src/features/projects/components/ProjectsList.astro
-
 import "./projects-list.css";
 
 import Container from "@/components/ui/Container.astro";
@@ -24,96 +22,190 @@ const { lang } = Astro.props;
 const copy = projectsListCopy[lang];
 const projects = await getProjectsList(lang);
 
-const categories = (
-  Object.keys(copy.categories) as ProjectCategory[]
-).filter((category) =>
-  projects.some((project) => project.category === category),
+const categories = (Object.keys(copy.categories) as ProjectCategory[]).filter(
+  (category) => projects.some((project) => project.category === category),
 );
+
+const fieldLabelClasses = [
+  "text-[color:var(--muted)]",
+  "[font-family:var(--font-code)] text-[0.7rem] leading-[1.5]",
+];
+
+const fieldControlClasses = [
+  "w-full min-h-[3rem] p-[0.75rem]",
+  "rounded-none border border-solid border-[color:var(--border-strong)]",
+  "bg-[color:var(--background)] text-[color:var(--foreground)]",
+  "[font:inherit] text-[1rem]",
+];
+
+const emptyClasses = ["pl-empty", "py-[3rem]", "text-[color:var(--muted)]"];
+
+const eyebrowClasses = ["mb-6", "text-primary-text"];
 ---
 
 <section
-  class="projects-catalog"
+  class:list={["projects-catalog", "py-[clamp(4rem,8vw,7rem)]"]}
   aria-labelledby="projects-catalog-title"
   data-projects-catalog
   data-results-label={copy.results}
 >
   <Container size="wide">
-    <header class="pl-header">
-      <Eyebrow className="mb-6 text-primary-text">
-        {copy.eyebrow}
-      </Eyebrow>
+    <header
+      class:list={["pl-header", "max-w-220 mb-[clamp(2.5rem,5vw,4rem)]"]}
+    >
+      <Eyebrow className={eyebrowClasses.join(" ")}>{copy.eyebrow}</Eyebrow>
 
-      <h1 id="projects-catalog-title">{copy.heading}</h1>
-      <p>{copy.introduction}</p>
+      <h1
+        id="projects-catalog-title"
+        class:list={[
+          "m-0 max-w-[19ch]",
+          "text-foreground",
+          "font-heading text-[clamp(2.5rem,5.5vw,5rem)]",
+          "font-medium leading-[1.05] tracking-[-0.055em]",
+        ]}
+      >
+        {copy.heading}
+      </h1>
+
+      <p
+        class:list={[
+          "m-0 mt-6 max-w-[52ch]",
+          "text-muted",
+          "text-[1.05rem] leading-[1.8]",
+        ]}
+      >
+        {copy.introduction}
+      </p>
     </header>
 
-    {
-      projects.length > 0 ? (
-        <>
-          <form class="pl-filters" data-project-filters hidden role="search">
-            <div class="pl-field pl-field--search">
-              <label for="projects-search">{copy.search}</label>
-              <input
-                id="projects-search"
-                name="q"
-                type="search"
-                placeholder={copy.placeholder}
-                autocomplete="off"
-                data-project-search
-              />
-            </div>
+    {projects.length > 0 ? (
+      <>
+        <form
+          class:list={[
+            "pl-filters",
+            "flex flex-wrap items-end gap-x-6 gap-y-4",
+            "py-6",
+            "border-y border-solid border-border",
+          ]}
+          data-project-filters
+          hidden
+          role="search"
+        >
+          <div
+            class:list={[
+              "pl-field pl-field--search",
+              "flex min-w-0 flex-[2_1_15rem] flex-col gap-[0.6rem]",
+            ]}
+          >
+            <label for="projects-search" class:list={fieldLabelClasses}>
+              {copy.search}
+            </label>
 
-            <div class="pl-field">
-              <label for="projects-category">{copy.category}</label>
-              <select
-                id="projects-category"
-                name="category"
-                data-project-category
-              >
-                <option value="all">{copy.all}</option>
-                {categories.map((category) => (
-                  <option value={category}>
-                    {copy.categories[category]}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <button
-              type="button"
-              class="pl-clear"
-              data-project-clear
-              hidden
-            >
-              {copy.clear}
-            </button>
-          </form>
-
-          <p class="pl-count" data-project-count>
-            {projects.length} {copy.initialResults}
-          </p>
-
-          <p class="pl-sr-only" role="status" data-project-status></p>
-
-          <ul class="pl-grid">
-            {projects.map((project, index) => (
-              <ProjectCard
-                project={project}
-                lang={lang}
-                priority={index < 2}
-              />
-            ))}
-          </ul>
-
-          <div class="pl-empty" data-project-empty hidden>
-            <h2>{copy.empty}</h2>
-            <p>{copy.emptyHint}</p>
+            <input
+              id="projects-search"
+              name="q"
+              type="search"
+              placeholder={copy.placeholder}
+              autocomplete="off"
+              data-project-search
+              class:list={[
+                ...fieldControlClasses,
+                "placeholder:text-muted",
+              ]}
+            />
           </div>
-        </>
-      ) : (
-        <p class="pl-empty">{copy.noProjects}</p>
-      )
-    }
+
+          <div
+            class:list={[
+              "pl-field",
+              "flex min-w-0 flex-[1_1_15rem] flex-col gap-[0.6rem]",
+            ]}
+          >
+            <label for="projects-category" class:list={fieldLabelClasses}>
+              {copy.category}
+            </label>
+
+            <select
+              id="projects-category"
+              name="category"
+              data-project-category
+              class:list={fieldControlClasses}
+            >
+              <option value="all" class:list={[]}>
+                {copy.all}
+              </option>
+
+              {categories.map((category) => (
+                <option value={category} class:list={[]}>
+                  {copy.categories[category]}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <button
+            type="button"
+            class:list={[
+              "pl-clear",
+              "min-h-[3rem] px-0 py-[0.65rem]",
+              "border-0 bg-transparent text-[color:var(--primary-text)]",
+              "text-[0.85rem] underline underline-offset-[0.35em]",
+            ]}
+            data-project-clear
+            hidden
+          >
+            {copy.clear}
+          </button>
+        </form>
+
+        <p
+          class:list={[
+            "pl-count",
+            "mx-0 mt-[1.5rem] mb-[2rem]",
+            "text-[color:var(--muted)]",
+            "[font-family:var(--font-code)] text-[0.7rem] leading-[1.6]",
+          ]}
+          data-project-count
+        >
+          {projects.length} {copy.initialResults}
+        </p>
+
+        <p
+          class:list={["pl-sr-only", "sr-only"]}
+          role="status"
+          data-project-status
+        ></p>
+
+        <ul
+          class:list={[
+            "pl-grid",
+            "grid grid-cols-1 gap-x-[2rem] gap-y-[3.5rem]",
+            "min-[768px]:grid-cols-2 min-[768px]:gap-y-[4rem]",
+            "m-0 list-none p-0",
+          ]}
+        >
+          {projects.map((project, index) => (
+            <ProjectCard project={project} lang={lang} priority={index < 2} />
+          ))}
+        </ul>
+
+        <div class:list={emptyClasses} data-project-empty hidden>
+          <h2
+            class:list={[
+              "m-0",
+              "text-[color:var(--foreground)]",
+              "[font-family:var(--font-heading)] text-[1.4rem] font-medium",
+            ]}
+          >
+            {copy.empty}
+          </h2>
+
+          <p class:list={["mt-[0.75rem]", "leading-[1.7]"]}>{copy.emptyHint}</p>
+        </div>
+      </>
+    ) : (
+      <p class:list={emptyClasses}>{copy.noProjects}</p>
+    )}
   </Container>
 </section>
 
