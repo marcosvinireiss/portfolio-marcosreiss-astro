@@ -5,9 +5,9 @@
 ======================================== */
 
 [data-hero-copy] {
-  --hv-speed: 55ms; /* tempo por letra */
-  --hv-start: 500ms; /* atraso antes de começar a digitar */
-  --hv-after-ratio: 0.9; /* resto do conteúdo entra com X da digitação (0 a 1+) */
+  --hv-speed: 45ms; /* tempo por letra */
+  --hv-start: 300ms; /* atraso antes de começar a digitar */
+  --hv-after-ratio: 1.05; /* resto do conteúdo entra com X da digitação (0 a 1+) */
   --hv-stagger: 130ms; /* intervalo entre itens (parágrafo, badge, botões...) */
   --hv-reveal-duration: 0.9s; /* duração da entrada de cada item */
 }
@@ -122,8 +122,9 @@
   filter: none;
 }
 
-/* Fallback: se o JS falhar, revela depois de 5s */
-[data-hero-copy]:not([data-revealed]) .hv-after {
+/* Fallback: se o JS falhar (data-state continuar "idle"), revela depois de 5s */
+[data-hero-copy]:has([data-typing][data-state="idle"]):not([data-revealed])
+  .hv-after {
   animation: hv-fallback-up 0.6s ease 5s forwards;
 }
 

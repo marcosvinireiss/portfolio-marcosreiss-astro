@@ -20,17 +20,19 @@ function initHeroTyping() {
   if (!el) return;
 
   const copy = el.closest<HTMLElement>("[data-hero-copy]");
+  const styleSource = copy ?? el;
+
   const chars = Array.from(el.querySelectorAll<HTMLElement>(".hv-ch"));
   const ticks = chars.map((c) => Number(c.dataset.c));
   const total = Number(el.dataset.total);
 
-  const speed = readMs(el, "--hv-speed", 55);
-  const start = readMs(el, "--hv-start", 500);
+  const speed = readMs(styleSource, "--hv-speed", 55);
+  const start = readMs(styleSource, "--hv-start", 300);
 
   const rawRatio = parseFloat(
-    getComputedStyle(el).getPropertyValue("--hv-after-ratio"),
+    getComputedStyle(styleSource).getPropertyValue("--hv-after-ratio"),
   );
-  const ratio = Number.isFinite(rawRatio) ? rawRatio : 0.6;
+  const ratio = Number.isFinite(rawRatio) ? rawRatio : 1;
   const revealAt = total * ratio;
 
   let revealed = false;
@@ -41,17 +43,17 @@ function initHeroTyping() {
     if (copy) copy.dataset.revealed = "true";
   };
 
-  const finish = () => {
+  const finishTyping = () => {
     chars.forEach((c) => {
       c.classList.add("is-on");
       c.classList.remove("is-cur");
     });
-    reveal();
     el.dataset.state = "done";
   };
 
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    finish();
+    finishTyping();
+    reveal();
     return;
   }
 
@@ -71,10 +73,13 @@ function initHeroTyping() {
       next++;
     }
 
+    if (tick >= total && el.dataset.state !== "done") {
+      finishTyping();
+    }
+
     if (tick >= revealAt) reveal();
 
-    if (tick >= total) {
-      finish();
+    if (el.dataset.state === "done" && revealed) {
       return;
     }
 
