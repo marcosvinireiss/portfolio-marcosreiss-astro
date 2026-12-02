@@ -336,5 +336,12 @@ const pixelInit = pixelId
     </main>
     <FloatingWhatsApp />
     <Footer lang={lang} />
+
+    <script>
+      import { initLenis } from "@/lib/lenis";
+
+      initLenis();
+      document.addEventListener("astro:after-swap", initLenis);
+    </script>
   </body>
 </html>

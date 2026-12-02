@@ -3,6 +3,7 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 @import "./motion.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -171,7 +172,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 100px;
 }
 
