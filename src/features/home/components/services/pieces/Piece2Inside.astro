@@ -1,0 +1,306 @@
+---
+// src/features/home/components/services/pieces/Piece2Inside.astro
+import { DotGrid, Root, St, Svg, v, type PieceProps } from "./kit";
+
+type Props = PieceProps;
+
+const { class: cls, className } = Astro.props;
+const finalClass = cls ?? className;
+
+const dash = {
+  fill: "none",
+  stroke: v("muted"),
+  "stroke-width": 1,
+  "stroke-dasharray": "2 1.6",
+};
+
+const tags = [
+  { t: "<title>", x: 3, w: 11 },
+  { t: "meta description", x: 15.5, w: 20.5 },
+  { t: "responsivo", x: 37.5, w: 14 },
+];
+---
+
+<Root ratio="1/1" class={finalClass} bg={v("inset")} piece={2} layer="inside">
+  <Svg H={100}>
+    <DotGrid H={100} />
+
+    {/* frame + chrome */}
+    <rect
+      x="3"
+      y="3"
+      width="90"
+      height="82"
+      rx="1.4"
+      fill={v("panel")}
+      stroke={v("border")}
+      stroke-width="1"
+    />
+    <line x1="3" x2="93" y1="10" y2="10" stroke={v("line")} stroke-width="1" />
+
+    {/* window dots */}
+    {[0, 1, 2].map((d) => (
+      <circle cx={5.6 + d * 2.2} cy="6.5" r="0.6" fill={v("bar")} />
+    ))}
+
+    {/* address bar */}
+    <rect
+      x="16"
+      y="4.4"
+      width="40"
+      height="4.2"
+      rx="2.1"
+      fill={v("surface")}
+      stroke={v("border")}
+      stroke-width="1"
+    />
+    <St x={36} y={7.3} anchor="middle" s={1.85} fill="muted">
+      https://
+    </St>
+
+    {/* sections */}
+    <g data-part="sections">
+      {/* hero */}
+      <rect
+        data-node="hero"
+        x="6"
+        y="14.5"
+        width="84"
+        height="35.5"
+        rx="0.9"
+        {...dash}
+      />
+      <St x={7.6} y={18} s={1.8} fill="muted" weight={500}>
+        hero
+      </St>
+      <rect
+        x="8"
+        y="19.8"
+        width="51.5"
+        height="16.2"
+        rx="0.7"
+        fill={v("surface")}
+        stroke={v("line")}
+        stroke-width="1"
+      />
+
+      {/* cta */}
+      <rect
+        data-node="cta"
+        x="8"
+        y="41.2"
+        width="20"
+        height="7.2"
+        rx="1"
+        fill={v("primary-soft")}
+        stroke={v("primary")}
+        stroke-width="1"
+        stroke-dasharray="2 1.6"
+      />
+      <line
+        data-edge="cta-underline"
+        x1="8"
+        x2="28"
+        y1="48.9"
+        y2="48.9"
+        stroke={v("accent")}
+        stroke-width="1.6"
+      />
+      <St x={29.6} y={45.5} s={1.85} fill="primary-text" weight={500}>
+        cta
+      </St>
+
+      {/* prova */}
+      <rect
+        data-node="prova"
+        x="6"
+        y="51.5"
+        width="84"
+        height="11"
+        rx="0.9"
+        {...dash}
+      />
+      <St x={7.6} y={54.9} s={1.8} fill="muted" weight={500}>
+        prova
+      </St>
+      {[0, 1, 2].map((i) => (
+        <rect
+          x={8 + i * 28.5}
+          y="56.6"
+          width="26"
+          height="4.5"
+          rx="0.6"
+          fill={v("surface")}
+          stroke={v("line")}
+          stroke-width="1"
+        />
+      ))}
+
+      {/* destaque */}
+      <rect x="6" y="63.6" width="84" height="16.2" rx="0.9" {...dash} />
+      <St x={7.6} y={66.9} s={1.8} fill="muted" weight={500}>
+        destaque
+      </St>
+
+      {/* rodape */}
+      <rect
+        data-node="rodape"
+        x="6"
+        y="80.8"
+        width="84"
+        height="3.2"
+        rx="0.7"
+        {...dash}
+      />
+      <St x={88.6} y={83.1} s={1.75} fill="muted" anchor="end">
+        rodapé
+      </St>
+    </g>
+
+    {/* performance */}
+    <g data-part="performance">
+      <St x={62} y={21.2} s={1.8} fill="muted">
+        carregamento
+      </St>
+      <St x={89} y={21.2} s={2.2} fill="primary-text" anchor="end" weight={600}>
+        0,9 s
+      </St>
+      <rect x="62" y="23.2" width="27" height="1.5" rx="0.75" fill={v("bar")} />
+      <rect
+        data-part="load-bar"
+        x="62"
+        y="23.2"
+        width="7"
+        height="1.5"
+        rx="0.75"
+        fill={v("primary")}
+      />
+    </g>
+
+    {/* page builder */}
+    <g data-part="cms">
+      <St x={62} y={30.2} s={1.8} fill="muted">
+        blocos editáveis
+      </St>
+      {[0, 1, 2].map((i) => (
+        <g data-row={i}>
+          <rect
+            x="62"
+            y={32.4 + i * 4.6}
+            width="27"
+            height="3.6"
+            rx="0.6"
+            fill={i === 0 ? v("primary-soft") : v("surface")}
+            stroke={i === 0 ? v("primary") : v("border")}
+            stroke-width="1"
+          />
+          {[0, 1, 2].map((d) => (
+            <circle
+              cx={63.6}
+              cy={34.2 + i * 4.6 + (d - 1) * 0.9}
+              r="0.28"
+              fill={i === 0 ? v("primary-text") : v("muted")}
+            />
+          ))}
+          <rect
+            x="65.6"
+            y={33.7 + i * 4.6}
+            width={[10, 14, 8][i]}
+            height="1"
+            rx="0.5"
+            fill={i === 0 ? v("primary") : v("bar")}
+          />
+        </g>
+      ))}
+    </g>
+
+    {/* phone */}
+    <g data-part="mobile-frame">
+      <rect
+        data-node="mobile"
+        x="68"
+        y="51.5"
+        width="26"
+        height="46.5"
+        rx="3"
+        fill={v("panel")}
+        stroke={v("soft")}
+        stroke-width="1"
+      />
+      <rect
+        x="78.5"
+        y="53.2"
+        width="5"
+        height="0.7"
+        rx="0.35"
+        fill={v("bar")}
+      />
+      <St x={81} y={56.4} s={1.75} fill="muted" anchor="middle">
+        375 px
+      </St>
+
+      <rect x="70.5" y="58.4" width="21" height="9" rx="0.6" {...dash} />
+      <rect
+        x="70.5"
+        y="69.2"
+        width="21"
+        height="4"
+        rx="0.8"
+        fill={v("primary-soft")}
+        stroke={v("primary")}
+        stroke-width="1"
+      />
+      {[0, 1, 2].map((i) => (
+        <rect
+          x={70.5 + i * 7.1}
+          y="75"
+          width="6.4"
+          height="5"
+          rx="0.6"
+          fill={v("surface")}
+          stroke={v("line")}
+          stroke-width="1"
+        />
+      ))}
+      <rect x="70.5" y="81.8" width="21" height="10.2" rx="0.6" {...dash} />
+    </g>
+
+    {/* tags */}
+    <g data-part="tags">
+      {tags.map((t) => (
+        <g data-node={t.t}>
+          <rect
+            x={t.x}
+            y="90"
+            width={t.w}
+            height="4.6"
+            rx="2.3"
+            fill={t.t === "responsivo" ? v("primary-soft") : v("chip")}
+            stroke={t.t === "responsivo" ? v("primary") : v("border")}
+            stroke-width="1"
+          />
+          <St
+            x={t.x + t.w / 2}
+            y={93}
+            anchor="middle"
+            s={1.8}
+            fill={t.t === "responsivo" ? "primary-text" : "soft"}
+          >
+            {t.t}
+          </St>
+        </g>
+      ))}
+      <line
+        data-edge="responsivo"
+        x1="51.5"
+        x2="68"
+        y1="92.3"
+        y2="92.3"
+        stroke={v("primary")}
+        stroke-width="1"
+        stroke-dasharray="1.2 1.2"
+      />
+      <circle cx="68" cy="92.3" r="0.85" fill={v("primary")} />
+    </g>
+  </Svg>
+</Root>

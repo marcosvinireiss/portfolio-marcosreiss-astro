@@ -1,0 +1,550 @@
+---
+// src/features/home/components/services/pieces/Piece2Outside.astro
+import { Abs, Root, Txt, box, v, HAIR, type PieceProps } from "./kit";
+
+type Props = PieceProps & {
+  variant?: "mockup" | "image";
+};
+
+const { class: cls, className, variant = "mockup" } = Astro.props;
+const finalClass = cls ?? className;
+
+const proofs = [
+  { metric: "+148%", label: "Conversão média", accent: true },
+  { metric: "0,9 s", label: "Carregamento", accent: false },
+  { metric: "99/100", label: "Nota no Google", accent: false },
+];
+---
+
+{variant === "image" ? (
+  <Root
+    ratio="1/1"
+    class={finalClass}
+    bg={v("surface")}
+    piece={2}
+    layer="outside"
+  >
+    {/* Desktop: mesmas coordenadas do browser */}
+    <Abs
+      x={3}
+      y={3}
+      w={90}
+      h={82}
+      style={{ overflow: "hidden", borderRadius: "1.2cqw" }}
+    >
+      <img
+        src="/uploads/midas-service-image.webp"
+        alt=""
+        style={{
+          display: "block",
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+        }}
+      />
+    </Abs>
+
+    {/* Mobile: mesmas coordenadas do phone */}
+    <Abs
+      x={68}
+      y={52}
+      w={26}
+      h={46}
+      style={{
+        overflow: "hidden",
+        borderRadius: "3cqw",
+        border: `0.35cqw solid ${v("soft")}`,
+        boxSizing: "border-box",
+      }}
+    >
+      <img
+        src="/uploads/midas-hero-mobile.webp"
+        alt=""
+        style={{
+          display: "block",
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+        }}
+      />
+    </Abs>
+  </Root>
+) : (
+  <Root
+    ratio="1/1"
+    class={finalClass}
+    bg={v("surface")}
+    piece={2}
+    layer="outside"
+  >
+    {/* browser frame */}
+    <Abs
+      data-part="browser"
+      x={3}
+      y={3}
+      w={90}
+      h={82}
+      style={{ ...box(v("panel"), v("border"), 1.2), overflow: "hidden" }}
+    >
+      {/* chrome */}
+      <Abs
+        x={0}
+        y={0}
+        w={90}
+        h={7}
+        style={{
+          borderBottom: `${HAIR} solid ${v("line")}`,
+          background: v("inset"),
+        }}
+      />
+      {[0, 1, 2].map((i) => (
+        <Abs
+          data-part="dot"
+          x={2.6 + i * 2.2}
+          y={2.9}
+          w={1.2}
+          h={1.2}
+          style={{ borderRadius: "50%", background: v("bar") }}
+        />
+      ))}
+      <Abs
+        data-part="address"
+        x={13}
+        y={1.4}
+        w={42}
+        h={4.2}
+        style={box(v("panel"), v("line"), 2.1)}
+      />
+      <Txt x={13} y={1.4} w={42} h={4.2} s={1.85} mono c="muted" align="center">
+        suaempresa.com.br
+      </Txt>
+
+      {/* decorative glow & rings on hero */}
+      <Abs
+        x={60}
+        y={4}
+        w={34}
+        h={34}
+        style={{ borderRadius: "50%", background: v("primary-soft") }}
+      />
+      <Abs
+        x={67}
+        y={10}
+        w={20}
+        h={20}
+        style={{
+          borderRadius: "50%",
+          border: `${HAIR} solid ${v("primary")}`,
+          opacity: "0.55",
+        }}
+      />
+      {/* floating mini card on right hero */}
+      <Abs
+        x={63}
+        y={17.5}
+        w={21}
+        h={12}
+        style={{ ...box(v("surface"), v("border"), 0.9), padding: "1.4cqw" }}
+      >
+        <Txt x={1.8} y={1.8} s={1.5} mono c="muted">
+          LEADS / MÊS
+        </Txt>
+        <Txt x={1.8} y={4.4} s={3.1} weight={700} c="text">
+          342
+        </Txt>
+        <Txt x={11.5} y={5.1} s={1.6} mono weight={600} c="primary-text">
+          +28%
+        </Txt>
+        <Abs
+          x={1.8}
+          y={8.8}
+          w={17.4}
+          h={0.8}
+          style={{ background: v("bar"), borderRadius: "0.4cqw" }}
+        >
+          <Abs
+            x={0}
+            y={0}
+            w={13.5}
+            h={0.8}
+            style={{ background: v("primary"), borderRadius: "0.4cqw" }}
+          />
+        </Abs>
+      </Abs>
+
+      {/* navbar */}
+      <Abs
+        x={5}
+        y={9.4}
+        w={2.6}
+        h={2.6}
+        style={box(v("primary"), undefined, 0.6)}
+      />
+      <Txt x={8.6} y={9.8} s={2} weight={600} c="text">
+        SuaMarca
+      </Txt>
+      <Txt x={45} y={10} s={1.7} c="muted">
+        Serviços
+      </Txt>
+      <Txt x={55} y={10} s={1.7} c="muted">
+        Cases
+      </Txt>
+      <Txt x={63} y={10} s={1.7} c="muted">
+        Sobre
+      </Txt>
+      <Abs
+        x={72}
+        y={9}
+        w={12}
+        h={3.4}
+        style={{
+          ...box(v("surface"), v("border"), 0.6),
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: "1.6cqw",
+          fontWeight: 500,
+          color: v("soft"),
+        }}
+      >
+        Contato
+      </Abs>
+
+      {/* hero */}
+      <div data-part="hero">
+        {/* pill badge */}
+        <Abs
+          x={5}
+          y={15.2}
+          w={23}
+          h={3}
+          style={{
+            ...box(v("primary-soft"), undefined, 1.5),
+            display: "flex",
+            alignItems: "center",
+            paddingLeft: "1.2cqw",
+          }}
+        >
+          <span
+            style={{
+              width: "0.9cqw",
+              height: "0.9cqw",
+              borderRadius: "50%",
+              background: v("primary"),
+              marginRight: "0.9cqw",
+              display: "inline-block",
+            }}
+          />
+          <span
+            style={{
+              fontSize: "1.45cqw",
+              fontWeight: 600,
+              color: v("primary-text"),
+            }}
+          >
+            ALTA CONVERSÃO
+          </span>
+        </Abs>
+
+        {/* headline */}
+        <Txt
+          x={5}
+          y={19.8}
+          s={3.8}
+          weight={700}
+          c="text"
+          style={{ letterSpacing: "-0.02em" }}
+        >
+          Sites que transformam
+        </Txt>
+        <Txt
+          x={5}
+          y={24.4}
+          s={3.8}
+          weight={700}
+          c="text"
+          style={{ letterSpacing: "-0.02em" }}
+        >
+          visitas em clientes.
+        </Txt>
+
+        {/* subtitle */}
+        <Txt x={5} y={30.2} s={1.85} c="soft">
+          Design rápido, claro e pensado para gerar
+        </Txt>
+        <Txt x={5} y={32.8} s={1.85} c="soft">
+          orçamentos todos os dias no seu WhatsApp.
+        </Txt>
+
+        {/* primary CTA + secondary link */}
+        <Abs
+          data-part="cta"
+          x={5}
+          y={37.5}
+          w={22}
+          h={5.4}
+          style={{
+            ...box(v("primary"), undefined, 0.8),
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontSize: "1.85cqw",
+            fontWeight: 600,
+            color: v("panel"),
+          }}
+        >
+          Solicitar proposta →
+        </Abs>
+        <Txt x={29.5} y={39.3} s={1.8} weight={500} c="soft">
+          Ver projetos
+        </Txt>
+      </div>
+
+      {/* proof cards */}
+      <div data-part="proof">
+        {proofs.map((p, i) => (
+          <Abs
+            data-block={i}
+            x={5 + i * 28.5}
+            y={47.5}
+            w={26}
+            h={9.5}
+            style={box(v("surface"), v("line"), 0.8)}
+          >
+            <Txt
+              x={2.2}
+              y={1.8}
+              s={2.8}
+              weight={700}
+              c={p.accent ? "primary-text" : "text"}
+            >
+              {p.metric}
+            </Txt>
+            <Txt x={2.2} y={5.6} s={1.7} c="muted">
+              {p.label}
+            </Txt>
+          </Abs>
+        ))}
+      </div>
+
+      {/* feature section */}
+      <div data-part="feature">
+        <Abs
+          x={5}
+          y={59.8}
+          w={32}
+          h={15.5}
+          style={{ ...box(v("inset"), v("line"), 0.8), overflow: "hidden" }}
+        >
+          {/* mini visual preview inside feature */}
+          <Abs
+            x={3}
+            y={2.6}
+            w={8}
+            h={8}
+            style={{ borderRadius: "50%", background: v("primary") }}
+          />
+          <Abs
+            x={9.5}
+            y={5.2}
+            w={19.5}
+            h={8.5}
+            style={{ ...box(v("panel"), v("border"), 0.7), padding: "1.2cqw" }}
+          >
+            <Txt x={1.4} y={1.5} s={1.5} weight={600} c="text">
+              SEO & Velocidade
+            </Txt>
+            <Txt x={1.4} y={4.2} s={1.4} mono c="primary-text">
+              ✓ 100% responsivo
+            </Txt>
+          </Abs>
+          <Abs
+            x={0}
+            y={13.7}
+            w={32}
+            h={0.2}
+            style={{ background: v("border") }}
+          />
+        </Abs>
+
+        <Txt x={40.5} y={60.6} s={2.4} weight={600} c="text">
+          Estrutura pronta para vender
+        </Txt>
+        <Txt x={40.5} y={64.4} s={1.75} c="soft">
+          Textos persuasivos, carregamento instantâneo
+        </Txt>
+        <Txt x={40.5} y={67} s={1.75} c="soft">
+          e painel simples para você editar quando quiser.
+        </Txt>
+        <Txt x={40.5} y={70.8} s={1.65} mono weight={500} c="primary-text">
+          ✓ Google PageSpeed 99+ ✓ Domínio & SSL
+        </Txt>
+      </div>
+
+      {/* footer */}
+      <Abs
+        data-part="footer"
+        x={0}
+        y={78}
+        w={90}
+        h={4}
+        style={{
+          borderTop: `${HAIR} solid ${v("line")}`,
+          background: v("inset"),
+        }}
+      >
+        <Txt x={5} y={1.3} s={1.5} mono c="muted">
+          © 2026 SuaMarca
+        </Txt>
+        <Txt x={46} y={1.3} s={1.5} c="muted">
+          Política de Privacidade · Termos
+        </Txt>
+      </Abs>
+    </Abs>
+
+    {/* phone (mobile mirror) */}
+    <Abs
+      data-part="phone"
+      x={68}
+      y={52}
+      w={26}
+      h={46}
+      style={{
+        ...box(v("panel"), v("soft"), 3),
+        borderWidth: "0.35cqw",
+        overflow: "hidden",
+      }}
+    >
+      {/* speaker notch */}
+      <Abs
+        x={10}
+        y={1.3}
+        w={6}
+        h={0.8}
+        style={{ background: v("bar"), borderRadius: "0.5cqw" }}
+      />
+
+      {/* mobile header */}
+      <Abs
+        x={2.4}
+        y={3.4}
+        w={1.8}
+        h={1.8}
+        style={box(v("primary"), undefined, 0.4)}
+      />
+      <Txt x={5} y={3.5} s={1.5} weight={600} c="text">
+        SuaMarca
+      </Txt>
+      <Abs x={21.5} y={3.8} w={2} h={0.3} style={{ background: v("soft") }} />
+      <Abs x={21.5} y={4.6} w={2} h={0.3} style={{ background: v("soft") }} />
+
+      {/* mobile hero */}
+      <Txt
+        x={2.4}
+        y={7.4}
+        s={2.3}
+        weight={700}
+        c="text"
+        style={{ letterSpacing: "-0.02em" }}
+      >
+        Sites que geram
+      </Txt>
+      <Txt
+        x={2.4}
+        y={10.2}
+        s={2.3}
+        weight={700}
+        c="text"
+        style={{ letterSpacing: "-0.02em" }}
+      >
+        mais clientes.
+      </Txt>
+      <Txt x={2.4} y={13.6} s={1.45} c="soft">
+        Rápido, claro e direto
+      </Txt>
+      <Txt x={2.4} y={15.5} s={1.45} c="soft">
+        no seu WhatsApp.
+      </Txt>
+
+      {/* mobile CTA */}
+      <Abs
+        data-part="cta"
+        x={2.4}
+        y={18.4}
+        w={21.2}
+        h={4}
+        style={{
+          ...box(v("primary"), undefined, 0.8),
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: "1.55cqw",
+          fontWeight: 600,
+          color: v("panel"),
+        }}
+      >
+        Solicitar proposta
+      </Abs>
+
+      {/* mobile proof mini-cards */}
+      {[
+        { m: "+148%", l: "Conv." },
+        { m: "0,9 s", l: "Load" },
+        { m: "99", l: "SEO" },
+      ].map((item, i) => (
+        <Abs
+          data-block={i}
+          x={2.4 + i * 7.2}
+          y={24.2}
+          w={6.7}
+          h={5.4}
+          style={box(v("surface"), v("line"), 0.6)}
+        >
+          <Txt
+            x={0.8}
+            y={1}
+            s={1.55}
+            weight={700}
+            c={i === 0 ? "primary-text" : "text"}
+          >
+            {item.m}
+          </Txt>
+          <Txt x={0.8} y={3.2} s={1.25} c="muted">
+            {item.l}
+          </Txt>
+        </Abs>
+      ))}
+
+      {/* mobile visual card */}
+      <Abs
+        x={2.4}
+        y={31.4}
+        w={21.2}
+        h={11.5}
+        style={{ ...box(v("inset"), v("line"), 0.7), overflow: "hidden" }}
+      >
+        <Abs
+          x={2.4}
+          y={2.2}
+          w={5.5}
+          h={5.5}
+          style={{ borderRadius: "50%", background: v("primary") }}
+        />
+        <Abs
+          x={6.5}
+          y={4.2}
+          w={12.5}
+          h={6.2}
+          style={{ ...box(v("panel"), v("border"), 0.6) }}
+        >
+          <Txt x={1.2} y={1.3} s={1.35} weight={600} c="text">
+            342 leads
+          </Txt>
+          <Txt x={1.2} y={3.4} s={1.25} mono c="primary-text">
+            +28% mês
+          </Txt>
+        </Abs>
+      </Abs>
+    </Abs>
+  </Root>
+)}

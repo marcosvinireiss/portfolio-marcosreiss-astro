@@ -1,0 +1,356 @@
+---
+// src/features/home/components/services/pieces/Piece3Outside.astro
+import { Abs, Root, Txt, box, v, HAIR, MONO, type PieceProps } from "./kit";
+
+type Props = PieceProps & {
+  variant?: "mockup" | "image";
+};
+
+const { class: cls, className, variant = "mockup" } = Astro.props;
+const finalClass = cls ?? className;
+
+const executions = [
+  {
+    id: "#1044",
+    name: "Alerta de pendente",
+    time: "12:44:31",
+    status: "error",
+    badge: "FALHA",
+  },
+  {
+    id: "#1043",
+    name: "Pagamento validado",
+    time: "12:43:12",
+    status: "success",
+    badge: "200 OK",
+  },
+  {
+    id: "#1042",
+    name: "Pedido recebido · M. Costa",
+    time: "12:42:08",
+    status: "success",
+    badge: "200 OK",
+  },
+];
+
+const metrics = [
+  { label: "sucesso", value: "128", color: "primary-text" },
+  { label: "falhas", value: "03", color: "accent-text" },
+  { label: "taxa de êxito", value: "98,2%", color: "text" },
+];
+---
+
+{variant === "image" ? (
+  <Root
+    ratio="1/1"
+    class={finalClass}
+    bg={v("surface")}
+    piece={3}
+    layer="outside"
+  >
+    <img
+      src="/uploads/api-integracao.webp"
+      alt=""
+      style={{
+        display: "block",
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+      }}
+    />
+  </Root>
+) : (
+  <Root
+    ratio="1/1"
+    class={finalClass}
+    bg={v("surface")}
+    piece={3}
+    layer="outside"
+  >
+    {/* Header */}
+    <Abs x={6} y={5.5} w={88} h={6}>
+      <Txt x={0} y={1.4} s={1.85} mono c="muted" weight={500}>
+        AUTOMAÇÃO / MONITOR
+      </Txt>
+
+      <Abs
+        x={67}
+        y={0.2}
+        w={21}
+        h={4.6}
+        style={{
+          ...box(v("primary-soft"), v("primary"), 2.3),
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: "1cqw",
+          fontFamily: MONO,
+          fontSize: "1.7cqw",
+          fontWeight: 600,
+          color: v("primary-text"),
+        }}
+      >
+        <span
+          style={{
+            width: "1cqw",
+            height: "1cqw",
+            borderRadius: "50%",
+            background: v("primary"),
+            display: "inline-block",
+          }}
+        />
+        ATIVO
+      </Abs>
+    </Abs>
+
+    {/* Workflow identity card */}
+    <Abs
+      data-part="identity"
+      x={6}
+      y={13}
+      w={88}
+      h={18.5}
+      style={box(v("panel"), v("border"), 1.2)}
+    >
+      <Txt x={3} y={2.8} s={2.9} weight={600} c="text">
+        Automação de Pedidos
+      </Txt>
+
+      {/* n8n badge */}
+      <Abs
+        x={75}
+        y={2.6}
+        w={10}
+        h={3.6}
+        style={{
+          ...box(v("accent-soft"), v("accent"), 0.8),
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontFamily: MONO,
+          fontSize: "1.65cqw",
+          fontWeight: 700,
+          color: v("accent-text"),
+        }}
+      >
+        n8n
+      </Abs>
+
+      <Txt x={3} y={7.4} s={1.75} mono c="muted">
+        workflow_01 · produção · webhook
+      </Txt>
+
+      <Abs x={3} y={11.8} w={82} h={0.2} style={{ background: v("line") }} />
+
+      <Txt x={3} y={13.8} s={1.7} mono c="muted">
+        última execução
+      </Txt>
+
+      <Txt
+        x={55}
+        y={13.8}
+        w={30}
+        s={1.8}
+        mono
+        weight={500}
+        c="primary-text"
+        align="right"
+      >
+        12:44:31 · há 12 s
+      </Txt>
+    </Abs>
+
+    {/* Metrics */}
+    <Abs x={6} y={34} w={88} h={14.5}>
+      {metrics.map((metric, index) => (
+        <Abs
+          data-part="metric"
+          x={index * 30.2}
+          y={0}
+          w={27.6}
+          h={14.5}
+          style={box(v("panel"), v("border"), 1)}
+        >
+          <Txt x={2.4} y={2.5} s={3.2} c={metric.color} weight={600}>
+            {metric.value}
+          </Txt>
+
+          <Txt x={2.4} y={8.2} s={1.65} mono c="muted">
+            {metric.label}
+          </Txt>
+        </Abs>
+      ))}
+    </Abs>
+
+    {/* Executions window */}
+    <Abs
+      data-part="window"
+      data-window="executions"
+      x={6}
+      y={51}
+      w={88}
+      h={35.5}
+      style={{
+        ...box(v("panel"), v("border"), 1.2),
+        overflow: "hidden",
+      }}
+    >
+      <Abs
+        x={0}
+        y={0}
+        w={88}
+        h={6.5}
+        style={{
+          background: v("inset"),
+          borderBottom: `${HAIR} solid ${v("line")}`,
+        }}
+      />
+
+      <Txt x={3} y={2} s={2.1} weight={600} c="text">
+        Execuções recentes
+      </Txt>
+
+      <Txt x={58} y={2.2} w={27} s={1.65} mono c="muted" align="right">
+        tempo real
+      </Txt>
+
+      {executions.map((execution, index) => {
+        const isSuccess = execution.status === "success";
+        return (
+          <div data-row={index}>
+            <Abs
+              x={3}
+              y={9.4 + index * 8.2}
+              w={1.8}
+              h={1.8}
+              style={{
+                borderRadius: "50%",
+                background: v(isSuccess ? "primary" : "accent"),
+              }}
+            />
+
+            <Txt
+              x={6.4}
+              y={8.8 + index * 8.2}
+              s={1.9}
+              mono
+              weight={600}
+              c="text"
+            >
+              {execution.id}
+            </Txt>
+
+            <Txt x={14.5} y={8.9 + index * 8.2} s={1.85} c="soft">
+              {execution.name}
+            </Txt>
+
+            <Txt
+              x={54}
+              y={9 + index * 8.2}
+              w={18}
+              s={1.65}
+              mono
+              c="muted"
+              align="right"
+            >
+              {execution.time}
+            </Txt>
+
+            <Abs
+              x={74.5}
+              y={8.4 + index * 8.2}
+              w={10.5}
+              h={3}
+              style={{
+                ...box(
+                  v(isSuccess ? "primary-soft" : "accent-soft"),
+                  undefined,
+                  0.6,
+                ),
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontFamily: MONO,
+                fontSize: "1.45cqw",
+                fontWeight: 600,
+                color: v(isSuccess ? "primary-text" : "accent-text"),
+              }}
+            >
+              {execution.badge}
+            </Abs>
+
+            {index < executions.length - 1 && (
+              <Abs
+                x={3}
+                y={14.2 + index * 8.2}
+                w={82}
+                h={0.2}
+                style={{ background: v("line") }}
+              />
+            )}
+          </div>
+        );
+      })}
+
+      <Abs
+        x={0}
+        y={31.2}
+        w={88}
+        h={4.3}
+        style={{
+          background: v("inset"),
+          borderTop: `${HAIR} solid ${v("line")}`,
+        }}
+      >
+        <Txt x={3} y={1.3} s={1.6} mono c="muted">
+          131 execuções hoje
+        </Txt>
+        <Txt x={58} y={1.3} w={27} s={1.6} mono c="primary-text" align="right">
+          ver histórico →
+        </Txt>
+      </Abs>
+    </Abs>
+
+    {/* Footer latency status */}
+    <Abs x={6} y={89.2} w={88} h={6}>
+      <Txt x={0} y={0.5} s={1.7} mono c="muted">
+        latência média
+      </Txt>
+
+      <Txt
+        x={58}
+        y={0.4}
+        w={30}
+        s={1.9}
+        mono
+        weight={600}
+        c="primary-text"
+        align="right"
+      >
+        248 ms
+      </Txt>
+
+      <Abs
+        x={0}
+        y={3.6}
+        w={88}
+        h={1.1}
+        style={{
+          background: v("bar"),
+          borderRadius: "0.6cqw",
+        }}
+      />
+
+      <Abs
+        x={0}
+        y={3.6}
+        w={34}
+        h={1.1}
+        style={{
+          background: v("primary"),
+          borderRadius: "0.6cqw",
+        }}
+      />
+    </Abs>
+  </Root>
+)}

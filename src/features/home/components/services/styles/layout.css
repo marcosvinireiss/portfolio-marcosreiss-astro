@@ -18,16 +18,10 @@
   gap: 2rem;
 }
 
-/* Dimensões dos mockups */
+/* Dimensões uniformes dos mockups (1:1) */
 
-.svc-col[data-service="systems"] {
-  --svc-piece-w: 100%;
-}
-
-.svc-col[data-service="sites"] {
-  --svc-piece-w: 100%;
-}
-
+.svc-col[data-service="systems"],
+.svc-col[data-service="sites"],
 .svc-col[data-service="apis"] {
   --svc-piece-w: 100%;
 }
@@ -106,6 +100,8 @@
   /* Mockup à esquerda */
 
   .svc-figure {
+    display: flex;
+    flex-direction: column;
     align-self: center;
     width: 100%;
   }
@@ -115,16 +111,10 @@
     padding-bottom: 0;
   }
 
-  .svc-col[data-service="systems"] {
-    --svc-piece-w: 100%;
-  }
-
-  .svc-col[data-service="sites"] {
-    --svc-piece-w: 84%;
-  }
-
+  .svc-col[data-service="systems"],
+  .svc-col[data-service="sites"],
   .svc-col[data-service="apis"] {
-    --svc-piece-w: 76%;
+    --svc-piece-w: 100%;
   }
 
   /* Texto à direita */

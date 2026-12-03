@@ -1,0 +1,385 @@
+---
+// src/features/home/components/services/pieces/Piece3Inside.astro
+import { DotGrid, Root, St, Svg, v, type PieceProps } from "./kit";
+
+type Props = PieceProps;
+
+const { class: cls, className } = Astro.props;
+const finalClass = cls ?? className;
+
+const nodes = [
+  {
+    id: "webhook",
+    label: "Webhook",
+    sub: "POST /orders",
+    x: 5,
+    y: 20,
+    w: 24,
+    h: 15,
+    tone: "accent",
+    trigger: true,
+    items: "1 item",
+  },
+  {
+    id: "http",
+    label: "HTTP Request",
+    sub: "GET /api/status",
+    x: 38,
+    y: 20,
+    w: 25,
+    h: 15,
+    tone: "primary",
+    trigger: false,
+    items: "1 item",
+  },
+  {
+    id: "if",
+    label: "IF",
+    sub: "status == paid",
+    x: 72,
+    y: 20,
+    w: 23,
+    h: 15,
+    tone: "accent",
+    trigger: false,
+    items: "",
+  },
+  {
+    id: "database",
+    label: "Postgres",
+    sub: "INSERT order",
+    x: 38,
+    y: 44,
+    w: 25,
+    h: 15,
+    tone: "primary",
+    trigger: false,
+    items: "1 item",
+  },
+  {
+    id: "notify",
+    label: "WhatsApp / Alert",
+    sub: "notify pending",
+    x: 72,
+    y: 44,
+    w: 23,
+    h: 15,
+    tone: "muted",
+    trigger: false,
+    items: "",
+  },
+];
+---
+
+<Root ratio="1/1" class={finalClass} bg={v("inset")} piece={3} layer="inside">
+  <Svg H={100}>
+    <DotGrid H={100} />
+
+    {/* Topbar estilo n8n */}
+    <rect x="0" y="0" width="100" height="10.5" fill={v("panel")} />
+    <line
+      x1="0"
+      x2="100"
+      y1="10.5"
+      y2="10.5"
+      stroke={v("line")}
+      stroke-width="1"
+    />
+
+    {/* Logo / Badge n8n */}
+    <rect
+      x="4.5"
+      y="2.6"
+      width="10.5"
+      height="5.2"
+      rx="1.2"
+      fill={v("accent-soft")}
+      stroke={v("accent")}
+      stroke-width="0.9"
+    />
+    <St x={9.75} y={6} s={2.1} fill="accent" anchor="middle" weight={700}>
+      n8n
+    </St>
+
+    <St x={17.5} y={6} s={2} fill="text" weight={500}>
+      workflow · pedidos
+    </St>
+
+    {/* Toggle Active */}
+    <St x={81.5} y={5.9} s={1.75} fill="primary-text" anchor="end" weight={600}>
+      Active
+    </St>
+    <rect
+      x="83.5"
+      y="3.3"
+      width="8.5"
+      height="4.2"
+      rx="2.1"
+      fill={v("primary")}
+    />
+    <circle cx="89.8" cy="5.4" r="1.4" fill={v("panel")} />
+
+    {/* Conexões Bezier estilo n8n */}
+    <g data-part="connections" fill="none">
+      {/* Webhook -> HTTP Request */}
+      <path
+        d="M 29 27.5 C 33.5 27.5, 33.5 27.5, 38 27.5"
+        stroke={v("primary")}
+        stroke-width="1.2"
+      />
+      <rect
+        x="30.5"
+        y="24.2"
+        width="6"
+        height="2.6"
+        rx="0.6"
+        fill={v("inset")}
+      />
+      <St x={33.5} y={26} s={1.45} fill="primary-text" anchor="middle">
+        1
+      </St>
+
+      {/* HTTP Request -> IF */}
+      <path
+        d="M 63 27.5 C 67.5 27.5, 67.5 27.5, 72 27.5"
+        stroke={v("primary")}
+        stroke-width="1.2"
+      />
+      <rect
+        x="64.5"
+        y="24.2"
+        width="6"
+        height="2.6"
+        rx="0.6"
+        fill={v("inset")}
+      />
+      <St x={67.5} y={26} s={1.45} fill="primary-text" anchor="middle">
+        1
+      </St>
+
+      {/* IF (true) -> Postgres */}
+      <path
+        d="M 95 25.2 C 99 25.2, 99 39.5, 66 39.5 C 34 39.5, 33 51.5, 38 51.5"
+        stroke={v("primary")}
+        stroke-width="1.15"
+      />
+      <rect
+        x="53"
+        y="38.1"
+        width="9"
+        height="2.8"
+        rx="0.7"
+        fill={v("inset")}
+        stroke={v("line")}
+        stroke-width="0.6"
+      />
+      <St
+        x={57.5}
+        y={40}
+        s={1.5}
+        fill="primary-text"
+        anchor="middle"
+        weight={600}
+      >
+        true
+      </St>
+
+      {/* IF (false) -> WhatsApp */}
+      <path
+        d="M 95 30.2 C 98.5 30.2, 98.5 41.5, 83.5 41.5 C 68.5 41.5, 68.5 51.5, 72 51.5"
+        stroke={v("accent")}
+        stroke-width="1.1"
+        stroke-dasharray="1.4 1.2"
+      />
+      <rect
+        x="78.5"
+        y="40.1"
+        width="10"
+        height="2.8"
+        rx="0.7"
+        fill={v("inset")}
+        stroke={v("line")}
+        stroke-width="0.6"
+      />
+      <St x={83.5} y={42} s={1.5} fill="accent" anchor="middle" weight={600}>
+        false
+      </St>
+    </g>
+
+    {/* Nodes n8n */}
+    {nodes.map((node) => {
+      const isExecuted = node.id !== "notify";
+      const borderColor =
+        node.tone === "accent"
+          ? v("accent")
+          : node.tone === "primary"
+            ? v("primary")
+            : v("border");
+      const badgeBg =
+        node.tone === "accent"
+          ? v("accent-soft")
+          : node.tone === "primary"
+            ? v("primary-soft")
+            : v("surface");
+      const badgeText =
+        node.tone === "accent"
+          ? "accent-text"
+          : node.tone === "primary"
+            ? "primary-text"
+            : "muted";
+
+      return (
+        <g data-node={node.id} data-state={isExecuted ? "success" : "idle"}>
+          {/* Corpo do Node */}
+          <rect
+            x={node.x}
+            y={node.y}
+            width={node.w}
+            height={node.h}
+            rx={node.trigger ? "3.5" : "1.4"}
+            fill={v("panel")}
+            stroke={borderColor}
+            stroke-width="1"
+          />
+
+          {/* Faixa lateral / ícone do tipo de node */}
+          <rect
+            x={node.x + 1.6}
+            y={node.y + 2.2}
+            width="4.2"
+            height="4.2"
+            rx="0.9"
+            fill={badgeBg}
+          />
+          <circle
+            cx={node.x + 3.7}
+            cy={node.y + 4.3}
+            r="0.95"
+            fill={v(node.tone === "muted" ? "muted" : node.tone)}
+          />
+
+          {/* Check de execução no canto superior direito */}
+          {isExecuted && (
+            <g>
+              <circle
+                cx={node.x + node.w - 2.4}
+                cy={node.y + 2.5}
+                r="1.2"
+                fill={v("primary-soft")}
+              />
+              <St
+                x={node.x + node.w - 2.4}
+                y={node.y + 3.1}
+                s={1.5}
+                fill="primary-text"
+                anchor="middle"
+                weight={700}
+              >
+                ✓
+              </St>
+            </g>
+          )}
+
+          {/* Título e subtítulo */}
+          <St
+            x={node.x + 7}
+            y={node.y + 5.1}
+            s={1.85}
+            fill="text"
+            weight={600}
+            mono={false}
+          >
+            {node.label}
+          </St>
+          <St x={node.x + 2} y={node.y + 10.6} s={1.55} fill="muted">
+            {node.sub}
+          </St>
+
+          {/* Portas de entrada / saída (handles laterais estilo n8n) */}
+          {!node.trigger && (
+            <circle
+              cx={node.x}
+              cy={node.y + node.h / 2}
+              r="0.95"
+              fill={v("panel")}
+              stroke={borderColor}
+              stroke-width="0.9"
+            />
+          )}
+          <circle
+            cx={node.x + node.w}
+            cy={node.y + node.h / 2}
+            r="0.95"
+            fill={v("panel")}
+            stroke={borderColor}
+            stroke-width="0.9"
+          />
+
+          {/* Tag inferior de itens processados */}
+          {node.items && (
+            <St
+              x={node.x + node.w - 1.8}
+              y={node.y + 13.5}
+              s={1.35}
+              fill={badgeText}
+              anchor="end"
+            >
+              {node.items}
+            </St>
+          )}
+        </g>
+      );
+    })}
+
+    {/* Painel de Execution Payload (Output JSON) */}
+    <g data-part="payload">
+      <St x={5} y={65.5} s={1.7} fill="muted" weight={500}>
+        OUTPUT · JSON
+      </St>
+      <St x={95} y={65.5} s={1.7} fill="primary-text" anchor="end" weight={600}>
+        248 ms · 200 OK
+      </St>
+
+      <rect
+        x="5"
+        y="67.5"
+        width="90"
+        height="22.5"
+        rx="1.2"
+        fill={v("panel")}
+        stroke={v("border")}
+        stroke-width="1"
+      />
+
+      <St x={8} y={73} s={1.85} fill="soft">
+        {'{ "order_id": '}
+        <tspan fill={v("fn")}>1042</tspan>
+        {', "customer": '}
+        <tspan fill={v("str")}>"M. Costa"</tspan>
+        {","}
+      </St>
+      <St x={8} y={78.5} s={1.85} fill="soft">
+        {'  "status": '}
+        <tspan fill={v("primary-text")} font-weight="600">
+          "paid"
+        </tspan>
+        {', "synced": '}
+        <tspan fill={v("kw")}>true</tspan>
+        {","}
+      </St>
+      <St x={8} y={84} s={1.85} fill="soft">
+        {'  "total": '}
+        <tspan fill={v("fn")}>890.00</tspan>
+        {" }"}
+      </St>
+    </g>
+
+    {/* Rodapé / Status bar n8n */}
+    <St x={5} y={95.5} s={1.7} fill="faint">
+      n8n engine · webhook trigger
+    </St>
+    <St x={95} y={95.5} s={1.7} fill="primary-text" anchor="end">
+      4/5 nodes executados
+    </St>
+  </Svg>
+</Root>
