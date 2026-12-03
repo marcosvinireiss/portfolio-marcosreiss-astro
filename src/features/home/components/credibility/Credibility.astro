@@ -323,5 +323,69 @@ const total = String(copy.items.length).padStart(2, "0");
       });
   }
 
-  updateCredibilityDays();
+  /**
+   * Activates credibility items when they reach the viewport.
+   * Each item animates independently of scroll progress.
+   */
+  function initCredibilityMotion() {
+    const root = document.querySelector<HTMLElement>("[data-credibility]");
+    if (!root) return;
+
+    const list = root.querySelector<HTMLElement>(".credibility-list");
+    const items = root.querySelectorAll<HTMLElement>(".credibility-item");
+
+    if (!list || !items.length) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+
+    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+      list.classList.add("is-visible");
+      items.forEach((item) => item.classList.add("is-visible"));
+      return;
+    }
+
+    const listObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          list.classList.add("is-visible");
+          observer.disconnect();
+        });
+      },
+      {
+        threshold: 0.05,
+      },
+    );
+
+    listObserver.observe(list);
+
+    const itemObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.15,
+        rootMargin: "0px 0px -70% 0px",
+      },
+    );
+
+    items.forEach((item) => itemObserver.observe(item));
+  }
+
+  function initCredibility() {
+    updateCredibilityDays();
+    initCredibilityMotion();
+  }
+
+  document.addEventListener("astro:page-load", initCredibility);
+
+  initCredibility();
 </script>
