@@ -1,7 +1,7 @@
 /* src/features/home/components/services/styles/lens.css */
 
 /* ========================================
-   Lente: o raio (--lr) é animável; posição (--lx / --ly) vem do JS
+   Lente: raio animável e posição controlada pelo JS
 ======================================== */
 
 @property --lr {
@@ -16,33 +16,40 @@
   transition: --lr 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Mouse: abre a lente */
 .svc-layers[data-lens="on"] {
   --lr: var(--lens-r);
 }
 
-/* Camada "por dentro": recortada em círculo */
+/* Botão: expande até cobrir toda a peça */
+.svc-layers[data-pinned="true"] {
+  --lr: 200vmax;
+}
+
+/* Camada interna */
 .svc-layer--inside {
   clip-path: circle(var(--lr) at var(--lx, 50%) var(--ly, 50%));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
   transition:
     opacity 0.3s ease,
-    visibility 0s linear 0.3s;
+    visibility 0s linear 0.45s;
 }
 
-.svc-layers[data-lens="on"] .svc-layer--inside {
-  opacity: 1;
-  visibility: visible;
-  transition-delay: 0s;
-}
-
-/* Modo fixo (botão): camada inteira, sem recorte */
+/* Mouse ou botão: mostra a camada interna */
+.svc-layers[data-lens="on"] .svc-layer--inside,
 .svc-layers[data-pinned="true"] .svc-layer--inside {
   opacity: 1;
   visibility: visible;
-  clip-path: none;
   transition-delay: 0s;
 }
 
-/* Anel da lente */
+/* ========================================
+   Anel da lente
+======================================== */
+
 .svc-lens {
   position: absolute;
   left: var(--lx, 50%);
@@ -92,7 +99,7 @@
 }
 
 /* ========================================
-   Linha de controles abaixo da peça (altura fixa: mantém a bancada alinhada)
+   Controles
 ======================================== */
 
 .svc-controls {
@@ -119,7 +126,6 @@
   }
 }
 
-/* Some depois da primeira interação */
 .svc-figure[data-used="true"] .svc-hint {
   opacity: 0;
 }
@@ -148,7 +154,7 @@
   background: var(--primary-soft);
 }
 
-/* Ícone de lupa feito em CSS */
+/* Ícone da lupa */
 .svc-toggle-icon {
   position: relative;
   width: 0.7rem;
@@ -168,6 +174,7 @@
   rotate: 45deg;
 }
 
+/* Acessibilidade */
 @media (prefers-reduced-motion: reduce) {
   .svc-layers,
   .svc-layer--inside,
