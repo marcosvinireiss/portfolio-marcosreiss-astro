@@ -1,104 +1,160 @@
 ---
 // src/features/home/components/projects/Projects.astro
 
-import "./projects.css";
+import { getCollection } from "astro:content";
+import { ArrowUpRight } from "lucide-react";
 
+import Button from "@/components/ui/Button.astro";
 import Container from "@/components/ui/Container.astro";
 import Eyebrow from "@/components/ui/Eyebrow.astro";
 import { getLangFromUrl } from "@/i18n/utils";
 
-import ProjectChapter from "./components/ProjectChapter.astro";
-import { projectsSectionCopy } from "./i18n";
-import { getChapters } from "./chapter";
-
 const lang = getLangFromUrl(Astro.url) === "en" ? "en" : "pt";
-const copy = projectsSectionCopy[lang];
-const chapters = await getChapters(lang);
 
-const labels = {
+const copy = {
   pt: {
-    title: "Problemas diferentes. Soluções que saíram do papel.",
-    allProjects: "Explorar todos os projetos",
+    eyebrow: "Projetos em destaque",
+    title: "Soluções que saíram do papel.",
+    allProjects: "Ver todos os projetos",
+    viewDetails: "Ver projeto",
     closing:
-      "Cada negócio pede uma solução própria. Estes são alguns exemplos.",
+      "Cada negócio pede uma solução própria. Veja outros projetos desenvolvidos.",
   },
   en: {
-    title: "Different problems. Solutions put into practice.",
-    allProjects: "Explore all projects",
-    closing: "Every business needs its own solution. These are a few examples.",
+    eyebrow: "Featured projects",
+    title: "Solutions put into practice.",
+    allProjects: "View all projects",
+    viewDetails: "View project",
+    closing:
+      "Every business needs its own solution. Explore more projects built.",
   },
 }[lang];
 
-const allProjectsHref = lang === "en" ? "/en/projects/" : "/projetos/";
+const basePath = lang === "en" ? "/en/projects/" : "/projetos/";
+const allProjectsHref = basePath;
+
+const targetIds = ["sindjus-ma", "prismaflow", "inflow-connect"] as const;
+const allEntries = await getCollection("projects");
+
+const cards = targetIds
+  .map((id) => allEntries.find((entry) => entry.id === id))
+  .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry))
+  .map((entry) => {
+    const { data } = entry;
+    const isExternal = data.kind === "external";
+    const presentation = lang === "en" ? data.presentation : data.apresentacao;
+
+    return {
+      id: entry.id,
+      title: lang === "en" ? data.presentation.title : data.title,
+      subtitle: presentation.subtitle,
+      image: data.thumb?.desktop ?? data.gallery?.[0]?.src ?? "",
+      alt: data.gallery?.[0]?.alt ?? data.title,
+      href: isExternal
+        ? (data.links.liveUrl ?? "#")
+        : `${basePath}${entry.id}/`,
+      external: isExternal,
+    };
+  });
 ---
 
 <section
   id="projetos"
-  class="prj-section"
   aria-labelledby="projects-title"
-  data-projects-section
+  class="relative pt-24 sm:pt-28 lg:pt-40"
 >
   <Container size="wide">
-    <header class="prj-section-header">
+    <!-- Cabeçalho mobile-first -->
+    <header class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
       <div>
-        <Eyebrow className="mb-6 text-primary-text">{copy.eyebrow}</Eyebrow>
+        <Eyebrow className="mb-4 text-primary-text sm:mb-5">
+          {copy.eyebrow}
+        </Eyebrow>
 
-        <h2 id="projects-title" class="prj-section-title">
-          {labels.title}
+        <h2
+          id="projects-title"
+          class="m-0 font-heading text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.08] tracking-tighter text-foreground"
+        >
+          {copy.title}
         </h2>
       </div>
 
-      <a class="prj-link" href={allProjectsHref}>
-        {labels.allProjects}
-        <span aria-hidden="true">↗</span>
+      <a
+        href={allProjectsHref}
+        class="group inline-flex items-center gap-1.5 self-start font-mono text-xs uppercase tracking-[0.06em] text-primary-text underline decoration-primary-text/40 underline-offset-[0.35em] transition-colors hover:decoration-primary-text sm:self-end"
+      >
+        <span>{copy.allProjects}</span>
+        <ArrowUpRight
+          className="size-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          aria-hidden="true"
+        />
       </a>
     </header>
 
-    <nav
-      class="prj-progress"
-      aria-label={
-        lang === "en"
-          ? "Featured project navigation"
-          : "Navegação dos projetos em destaque"
-      }
-      data-project-progress
-    >
-      <div class="prj-progress-track" aria-hidden="true">
-        <span data-project-progress-fill></span>
-      </div>
+    <!-- 3 cards quadrados em uma única linha no desktop -->
+    <div class="mt-12 grid grid-cols-1 gap-8 sm:mt-14 sm:grid-cols-3 sm:gap-6 lg:gap-8">
+      {cards.map((project) => (
+        <article class="group flex flex-col">
+          <a
+            href={project.href}
+            target={project.external ? "_blank" : undefined}
+            rel={project.external ? "noopener noreferrer" : undefined}
+            class="flex flex-col no-underline"
+          >
+            {/* Imagem quadrada 1:1 */}
+            <div class="relative aspect-square w-full overflow-hidden border border-border-strong bg-surface">
+              {project.image && (
+                <img
+                  src={project.image}
+                  alt={project.alt}
+                  loading="lazy"
+                  decoding="async"
+                  class="block size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+              )}
+            </div>
 
-      <ol class="prj-progress-items">
-        {chapters.map((chapter, index) => (
-          <li>
-            <a href={`#project-${chapter.id}`} data-project-nav={chapter.id}>
-              <span class="prj-progress-number" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
+            {/* Título, subtítulo e link */}
+            <div class="mt-4 flex flex-col">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="m-0 font-heading text-xl font-semibold leading-tight tracking-tight text-foreground transition-colors group-hover:text-primary-text sm:text-[1.35rem]">
+                  {project.title}
+                </h3>
+
+                <ArrowUpRight
+                  className="mt-0.5 size-4 shrink-0 text-primary-text transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </div>
+
+              <p class="mt-1.5 mb-0 line-clamp-2 text-sm leading-relaxed text-muted">
+                {project.subtitle}
+              </p>
+
+              <span class="mt-3 inline-flex items-center gap-1 font-mono text-[0.7rem] uppercase tracking-[0.06em] text-primary-text underline decoration-primary-text/40 underline-offset-[0.3em] transition-colors group-hover:decoration-primary-text">
+                {copy.viewDetails}
               </span>
-
-              <span class="prj-progress-name">{chapter.title}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
-
-    <div class="prj-chapters">
-      {chapters.map((chapter) => (
-        <ProjectChapter chapter={chapter} lang={lang} total={chapters.length} />
+            </div>
+          </a>
+        </article>
       ))}
     </div>
 
-    <footer class="prj-section-footer">
-      <p>{labels.closing}</p>
+    <!-- CTA final -->
+    <footer class="mt-14 flex flex-col gap-5 border-t border-border pt-8 sm:mt-16 sm:flex-row sm:items-center sm:justify-between">
+      <p class="m-0 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+        {copy.closing}
+      </p>
 
-      <a class="prj-link" href={allProjectsHref}>
-        {labels.allProjects}
-        <span aria-hidden="true">↗</span>
-      </a>
+      <Button
+        href={allProjectsHref}
+        variant="accent"
+        size="md"
+        className="w-full justify-center sm:w-auto"
+      >
+        <span>{copy.allProjects}</span>
+        <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+      </Button>
     </footer>
   </Container>
 </section>
-
-<script>
-  import "./scripts";
-</script>
