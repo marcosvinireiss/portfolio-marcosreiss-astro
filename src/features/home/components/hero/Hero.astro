@@ -112,7 +112,7 @@ const fullTitle = `${content.title} ${content.highlight}`;
     className="grid items-center gap-10 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-20 lg:mt-10"
   >
     <!-- Coluna do texto -->
-    <div data-hero-copy class="relative z-2 max-w-170">
+    <div data-hero-copy class="relative z-2 lg:max-w-170">
       <!-- <Eyebrow className="hv-first mb-7 text-primary-text">
         <span class="size-2 shrink-0 rounded-full bg-primary" />
         {content.eyebrow}
@@ -141,7 +141,7 @@ const fullTitle = `${content.title} ${content.highlight}`;
         data-state="idle"
         class:list={[
           "hv-typing m-0 font-heading font-semibold",
-          "text-[clamp(2.5rem,3.8vw,5rem)]",
+          "text-[4rem] md:text-[4.5rem] lg:text-[clamp(2.5rem,3.8vw,5rem)] leading-[1.1]",
           "leading-[1.04] tracking-[-.065em]",
           "text-foreground",
         ]}
@@ -180,6 +180,7 @@ const fullTitle = `${content.title} ${content.highlight}`;
         </span>
       </h1>
 
+      <!-- descrição -->
       <p
         class="hv-after mt-7 max-w-130 text-base leading-[1.8] text-muted sm:text-lg"
         style="--k:0"
@@ -214,6 +215,7 @@ const fullTitle = `${content.title} ${content.highlight}`;
         </Button>
       </div>
 
+      <!-- Nome e Cargo -->
       <div
         class="hv-after mt-8 flex flex-wrap items-center gap-3 font-mono text-[.68rem] tracking-[.04em] text-muted sm:mt-12"
         style="--k:3"

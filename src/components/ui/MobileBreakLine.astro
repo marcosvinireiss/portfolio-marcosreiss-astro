@@ -1,0 +1,14 @@
+---
+interface Props {
+  /**
+   * Quando true, exibe a quebra de linha também em tablets (esconde apenas em desktop/lg).
+   * @default false
+   */
+  includeTablet?: boolean;
+  class?: string;
+}
+
+const { includeTablet = false, class: className } = Astro.props;
+---
+
+<br class:list={[includeTablet ? "lg:hidden" : "md:hidden", className]} />
