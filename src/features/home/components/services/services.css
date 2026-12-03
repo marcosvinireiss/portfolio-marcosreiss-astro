@@ -1,5 +1,12 @@
 /* src/features/home/components/services/services.css */
-
-@import "./styles/layout.css";
-@import "./styles/text.css";
 @import "./styles/lens.css";
+
+/* Posicionamento base das camadas da lente */
+.svc-layers {
+  position: relative;
+}
+
+.svc-layer--inside {
+  position: absolute;
+  inset: 0;
+}

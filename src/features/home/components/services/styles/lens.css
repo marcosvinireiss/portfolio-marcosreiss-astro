@@ -154,26 +154,6 @@
   background: var(--primary-soft);
 }
 
-/* Ícone da lupa */
-.svc-toggle-icon {
-  position: relative;
-  width: 0.7rem;
-  height: 0.7rem;
-  border: 1.5px solid currentColor;
-  border-radius: 9999px;
-}
-
-.svc-toggle-icon::after {
-  content: "";
-  position: absolute;
-  right: -0.32rem;
-  bottom: -0.3rem;
-  width: 0.34rem;
-  height: 1.5px;
-  background: currentColor;
-  rotate: 45deg;
-}
-
 /* Acessibilidade */
 @media (prefers-reduced-motion: reduce) {
   .svc-layers,

@@ -1,5 +1,3 @@
-// src/features/home/components/services/i18n.ts
-
 export type Lang = "pt" | "en";
 export type ServiceId = "systems" | "sites" | "apis";
 
@@ -11,10 +9,15 @@ export type Service = {
   id: ServiceId;
   piece: 1 | 2 | 3;
   label: string;
-  today: string; // ADAPTAR: situação do cliente (problema)
   headline: string;
+  today: string;
+  after: string;
   chips: string[];
-  proof: { project: string; text: string };
+  proof: {
+    project: string;
+    link: string;
+    text: string;
+  };
   pricing: Pricing;
   cta: { label: string; message: string };
   pieceLabel: { outside: string; inside: string };
@@ -26,6 +29,7 @@ export type ServicesCopy = {
   description: string;
   ui: {
     today: string;
+    after: string;
     proof: string;
     showInside: string;
     showOutside: string;
@@ -46,9 +50,10 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
     eyebrow: "O que posso desenvolver",
     title: "Tecnologia aplicada ao que seu negócio precisa.",
     description:
-      "Cada projeto começa com um problema ou uma oportunidade. A solução nasce da sua operação e de quem vai usá-la.",
+      "Cada projeto começa com um gargalo real ou uma oportunidade. A solução nasce da sua operação e de quem vai usá-la no dia a dia.",
     ui: {
       today: "Hoje",
+      after: "Como fica",
       proof: "Já fiz",
       showInside: "Ver por dentro",
       showOutside: "Ver resultado",
@@ -60,9 +65,12 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         id: "systems",
         piece: 1,
         label: "01 · Sistemas web personalizados",
+        headline:
+          "Desenvolvo sistemas que acompanham a operação do seu negócio.",
         today:
           "A operação vive em planilhas, WhatsApp e na memória de quem trabalha.",
-        headline: "Sistemas que acompanham a operação do seu negócio.",
+        after:
+          "Tudo centralizado em um único painel, com perfis de acesso e dados atualizados em tempo real.",
         chips: [
           "Painéis administrativos",
           "Sistemas de gestão",
@@ -71,15 +79,19 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         ],
         proof: {
           project: "Jardim di Berlim",
+          link: "/projects/jardim-di-berlim",
           text: "corretores, administração e investidores no mesmo sistema, com mapa de 171 lotes.",
         },
-        pricing: { type: "tiers", tiers: [
-          {
-            name: "Sistemas Web personalizados (conforme complexidade)",
-            time: "a partir de 30 dias",
-            price: "R$ 1500"
-          }
-        ] },
+        pricing: {
+          type: "tiers",
+          tiers: [
+            {
+              name: "Sistemas web personalizados (conforme complexidade)",
+              time: "a partir de 30 dias",
+              price: "R$ 1.500",
+            },
+          ],
+        },
         cta: {
           label: "Conversar sobre sistemas",
           message:
@@ -96,9 +108,11 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         id: "sites",
         piece: 2,
         label: "02 · Sites e landing pages",
-        today: "O cliente busca seu nome e encontra um site antigo, ou nada.",
         headline:
-          "Uma presença digital que transmite confiança e gera oportunidades.",
+          "Garanto uma presença digital que transmite confiança e gera oportunidades.",
+        today: "O cliente busca seu nome e encontra um site antigo, ou nada.",
+        after:
+          "Uma página rápida, clara e responsiva que posiciona sua marca e transforma visitas em contatos.",
         chips: [
           "Sites institucionais",
           "Landing pages",
@@ -107,6 +121,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         ],
         proof: {
           project: "Midas",
+          link: "/projects/midas-desenvolvimento",
           text: "site institucional de alto padrão, entregue em 30 dias.",
         },
         pricing: {
@@ -139,8 +154,11 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         id: "apis",
         piece: 3,
         label: "03 · APIs e integrações",
+        headline:
+          "Você recebe sistemas conectados. Processos mais organizados.",
         today: "Alguém copia dados de um sistema para outro todos os dias.",
-        headline: "Sistemas conectados. Processos mais organizados.",
+        after:
+          "Os sistemas conversam sozinhos: uma ação acontece e as informações se sincronizam sem retrabalho.",
         chips: [
           "APIs REST",
           "Integração entre sistemas",
@@ -149,6 +167,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         ],
         proof: {
           project: "PrismaFlow",
+          link: "/projects/prismaflow",
           text: "a API de um sistema de gestão para óticas, com várias lojas no mesmo sistema, cada uma com seus próprios dados.",
         },
         pricing: { type: "custom", text: "Conforme a complexidade" },
@@ -177,9 +196,10 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
     eyebrow: "What I can build",
     title: "Technology applied to what your business needs.",
     description:
-      "Every project starts with a problem or an opportunity. The solution grows from your operation and the people who will use it.",
+      "Every project starts with a real bottleneck or an opportunity. The solution grows from your operation and the people who use it every day.",
     ui: {
       today: "Today",
+      after: "How it works",
       proof: "Done before",
       showInside: "See inside",
       showOutside: "See result",
@@ -191,9 +211,11 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         id: "systems",
         piece: 1,
         label: "01 · Custom web systems",
+        headline: "Systems that follow how your business actually runs.",
         today:
           "Operations live in spreadsheets, WhatsApp and in people's heads.",
-        headline: "Systems that follow how your business actually runs.",
+        after:
+          "Everything centralized in a single dashboard, with access roles and real-time data.",
         chips: [
           "Admin panels",
           "Management systems",
@@ -202,6 +224,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         ],
         proof: {
           project: "Jardim di Berlim",
+          link: "/en/projects/jardim-di-berlim",
           text: "brokers, admins and investors in the same system, with a map of 171 lots.",
         },
         pricing: {
@@ -230,10 +253,12 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         id: "sites",
         piece: 2,
         label: "02 · Websites and landing pages",
-        today:
-          "Customers search your name and find an outdated site, or nothing.",
         headline:
           "A digital presence that builds trust and creates opportunities.",
+        today:
+          "Customers search your name and find an outdated site, or nothing.",
+        after:
+          "A fast, clear, responsive page that positions your brand and turns visits into inquiries.",
         chips: [
           "Corporate websites",
           "Landing pages",
@@ -242,6 +267,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         ],
         proof: {
           project: "Midas",
+          link: "/en/projects/midas-desenvolvimento",
           text: "high-standard corporate website, delivered in 30 days.",
         },
         pricing: {
@@ -266,8 +292,10 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         id: "apis",
         piece: 3,
         label: "03 · APIs and integrations",
-        today: "Someone copies data from one system to another every day.",
         headline: "Connected systems. More organized processes.",
+        today: "Someone copies data from one system to another every day.",
+        after:
+          "Your systems talk to each other automatically: an action occurs and data syncs without manual work.",
         chips: [
           "REST APIs",
           "System integration",
@@ -276,6 +304,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
         ],
         proof: {
           project: "PrismaFlow",
+          link: "/en/projects/prismaflow",
           text: "the API behind a management system for optical shops, with many stores in one system, each with its own data.",
         },
         pricing: { type: "custom", text: "Depends on complexity" },

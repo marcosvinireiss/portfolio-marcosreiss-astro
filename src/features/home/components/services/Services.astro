@@ -3,6 +3,8 @@
 
 import "./services.css";
 
+import { ArrowUpRight, Search } from "lucide-react";
+
 import { getLangFromUrl } from "@/i18n/utils";
 
 import Button from "@/components/ui/Button.astro";
@@ -41,17 +43,19 @@ const closingLink = buildContactLink(copy.closing.message);
 <section
   id="servicos"
   aria-labelledby="services-title"
-  class="svc relative pt-28 lg:pt-40"
+  class="svc relative pt-24 sm:pt-28 lg:pt-40"
 >
   <Container size="wide">
     <!-- Cabeçalho: título à esquerda, descrição à direita, alinhados pela base -->
     <header class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-x-10">
       <div class="lg:col-span-7">
-        <Eyebrow className="mb-6 text-primary-text">{copy.eyebrow}</Eyebrow>
+        <Eyebrow className="mb-5 text-primary-text sm:mb-6">
+          {copy.eyebrow}
+        </Eyebrow>
 
         <h2
           id="services-title"
-          class="m-0 font-heading text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.06] tracking-tighter text-foreground"
+          class="m-0 font-heading text-[clamp(2.15rem,4.5vw,3.75rem)] font-semibold leading-[1.06] tracking-tighter text-foreground"
         >
           {copy.title}
         </h2>
@@ -62,8 +66,8 @@ const closingLink = buildContactLink(copy.closing.message);
       </p>
     </header>
 
-    <!-- Bancada: peças apoiadas numa linha, textos pendurados abaixo -->
-    <div class="svc-bench mt-16 lg:mt-24">
+    <!-- Bancada: mobile empilhado, desktop em linhas editoriais -->
+    <div class="mt-16 grid gap-20 lg:mt-24 lg:gap-0">
       {copy.services.map((service) => {
         const { Outside, Inside } = pieces[service.piece];
         const outsideVariant = outsideVariants[service.piece];
@@ -71,12 +75,13 @@ const closingLink = buildContactLink(copy.closing.message);
 
         return (
           <article
-            class="svc-col"
+            class="svc-col flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:items-center lg:gap-x-[clamp(3rem,6.5vw,6.5rem)] lg:border-t lg:border-border-strong lg:py-16 lg:last:border-b"
             data-service={service.id}
             aria-labelledby={`svc-${service.id}`}
           >
-            <div class="svc-figure">
-              <div class="svc-piece svc-stage">
+            {/* Coluna visual: mockup 1:1 + controles da lente */}
+            <div class="svc-figure flex w-full flex-col self-center">
+              <div class="svc-piece svc-stage w-full self-center">
                 <div class="svc-layers" data-layers>
                   <div
                     class="svc-layer svc-layer--outside"
@@ -99,7 +104,7 @@ const closingLink = buildContactLink(copy.closing.message);
                     class="svc-lens"
                     data-label={copy.ui.lensLabel}
                     aria-hidden="true"
-                  ></span>
+                  />
                 </div>
               </div>
 
@@ -116,62 +121,113 @@ const closingLink = buildContactLink(copy.closing.message);
                   data-label-show={copy.ui.showInside}
                   data-label-hide={copy.ui.showOutside}
                 >
-                  <span class="svc-toggle-icon" aria-hidden="true"></span>
+                  <Search className="size-3 shrink-0" aria-hidden="true" />
                   <span data-toggle-label>{copy.ui.showInside}</span>
                 </button>
               </div>
             </div>
 
-            <div class="svc-text">
-              <p class="svc-label">{service.label}</p>
-
-              <p class="svc-today">
-                <span class="svc-tag">{copy.ui.today}</span>
-                {service.today}
+            {/* Coluna editorial de texto */}
+            <div class="relative flex flex-col self-center pt-7 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-border-strong after:absolute after:-top-1 after:left-0 after:size-2 after:rounded-full after:bg-primary-text lg:pt-0 lg:before:hidden lg:after:hidden">
+              {/* Numeração e categoria */}
+              <p class="m-0 font-mono text-xs font-medium uppercase tracking-[0.08em] text-primary-text sm:text-[0.8rem]">
+                {service.label}
               </p>
 
-              <h3 id={`svc-${service.id}`} class="svc-headline">
+              {/* Título principal do serviço com mais destaque */}
+              <h3
+                id={`svc-${service.id}`}
+                class="mt-3 max-w-2xl font-heading text-2xl font-semibold leading-[1.14] tracking-[-0.03em] text-foreground sm:text-[1.85rem] lg:text-[2.15rem]"
+              >
                 {service.headline}
               </h3>
 
-              <ul class="svc-chips">
+              {/* Hoje vs. Como fica (leitura editorial limpa) */}
+              <div class="mt-6 grid max-w-2xl divide-y divide-border border-y border-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+                <div class="py-4 sm:pr-5">
+                  <span class="block font-mono text-[0.68rem] uppercase tracking-[0.08em] text-muted">
+                    {copy.ui.today}
+                  </span>
+                  <p class="mt-1.5 mb-0 text-[0.94rem] leading-[1.6] text-muted">
+                    {service.today}
+                  </p>
+                </div>
+
+                <div class="py-4 sm:pl-5">
+                  <span class="block font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em] text-primary-text">
+                    {copy.ui.after}
+                  </span>
+                  <p class="mt-1.5 mb-0 text-[0.94rem] leading-[1.6] text-foreground">
+                    {service.after}
+                  </p>
+                </div>
+              </div>
+
+              {/* Chips informativos */}
+              <ul class="mt-6 flex list-none flex-wrap gap-1.5 p-0">
                 {service.chips.map((chip) => (
-                  <li>{chip}</li>
+                  <li class="border border-border px-2.5 py-1 font-mono text-[0.68rem] tracking-[0.02em] text-muted">
+                    {chip}
+                  </li>
                 ))}
               </ul>
 
-              <p class="svc-proof">
-                <span class="svc-tag">{copy.ui.proof}</span>
-                <a href="#projetos">{service.proof.project}</a>:{" "}
+              {/* Case real com link para detalhes do projeto */}
+              <p class="mt-6 mb-0 max-w-2xl text-[0.92rem] leading-[1.6] text-muted">
+                <span class="mr-2 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-primary-text">
+                  {copy.ui.proof}
+                </span>
+                <a
+                  href={service.proof.link}
+                  class="group inline-flex items-center gap-0.5 font-semibold text-foreground underline decoration-border-strong underline-offset-[0.3em] transition-colors hover:text-primary-text hover:decoration-primary-text"
+                >
+                  <span>{service.proof.project}</span>
+                  <ArrowUpRight
+                    className="size-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
+                {": "}
                 {service.proof.text}
               </p>
 
+              {/* Prazo e preço */}
               {service.pricing.type === "tiers" ? (
-                <dl class="svc-price">
+                <dl class="mt-7 mb-0 max-w-2xl font-mono text-xs tracking-[0.02em] text-muted">
                   {service.pricing.tiers.map((tier) => (
-                    <div class="svc-price-row">
-                      <dt>{tier.name}</dt>
-                      <dd>
-                        {tier.time} · <b>{tier.price}</b>
+                    <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 border-b border-dashed border-border-strong py-2.5 first:border-t">
+                      <dt class="m-0 text-foreground">{tier.name}</dt>
+                      <dd class="m-0">
+                        {tier.time} ·{" "}
+                        <b class="font-semibold text-primary-text">
+                          {tier.price}
+                        </b>
                       </dd>
                     </div>
                   ))}
                 </dl>
               ) : (
-                <p class="svc-price svc-price--custom">
-                  <span class="svc-dot" aria-hidden="true" />
+                <p class="mt-7 mb-0 flex max-w-2xl items-center gap-2.5 border-y border-dashed border-border-strong py-2.5 font-mono text-xs tracking-[0.02em] text-muted">
+                  <span
+                    class="size-1.5 shrink-0 rounded-full bg-primary-text"
+                    aria-hidden="true"
+                  />
                   {service.pricing.text}
                 </p>
               )}
 
+              {/* CTA por serviço */}
               <a
-                class="svc-cta"
+                class="group mt-7 inline-flex items-center gap-1.5 self-start font-medium text-primary-text underline decoration-primary-text/40 underline-offset-[0.35em] transition-colors hover:decoration-primary-text"
                 href={link.href}
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noopener noreferrer" : undefined}
               >
-                {service.cta.label}
-                <span aria-hidden="true">↗</span>
+                <span>{service.cta.label}</span>
+                <ArrowUpRight
+                  className="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
               </a>
             </div>
           </article>
@@ -193,8 +249,8 @@ const closingLink = buildContactLink(copy.closing.message);
           external={closingLink.external}
           className="border-accent bg-accent text-on-accent hover:border-accent-hover hover:bg-accent-hover hover:text-on-accent"
         >
-          {copy.closing.cta}
-          <span aria-hidden="true">↗</span>
+          <span>{copy.closing.cta}</span>
+          <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
         </Button>
 
         <p class="m-0 font-mono text-[.7rem] tracking-[.04em] text-muted">
