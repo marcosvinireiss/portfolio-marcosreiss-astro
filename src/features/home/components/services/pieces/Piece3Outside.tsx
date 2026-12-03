@@ -1,6 +1,11 @@
 
-// Piece3Outside.tsx
+// src/features/home/components/services/pieces/Piece3Outside.tsx
+
 import { Abs, Root, Txt, box, v, HAIR, MONO, type PieceProps } from './kit'
+
+type Piece3OutsideProps = PieceProps & {
+  variant?: 'mockup' | 'image'
+}
 
 const executions = [
   { id: 'exec_1042', name: 'Order received', time: '12:42:08', status: 'success' },
@@ -42,15 +47,7 @@ const executionWindow = (
       Recent executions
     </Txt>
 
-    <Txt
-      x={60}
-      y={2.8}
-      w={25}
-      s={1.8}
-      mono
-      c="faint"
-      align="right"
-    >
+    <Txt x={60} y={2.8} w={25} s={1.8} mono c="faint" align="right">
       last runs
     </Txt>
 
@@ -78,15 +75,7 @@ const executionWindow = (
           {execution.name}
         </Txt>
 
-        <Txt
-          x={54}
-          y={11.5}
-          w={30}
-          s={1.9}
-          mono
-          c="soft"
-          align="right"
-        >
+        <Txt x={54} y={11.5} w={30} s={1.9} mono c="soft" align="right">
           {execution.time}
         </Txt>
 
@@ -116,7 +105,27 @@ const executionWindow = (
   </Abs>
 )
 
-export function Piece3Outside({ className }: PieceProps) {
+export function Piece3Outside({
+  className,
+  variant = 'mockup',
+}: Piece3OutsideProps) {
+  if (variant === 'image') {
+    return (
+      <Root ratio="3/4" className={className} bg={v('surface')} piece={3} layer="outside">
+        <img
+          src="/uploads/api-integracao.webp"
+          alt=""
+          style={{
+            display: 'block',
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+          }}
+        />
+      </Root>
+    )
+  }
+
   return (
     <Root
       ratio="3/4"

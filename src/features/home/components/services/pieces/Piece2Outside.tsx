@@ -1,11 +1,57 @@
+
 // src/features/home/components/services/pieces/Piece2Outside.tsx
 
 import type { CSSProperties } from 'react'
 import { Abs, Root, Txt, box, v, HAIR, type PieceProps } from './kit'
 
-const bar = (c = 'text'): CSSProperties => ({ background: v(c), borderRadius: '0.5cqw' })
+type Piece2OutsideProps = PieceProps & {
+  variant?: 'mockup' | 'image'
+}
 
-export function Piece2Outside({ className }: PieceProps) {
+const bar = (c = 'text'): CSSProperties => ({
+  background: v(c),
+  borderRadius: '0.5cqw',
+})
+
+export function Piece2Outside({
+  className,
+  variant = 'mockup',
+}: Piece2OutsideProps) {
+  if (variant === 'image') {
+    return (
+      <Root ratio="1/1" className={className} bg={v('surface')} piece={2} layer="outside">
+        <div style={{ position: 'absolute', inset: 0 }}>
+          <img
+            src="/uploads/midas-service-image.webp"
+            alt=""
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+            }}
+          />
+
+          <img
+            src="/uploads/midas-hero-mobile.webp"
+            alt=""
+            style={{
+              position: 'absolute',
+              zIndex: 1,
+              right: '2%',
+              bottom: '1%',
+              width: '30%',
+              height: '49%',
+              objectFit: 'contain',
+              filter: 'drop-shadow(0 0.5rem 1rem rgb(0 0 0 / 14%))',
+            }}
+          />
+        </div>
+      </Root>
+    )
+  }
+
   return (
     <Root ratio="1/1" className={className} bg={v('surface')} piece={2} layer="outside">
       {/* browser frame */}

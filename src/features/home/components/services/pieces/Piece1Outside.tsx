@@ -1,6 +1,11 @@
+
 // src/features/home/components/services/pieces/Piece1Outside.tsx
 
 import { Abs, Root, Txt, box, v, HAIR, MONO, type PieceProps } from './kit'
+
+type Piece1OutsideProps = PieceProps & {
+  variant?: 'mockup' | 'image'
+}
 
 type Lot = { id: number; x: number; y: number; state: 'free' | 'reserved' | 'sold'; q: number }
 type Block = { c: number; r: number; dy: number }
@@ -25,20 +30,30 @@ const rowB: Block[] = [
 const lots: Lot[] = []
 const labels: { q: number; x: number; y: number }[] = []
 let n = 0
+
 function lay(blocks: Block[], x0: number, y0: number, q0: number) {
   let x = x0
   blocks.forEach((b, bi) => {
     const q = q0 + bi
     labels.push({ q, x, y: y0 + b.dy - 2.6 })
+
     for (let r = 0; r < b.r; r++)
       for (let c = 0; c < b.c; c++) {
         const t = (n * 7 + q * 5 + n * n) % 11
-        lots.push({ id: n, x: x + c * P, y: y0 + b.dy + r * P, state: t < 5 ? 'sold' : t === 5 ? 'reserved' : 'free', q })
+        lots.push({
+          id: n,
+          x: x + c * P,
+          y: y0 + b.dy + r * P,
+          state: t < 5 ? 'sold' : t === 5 ? 'reserved' : 'free',
+          q,
+        })
         n++
       }
+
     x += b.c * P - (P - S) + GAP
   })
 }
+
 lay(rowA, 11, 16.2, 1)
 lay(rowB, 13, 33, 5)
 
@@ -57,12 +72,28 @@ const approvals = [
   { name: 'T. Nunes', sub: 'Lote 71 · Q7', chip: 'Revisão', w: 11, hot: false },
 ]
 
-export function Piece1Outside({ className }: PieceProps) {
+export function Piece1Outside({
+  className,
+  variant = 'mockup',
+}: Piece1OutsideProps) {
+  if (variant === 'image') {
+    return (
+      <Root ratio="5/4" className={className} bg={v('panel')} piece={1} layer="outside">
+        <img
+          src="/uploads/jdb-mapa.webp"
+          alt=""
+          className="block h-full w-full object-cover"
+        />
+      </Root>
+    )
+  }
+
   const stats = [
     { k: 'Lotes', n: lots.length, f: 1 },
     { k: 'Vendidos', n: count('sold'), f: count('sold') / lots.length },
     { k: 'Livres', n: count('free'), f: count('free') / lots.length },
   ]
+
   return (
     <Root ratio="5/4" className={className} bg={v('panel')} piece={1} layer="outside">
       {/* sidebar */}
