@@ -20,34 +20,44 @@ export function Piece2Outside({
   if (variant === 'image') {
     return (
       <Root ratio="1/1" className={className} bg={v('surface')} piece={2} layer="outside">
-        <div style={{ position: 'absolute', inset: 0 }}>
+        {/* Desktop: mesmas coordenadas do browser */}
+        <Abs x={3} y={3} w={90} h={82} style={{ overflow: 'hidden', borderRadius: '1.2cqw' }}>
           <img
             src="/uploads/midas-service-image.webp"
             alt=""
             style={{
-              position: 'absolute',
-              inset: 0,
+              display: 'block',
               width: '100%',
               height: '100%',
               objectFit: 'cover',
             }}
           />
+        </Abs>
 
+        {/* Mobile: mesmas coordenadas do phone */}
+        <Abs
+          x={68}
+          y={52}
+          w={26}
+          h={46}
+          style={{
+            overflow: 'hidden',
+            borderRadius: '3cqw',
+            border: `0.35cqw solid ${v('soft')}`,
+            boxSizing: 'border-box',
+          }}
+        >
           <img
             src="/uploads/midas-hero-mobile.webp"
             alt=""
             style={{
-              position: 'absolute',
-              zIndex: 1,
-              right: '2%',
-              bottom: '1%',
-              width: '30%',
-              height: '49%',
-              objectFit: 'contain',
-              filter: 'drop-shadow(0 0.5rem 1rem rgb(0 0 0 / 14%))',
+              display: 'block',
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
             }}
           />
-        </div>
+        </Abs>
       </Root>
     )
   }

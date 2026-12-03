@@ -29,6 +29,12 @@ const pieces = {
   3: { Outside: Piece3Outside, Inside: Piece3Inside },
 } as const;
 
+const outsideVariants = {
+  1: "image",
+  2: "image",
+  3: "mockup",
+} as const;
+
 const closingLink = buildContactLink(copy.closing.message);
 ---
 
@@ -60,6 +66,7 @@ const closingLink = buildContactLink(copy.closing.message);
     <div class="svc-bench mt-16 lg:mt-24">
       {copy.services.map((service) => {
         const { Outside, Inside } = pieces[service.piece];
+        const outsideVariant = outsideVariants[service.piece];
         const link = buildContactLink(service.cta.message);
 
         return (
@@ -76,7 +83,7 @@ const closingLink = buildContactLink(copy.closing.message);
                     role="img"
                     aria-label={service.pieceLabel.outside}
                   >
-                    <Outside className="w-full" />
+                    <Outside className="w-full" variant={outsideVariant} />
                   </div>
 
                   <div
