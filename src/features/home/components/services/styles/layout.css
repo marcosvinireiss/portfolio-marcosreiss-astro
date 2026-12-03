@@ -1,9 +1,9 @@
 /* src/features/home/components/services/styles/layout.css */
 
 /* ========================================
-   Bancada: peças apoiadas numa linha, textos abaixo
-   Mobile: coluna única (peça + texto por serviço)
-   Desktop: 3 colunas desiguais, peças alinhadas pela base
+   Serviços
+   Mobile: mockup acima, texto abaixo
+   Desktop: três linhas, mockup à esquerda
 ======================================== */
 
 .svc-bench {
@@ -18,22 +18,26 @@
   gap: 2rem;
 }
 
-/* Largura de cada peça dentro da coluna (alturas diferentes = escada) */
+/* Dimensões dos mockups */
+
 .svc-col[data-service="systems"] {
   --svc-piece-w: 100%;
 }
+
 .svc-col[data-service="sites"] {
   --svc-piece-w: 100%;
 }
+
 .svc-col[data-service="apis"] {
-  --svc-piece-w: 78%;
+  --svc-piece-w: 100%;
 }
 
 .svc-piece {
   width: var(--svc-piece-w, 100%);
 }
 
-/* Camadas: "por dentro" fica empilhada sobre "resultado" (a lente chega no Lote 3) */
+/* Camadas do mockup */
+
 .svc-layers {
   position: relative;
 }
@@ -46,7 +50,8 @@
   pointer-events: none;
 }
 
-/* Linha da bancada + marcador */
+/* Texto */
+
 .svc-text {
   position: relative;
   display: flex;
@@ -75,49 +80,62 @@
   background: var(--primary-text);
 }
 
+/* ========================================
+   Desktop: uma linha por serviço
+======================================== */
+
 @media (min-width: 1024px) {
   .svc-bench {
-    grid-template-columns: 1.15fr 1fr 0.9fr;
-    grid-template-rows: auto 1fr;
-    column-gap: var(--svc-gap);
-    row-gap: 0;
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
-  /* Cada coluna ocupa as 2 linhas e as herda (subgrid):
-     peça na linha 1, texto na linha 2 */
   .svc-col {
     display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-    gap: 0;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    column-gap: clamp(3rem, 7vw, 7rem);
+    padding: 4rem 0;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .svc-col:last-child {
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  /* Mockup à esquerda */
+
+  .svc-figure {
+    align-self: center;
+    width: 100%;
+  }
+
+  .svc-piece {
+    align-self: center;
+    padding-bottom: 0;
+  }
+
+  .svc-col[data-service="systems"] {
+    --svc-piece-w: 100%;
   }
 
   .svc-col[data-service="sites"] {
     --svc-piece-w: 84%;
   }
+
   .svc-col[data-service="apis"] {
     --svc-piece-w: 76%;
   }
 
-  .svc-figure {
-    align-self: end;
+  /* Texto à direita */
+
+  .svc-text {
+    align-self: center;
+    padding-top: 0;
   }
 
-  .svc-piece {
-    align-self: end;
-    padding-bottom: 2.25rem;
-  }
-
-  /* A linha atravessa o espaço entre colunas, formando uma bancada contínua */
-  .svc-text::before {
-    left: calc(var(--svc-gap) / -2);
-    right: calc(var(--svc-gap) / -2);
-  }
-
-  .svc-col:first-child .svc-text::before {
-    left: 0;
-  }
-  .svc-col:last-child .svc-text::before {
-    right: 0;
+  .svc-text::before,
+  .svc-text::after {
+    display: none;
   }
 }

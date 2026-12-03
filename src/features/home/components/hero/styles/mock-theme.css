@@ -4,56 +4,74 @@
 
 .hero-mock,
 .svc-stage {
-  --hm-panel: #181c24;
-  --hm-surface: #1e232c;
-  --hm-inset: #1a1e26;
-  --hm-border: #303641;
-  --hm-line: #292f39;
-  --hm-text: #e9e8e3;
-  --hm-soft: #c5c9d0;
-  --hm-muted: #9299a5;
-  --hm-faint: #6b7380;
-  --hm-primary: #5577ff;
-  --hm-primary-text: #aab9ff;
-  --hm-primary-soft: #5577ff1c;
-  --hm-accent: #ff784f;
-  --hm-accent-soft: #ff784f1a;
-  --hm-accent-text: #e58a6d;
-  --hm-bar: #333a47;
-  --hm-chip: #2b303a;
-  --hm-kw: #b4a8ff;
-  --hm-str: #e79579;
-  --hm-fn: #9aabff;
-  --hm-shadow: #0006;
-  --hm-glare: #ffffff12;
-  --hm-glow: #5577ff40;
+  /* Superfícies com maior separação de profundidade */
+  --hm-panel: #131720;
+  --hm-surface: #1b202b;
+  --hm-inset: #151923;
+  --hm-border: #384050;
+  --hm-line: #2a313e;
+
+  /* Hierarquia de texto com contraste reforçado (WCAG AA+) */
+  --hm-text: #f4f4f1;
+  --hm-soft: #d5d9e2;
+  --hm-muted: #a6aebc;
+  --hm-faint: #848d9e;
+
+  /* Cores de marca e destaque */
+  --hm-primary: #6384ff;
+  --hm-primary-text: #bdcbff;
+  --hm-primary-soft: #6384ff26;
+  --hm-accent: #ff825c;
+  --hm-accent-soft: #ff825c24;
+  --hm-accent-text: #ffa285;
+
+  /* Elementos de UI e sintaxe */
+  --hm-bar: #3a4252;
+  --hm-chip: #282e3b;
+  --hm-kw: #c4b8ff;
+  --hm-str: #f4a488;
+  --hm-fn: #adc0ff;
+
+  /* Efeitos */
+  --hm-shadow: #00000080;
+  --hm-glare: #ffffff18;
+  --hm-glow: #6384ff4d;
 }
 
 .dark .hero-mock,
 .dark .svc-stage {
+  /* Superfícies com maior separação entre papel e elevação */
   --hm-panel: #ffffff;
-  --hm-surface: #f5f2ea;
-  --hm-inset: #faf8f3;
-  --hm-border: #dcd9d0;
-  --hm-line: #e8e4db;
-  --hm-text: #171b24;
-  --hm-soft: #3a404c;
-  --hm-muted: #747984;
-  --hm-faint: #a3a7b0;
-  --hm-primary: #315cff;
-  --hm-primary-text: #2447d6;
-  --hm-primary-soft: #315cff18;
-  --hm-accent: #ff6021;
-  --hm-accent-soft: #ff602118;
-  --hm-accent-text: #d9501a;
-  --hm-bar: #d9d5ca;
-  --hm-chip: #ebe7de;
-  --hm-kw: #6d4fe0;
-  --hm-str: #c4501f;
-  --hm-fn: #315cff;
-  --hm-shadow: #171b242e;
-  --hm-glare: #ffffff90;
-  --hm-glow: #315cff30;
+  --hm-surface: #f2efe7;
+  --hm-inset: #f9f7f2;
+  --hm-border: #cbc6b8;
+  --hm-line: #dfd9cc;
+
+  /* Hierarquia de texto mais densa e legível */
+  --hm-text: #11151d;
+  --hm-soft: #2c323f;
+  --hm-muted: #565d6b;
+  --hm-faint: #737a88;
+
+  /* Cores de marca e destaque mais profundas */
+  --hm-primary: #2952f5;
+  --hm-primary-text: #1b3ec7;
+  --hm-primary-soft: #2952f51f;
+  --hm-accent: #f05214;
+  --hm-accent-soft: #f052141f;
+  --hm-accent-text: #b83b0a;
+
+  /* Elementos de UI e sintaxe */
+  --hm-bar: #cfc9bc;
+  --hm-chip: #e5e0d4;
+  --hm-kw: #5938cc;
+  --hm-str: #b03d0e;
+  --hm-fn: #1e44d6;
+
+  /* Efeitos */
+  --hm-shadow: #11151d38;
+  --hm-glare: #ffffffa6;
+  --hm-glow: #2952f538;
 }
 
 /* Fallback sem JS: preferência do sistema */
@@ -61,27 +79,31 @@
   :root:not(.light):not(.dark) .hero-mock,
   :root:not(.light):not(.dark) .svc-stage {
     --hm-panel: #ffffff;
-    --hm-surface: #f5f2ea;
-    --hm-inset: #faf8f3;
-    --hm-border: #dcd9d0;
-    --hm-line: #e8e4db;
-    --hm-text: #171b24;
-    --hm-soft: #3a404c;
-    --hm-muted: #747984;
-    --hm-faint: #a3a7b0;
-    --hm-primary: #315cff;
-    --hm-primary-text: #2447d6;
-    --hm-primary-soft: #315cff18;
-    --hm-accent: #ff6021;
-    --hm-accent-soft: #ff602118;
-    --hm-accent-text: #d9501a;
-    --hm-bar: #d9d5ca;
-    --hm-chip: #ebe7de;
-    --hm-kw: #6d4fe0;
-    --hm-str: #c4501f;
-    --hm-fn: #315cff;
-    --hm-shadow: #171b242e;
-    --hm-glare: #ffffff90;
-    --hm-glow: #315cff30;
+    --hm-surface: #f2efe7;
+    --hm-inset: #f9f7f2;
+    --hm-border: #cbc6b8;
+    --hm-line: #dfd9cc;
+
+    --hm-text: #11151d;
+    --hm-soft: #2c323f;
+    --hm-muted: #565d6b;
+    --hm-faint: #737a88;
+
+    --hm-primary: #2952f5;
+    --hm-primary-text: #1b3ec7;
+    --hm-primary-soft: #2952f51f;
+    --hm-accent: #f05214;
+    --hm-accent-soft: #f052141f;
+    --hm-accent-text: #b83b0a;
+
+    --hm-bar: #cfc9bc;
+    --hm-chip: #e5e0d4;
+    --hm-kw: #5938cc;
+    --hm-str: #b03d0e;
+    --hm-fn: #1e44d6;
+
+    --hm-shadow: #11151d38;
+    --hm-glare: #ffffffa6;
+    --hm-glow: #2952f538;
   }
 }

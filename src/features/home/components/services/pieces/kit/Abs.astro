@@ -1,0 +1,29 @@
+---
+// src/features/home/components/services/pieces/kit/Abs.astro
+
+interface Props {
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  style?: Record<string, string | number | undefined>;
+  [k: string]: unknown;
+}
+
+const { x, y, w, h, style = {}, ...rest } = Astro.props;
+---
+
+<div
+  {...rest}
+  style={{
+    position: "absolute",
+    left: `${x}cqw`,
+    top: `${y}cqw`,
+    width: w != null ? `${w}cqw` : undefined,
+    height: h != null ? `${h}cqw` : undefined,
+    boxSizing: "border-box",
+    ...style,
+  }}
+>
+  <slot />
+</div>

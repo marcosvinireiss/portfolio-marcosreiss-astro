@@ -1,0 +1,54 @@
+---
+// src/features/home/components/services/pieces/kit/Txt.astro
+
+import Abs from "./Abs.astro";
+import { MONO, SANS, v } from "./utils";
+
+interface Props {
+  x: number;
+  y: number;
+  w?: number;
+  h?: number;
+  s?: number;
+  mono?: boolean;
+  c?: string;
+  align?: "left" | "center" | "right";
+  weight?: number;
+  style?: Record<string, string | number | undefined>;
+  [k: string]: unknown;
+}
+
+const {
+  x,
+  y,
+  w,
+  h,
+  s = 2,
+  mono,
+  c = "text",
+  align,
+  weight,
+  style = {},
+  ...rest
+} = Astro.props;
+---
+
+<Abs
+  x={x}
+  y={y}
+  w={w}
+  h={h}
+  {...rest}
+  style={{
+    fontSize: `${s}cqw`,
+    fontFamily: mono ? MONO : SANS,
+    color: v(c),
+    textAlign: align,
+    fontWeight: weight,
+    lineHeight: h ? `${h}cqw` : 1,
+    whiteSpace: "nowrap",
+    ...style,
+  }}
+>
+  <slot />
+</Abs>

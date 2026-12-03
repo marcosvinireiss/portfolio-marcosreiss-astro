@@ -1,0 +1,20 @@
+---
+// src/features/home/components/services/pieces/kit/DotGrid.astro
+
+import { v } from "./utils";
+
+interface Props {
+  H: number;
+}
+
+const { H } = Astro.props;
+const id = "g" + crypto.randomUUID().replace(/-/g, "").slice(0, 8);
+---
+
+<defs>
+  <pattern id={id} width="3" height="3" patternUnits="userSpaceOnUse">
+    <circle cx="1.5" cy="1.5" r="0.14" fill={v("faint")} />
+  </pattern>
+</defs>
+<rect width="100" height={H} fill={v("inset")} />
+<rect width="100" height={H} fill={`url(#${id})`} opacity="0.55" />

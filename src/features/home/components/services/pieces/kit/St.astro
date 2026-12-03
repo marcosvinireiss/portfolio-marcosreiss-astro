@@ -1,0 +1,40 @@
+---
+// src/features/home/components/services/pieces/kit/St.astro
+
+import { MONO, SANS, v } from "./utils";
+
+interface Props {
+  x: number;
+  y: number;
+  s?: number;
+  mono?: boolean;
+  fill?: string;
+  anchor?: "start" | "middle" | "end";
+  weight?: number;
+  [k: string]: unknown;
+}
+
+const {
+  x,
+  y,
+  s = 1.9,
+  mono = true,
+  fill = "muted",
+  anchor = "start",
+  weight,
+  ...rest
+} = Astro.props;
+---
+
+<text
+  {...rest}
+  x={x}
+  y={y}
+  font-size={s}
+  font-family={mono ? MONO : SANS}
+  fill={v(fill)}
+  text-anchor={anchor}
+  font-weight={weight}
+>
+  <slot />
+</text>

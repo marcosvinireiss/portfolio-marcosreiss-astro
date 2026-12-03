@@ -1,0 +1,23 @@
+---
+// src/features/home/components/services/pieces/kit/Head.astro
+
+import { v } from "./utils";
+
+interface Props {
+  x: number;
+  y: number;
+  dir: "r" | "l" | "u" | "d";
+  fill?: string;
+}
+
+const { x, y, dir, fill = "primary" } = Astro.props;
+
+const p = {
+  r: `${x},${y} ${x - 1.5},${y - 0.9} ${x - 1.5},${y + 0.9}`,
+  l: `${x},${y} ${x + 1.5},${y - 0.9} ${x + 1.5},${y + 0.9}`,
+  u: `${x},${y} ${x - 0.9},${y + 1.5} ${x + 0.9},${y + 1.5}`,
+  d: `${x},${y} ${x - 0.9},${y - 1.5} ${x + 0.9},${y - 1.5}`,
+}[dir];
+---
+
+<polygon points={p} fill={v(fill)} />

@@ -1,0 +1,52 @@
+---
+// src/features/home/components/services/pieces/kit/Root.astro
+
+import { HAIR, SANS, v } from "./utils";
+
+interface Props {
+  ratio: string;
+  class?: string;
+  className?: string;
+  bg: string;
+  piece: number;
+  layer: "outside" | "inside";
+}
+
+const { ratio, class: cls, className, bg, piece, layer } = Astro.props;
+const finalClass = cls ?? className ?? "";
+---
+
+<div
+  class={finalClass}
+  data-piece={piece}
+  data-layer={layer}
+  style={{
+    position: "relative",
+    width: "100%",
+    aspectRatio: ratio,
+    containerType: "inline-size",
+  }}
+>
+  <div
+    style={{
+      position: "absolute",
+      inset: "0",
+      overflow: "hidden",
+      background: bg,
+      borderRadius: "1.6cqw",
+      fontFamily: SANS,
+      color: v("text"),
+    }}
+  >
+    <slot />
+  </div>
+  <div
+    style={{
+      position: "absolute",
+      inset: "0",
+      border: `${HAIR} solid ${v("border")}`,
+      borderRadius: "1.6cqw",
+      pointerEvents: "none",
+    }}
+  />
+</div>

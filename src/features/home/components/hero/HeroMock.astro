@@ -47,7 +47,10 @@ const mockStyle = [
 
   <div class="hm-scene absolute inset-0 h-full w-full max-sm:h-[120.5%] max-sm:w-[120.5%] max-sm:origin-top-left max-sm:scale-[.83]">
     <!-- API integration panel -->
-    <section class="hm-panel hm-p1 absolute left-[5.08%] top-[7.6%] z-1 h-[27.8%] w-[33.83%] rotate-[2.1deg] overflow-hidden rounded-[1cqw] border max-sm:left-[1%] max-sm:top-[5%] max-sm:h-[25%] max-sm:w-[43%]" aria-hidden="true">
+    <section
+      class="hm-panel hm-p1 absolute left-[5.08%] top-[7.6%] z-1 h-[27.8%] w-[33.83%] rotate-[2.1deg] overflow-hidden rounded-[1cqw] border max-sm:left-[1%] max-sm:top-[5%] max-sm:h-[25%] max-sm:w-[43%]"
+      aria-hidden="true"
+    >
       <header class="flex h-[13.7%] items-center border-b border-(--hm-border) px-[1cqw]">
         <div class="flex w-[21%] gap-[.4cqw]">
           <i class="size-[.42cqw] rounded-full bg-(--hm-bar)"></i>
@@ -84,28 +87,46 @@ sync.<span class="text-(--hm-fn)">start</span>();<span class="hm-caret"></span><
           <div class="absolute left-[2.55cqw] top-[59%] h-[7%] w-px bg-(--hm-border) after:absolute after:bottom-px after:-left-0.5 after:size-1 after:rotate-45 after:border-b after:border-r after:border-(--hm-faint)"></div>
 
           <div class="hm-node absolute left-[1.5cqw] right-[1.2cqw] top-[8%] z-1 grid h-[20%] grid-cols-[2.5cqw_1fr_.5cqw] items-center rounded-[.6cqw] border border-(--hm-border) bg-(--hm-surface) px-[.75cqw] transition-[translate,border-color] duration-200">
-            <span class="grid size-[1.9cqw] place-items-center rounded-[.4cqw] bg-(--hm-primary-soft) text-[1cqw] text-(--hm-primary-text)">▤</span>
+            <span class="grid size-[1.9cqw] place-items-center rounded-[.4cqw] bg-(--hm-primary-soft) text-[1cqw] text-(--hm-primary-text)">
+              ▤
+            </span>
             <div>
-              <strong class="mb-[.2cqw] block text-[.58cqw] font-medium text-(--hm-soft)">Data store</strong>
-              <small class="block text-[.5cqw] text-(--hm-muted)">Connected</small>
+              <strong class="mb-[.2cqw] block text-[.58cqw] font-medium text-(--hm-soft)">
+                Data store
+              </strong>
+              <small class="block text-[.5cqw] text-(--hm-muted)">
+                Connected
+              </small>
             </div>
             <i class="hm-live size-[.42cqw] rounded-full bg-(--hm-primary)"></i>
           </div>
 
           <div class="hm-node absolute left-[1.5cqw] right-[1.2cqw] top-[39%] z-1 grid h-[20%] grid-cols-[2.5cqw_1fr_.5cqw] items-center rounded-[.6cqw] border border-(--hm-border) bg-(--hm-surface) px-[.75cqw] transition-[translate,border-color] duration-200">
-            <span class="grid size-[1.9cqw] place-items-center rounded-[.4cqw] bg-(--hm-primary-soft) text-[1cqw] text-(--hm-primary-text)">☁</span>
+            <span class="grid size-[1.9cqw] place-items-center rounded-[.4cqw] bg-(--hm-primary-soft) text-[1cqw] text-(--hm-primary-text)">
+              ☁
+            </span>
             <div>
-              <strong class="mb-[.2cqw] block text-[.58cqw] font-medium text-(--hm-soft)">Edge API</strong>
-              <small class="block text-[.5cqw] text-(--hm-muted)">24ms latency</small>
+              <strong class="mb-[.2cqw] block text-[.58cqw] font-medium text-(--hm-soft)">
+                Edge API
+              </strong>
+              <small class="block text-[.5cqw] text-(--hm-muted)">
+                24ms latency
+              </small>
             </div>
             <i class="hm-live size-[.42cqw] rounded-full bg-(--hm-primary) [animation-delay:.4s]"></i>
           </div>
 
           <div class="hm-node absolute left-[1.5cqw] right-[1.2cqw] top-[70%] z-1 grid h-[20%] grid-cols-[2.5cqw_1fr_.5cqw] items-center rounded-[.6cqw] border border-(--hm-border) bg-(--hm-surface) px-[.75cqw] transition-[translate,border-color] duration-200">
-            <span class="grid size-[1.9cqw] place-items-center rounded-[.4cqw] bg-(--hm-accent-soft) text-[1cqw] text-(--hm-accent-text)">⌘</span>
+            <span class="grid size-[1.9cqw] place-items-center rounded-[.4cqw] bg-(--hm-accent-soft) text-[1cqw] text-(--hm-accent-text)">
+              ⌘
+            </span>
             <div>
-              <strong class="mb-[.2cqw] block text-[.58cqw] font-medium text-(--hm-soft)">Webhook</strong>
-              <small class="block text-[.5cqw] text-(--hm-muted)">Listening</small>
+              <strong class="mb-[.2cqw] block text-[.58cqw] font-medium text-(--hm-soft)">
+                Webhook
+              </strong>
+              <small class="block text-[.5cqw] text-(--hm-muted)">
+                Listening
+              </small>
             </div>
             <i class="hm-live size-[.42cqw] rounded-full bg-(--hm-primary) [animation-delay:.8s]"></i>
           </div>
@@ -117,12 +138,20 @@ sync.<span class="text-(--hm-fn)">start</span>();<span class="hm-caret"></span><
           <i class="size-[.42cqw] rounded-full bg-(--hm-primary)"></i>
           All systems operational
         </span>
-        <span><span data-ticker data-base="1284">1,284</span> req/min</span>
+        <span>
+          <span data-ticker data-base="1284">
+            1,284
+          </span>{" "}
+          req/min
+        </span>
       </footer>
     </section>
 
     <!-- Analytics panel -->
-    <section class="hm-panel hm-p2 absolute left-[22.33%] top-[19%] z-2 flex h-[47.2%] w-[65.83%] rotate-[-1.25deg] overflow-hidden rounded-[1.35cqw] border max-sm:left-[15%] max-sm:top-[22%] max-sm:h-[44%] max-sm:w-[80%]" aria-hidden="true">
+    <section
+      class="hm-panel hm-p2 absolute left-[22.33%] top-[19%] z-2 flex h-[47.2%] w-[65.83%] rotate-[-1.25deg] overflow-hidden rounded-[1.35cqw] border max-sm:left-[15%] max-sm:top-[22%] max-sm:h-[44%] max-sm:w-[80%]"
+      aria-hidden="true"
+    >
       <aside class="flex w-[7.35%] shrink-0 flex-col items-center border-r border-(--hm-border) px-[1.15cqw] py-[2.1cqw]">
         <div class="relative mb-[3.2cqw] size-[2.4cqw]">
           <i class="absolute left-0 top-0 size-[.85cqw] rounded-[.2cqw] bg-(--hm-primary)"></i>
@@ -130,42 +159,95 @@ sync.<span class="text-(--hm-fn)">start</span>();<span class="hm-caret"></span><
           <i class="absolute bottom-0 left-0 size-[.85cqw] rounded-[.2cqw] bg-(--hm-primary) opacity-30"></i>
         </div>
         <nav class="flex flex-col gap-[.8cqw]">
-          <span class="hm-nav grid size-[3cqw] place-items-center rounded-[.65cqw] bg-(--hm-primary-soft) text-[1.45cqw] text-(--hm-primary-text)">▦</span>
-          <span class="hm-nav grid size-[3cqw] place-items-center rounded-[.65cqw] text-[1.45cqw] text-(--hm-faint)">⌁</span>
-          <span class="hm-nav grid size-[3cqw] place-items-center rounded-[.65cqw] text-[1.45cqw] text-(--hm-faint)">♙</span>
-          <span class="hm-nav grid size-[3cqw] place-items-center rounded-[.65cqw] text-[1.45cqw] text-(--hm-faint)">◇</span>
+          <span class="hm-nav grid size-[3cqw] place-items-center rounded-[.65cqw] bg-(--hm-primary-soft) text-[1.45cqw] text-(--hm-primary-text)">
+            ▦
+          </span>
+          <span class="hm-nav grid size-[3cqw] place-items-center rounded-[.65cqw] text-[1.45cqw] text-(--hm-faint)">
+            ⌁
+          </span>
+          <span class="hm-nav grid size-[3cqw] place-items-center rounded-[.65cqw] text-[1.45cqw] text-(--hm-faint)">
+            ♙
+          </span>
+          <span class="hm-nav grid size-[3cqw] place-items-center rounded-[.65cqw] text-[1.45cqw] text-(--hm-faint)">
+            ◇
+          </span>
         </nav>
-        <span class="hm-nav mt-auto grid size-[3cqw] place-items-center rounded-[.65cqw] text-[1.45cqw] text-(--hm-faint)">⚙</span>
+        <span class="hm-nav mt-auto grid size-[3cqw] place-items-center rounded-[.65cqw] text-[1.45cqw] text-(--hm-faint)">
+          ⚙
+        </span>
       </aside>
 
       <div class="min-w-0 flex-1 px-[2.1cqw] py-[2.1cqw]">
         <header class="flex items-start justify-between">
           <div>
-            <span class="mb-[.65cqw] block text-[.67cqw] font-semibold tracking-[.13em] text-(--hm-muted)">WORKSPACE / OVERVIEW</span>
-            <h2 class="m-0 text-[1.75cqw] font-semibold leading-none tracking-[-.035em] text-(--hm-text)">Performance</h2>
+            <span class="mb-[.65cqw] block text-[.67cqw] font-semibold tracking-[.13em] text-(--hm-muted)">
+              WORKSPACE / OVERVIEW
+            </span>
+            <h2 class="m-0 text-[1.75cqw] font-semibold leading-none tracking-[-.035em] text-(--hm-text)">
+              Performance
+            </h2>
           </div>
           <div class="flex items-center gap-[.6cqw]">
-            <span class="grid size-[2.5cqw] place-items-center rounded-[.6cqw] border border-(--hm-border) bg-(--hm-surface) text-[1.3cqw] text-(--hm-muted)">⌕</span>
-            <span class="relative grid size-[2.5cqw] place-items-center rounded-[.6cqw] border border-(--hm-border) bg-(--hm-surface) text-[1.3cqw] text-(--hm-muted) after:absolute after:right-[.5cqw] after:top-[.4cqw] after:size-[.42cqw] after:rounded-full after:border after:border-(--hm-panel) after:bg-(--hm-accent)">♧</span>
-            <span class="size-[2.5cqw] rounded-[.6cqw] border border-(--hm-border) bg-(--hm-chip) text-center font-mono text-[.67cqw] font-medium leading-[2.5cqw] text-(--hm-soft)">MP</span>
+            <span class="grid size-[2.5cqw] place-items-center rounded-[.6cqw] border border-(--hm-border) bg-(--hm-surface) text-[1.3cqw] text-(--hm-muted)">
+              ⌕
+            </span>
+            <span class="relative grid size-[2.5cqw] place-items-center rounded-[.6cqw] border border-(--hm-border) bg-(--hm-surface) text-[1.3cqw] text-(--hm-muted) after:absolute after:right-[.5cqw] after:top-[.4cqw] after:size-[.42cqw] after:rounded-full after:border after:border-(--hm-panel) after:bg-(--hm-accent)">
+              ♧
+            </span>
+            <span class="size-[2.5cqw] rounded-[.6cqw] border border-(--hm-border) bg-(--hm-chip) text-center font-mono text-[.67cqw] font-medium leading-[2.5cqw] text-(--hm-soft)">
+              MP
+            </span>
           </div>
         </header>
 
         <div class="mt-[1.8cqw] grid grid-cols-3 gap-[.85cqw]">
           <div class="hm-lift relative min-h-[6.4cqw] rounded-[.75cqw] border border-(--hm-line) bg-(--hm-surface) p-[1.05cqw]">
-            <span class="mb-[.6cqw] block text-[.75cqw] text-(--hm-muted)">Net revenue</span>
-            <strong class="font-mono text-[1.65cqw] font-medium leading-none tracking-[-.04em] text-(--hm-text)" data-count="48.2" data-decimals="1" data-prefix="$" data-suffix="k">$48.2k</strong>
-            <small class="absolute right-[1.1cqw] top-[1.2cqw] rounded-[.3cqw] bg-(--hm-primary-soft) px-[.4cqw] py-[.25cqw] font-mono text-[.67cqw] font-medium text-(--hm-primary-text)">+12.8%</small>
+            <span class="mb-[.6cqw] block text-[.75cqw] text-(--hm-muted)">
+              Net revenue
+            </span>
+            <strong
+              class="font-mono text-[1.65cqw] font-medium leading-none tracking-[-.04em] text-(--hm-text)"
+              data-count="48.2"
+              data-decimals="1"
+              data-prefix="$"
+              data-suffix="k"
+            >
+              $48.2k
+            </strong>
+            <small class="absolute right-[1.1cqw] top-[1.2cqw] rounded-[.3cqw] bg-(--hm-primary-soft) px-[.4cqw] py-[.25cqw] font-mono text-[.67cqw] font-medium text-(--hm-primary-text)">
+              +12.8%
+            </small>
           </div>
           <div class="hm-lift relative min-h-[6.4cqw] rounded-[.75cqw] border border-(--hm-line) bg-(--hm-surface) p-[1.05cqw]">
-            <span class="mb-[.6cqw] block text-[.75cqw] text-(--hm-muted)">Active users</span>
-            <strong class="font-mono text-[1.65cqw] font-medium leading-none tracking-[-.04em] text-(--hm-text)" data-count="8429" data-decimals="0">8,429</strong>
-            <small class="absolute right-[1.1cqw] top-[1.2cqw] rounded-[.3cqw] bg-(--hm-primary-soft) px-[.4cqw] py-[.25cqw] font-mono text-[.67cqw] font-medium text-(--hm-primary-text)">+8.4%</small>
+            <span class="mb-[.6cqw] block text-[.75cqw] text-(--hm-muted)">
+              Active users
+            </span>
+            <strong
+              class="font-mono text-[1.65cqw] font-medium leading-none tracking-[-.04em] text-(--hm-text)"
+              data-count="8429"
+              data-decimals="0"
+            >
+              8,429
+            </strong>
+            <small class="absolute right-[1.1cqw] top-[1.2cqw] rounded-[.3cqw] bg-(--hm-primary-soft) px-[.4cqw] py-[.25cqw] font-mono text-[.67cqw] font-medium text-(--hm-primary-text)">
+              +8.4%
+            </small>
           </div>
           <div class="hm-lift relative min-h-[6.4cqw] rounded-[.75cqw] border border-(--hm-line) bg-(--hm-surface) p-[1.05cqw]">
-            <span class="mb-[.6cqw] block text-[.75cqw] text-(--hm-muted)">Conversion</span>
-            <strong class="font-mono text-[1.65cqw] font-medium leading-none tracking-[-.04em] text-(--hm-text)" data-count="4.86" data-decimals="2" data-suffix="%">4.86%</strong>
-            <small class="absolute right-[1.1cqw] top-[1.2cqw] rounded-[.3cqw] bg-(--hm-chip) px-[.4cqw] py-[.25cqw] font-mono text-[.67cqw] font-medium text-(--hm-muted)">+0.6%</small>
+            <span class="mb-[.6cqw] block text-[.75cqw] text-(--hm-muted)">
+              Conversion
+            </span>
+            <strong
+              class="font-mono text-[1.65cqw] font-medium leading-none tracking-[-.04em] text-(--hm-text)"
+              data-count="4.86"
+              data-decimals="2"
+              data-suffix="%"
+            >
+              4.86%
+            </strong>
+            <small class="absolute right-[1.1cqw] top-[1.2cqw] rounded-[.3cqw] bg-(--hm-chip) px-[.4cqw] py-[.25cqw] font-mono text-[.67cqw] font-medium text-(--hm-muted)">
+              +0.6%
+            </small>
           </div>
         </div>
 
@@ -173,40 +255,109 @@ sync.<span class="text-(--hm-fn)">start</span>();<span class="hm-caret"></span><
           <div class="h-[20.65cqw] overflow-hidden rounded-[.75cqw] border border-(--hm-line) bg-(--hm-inset)">
             <div class="flex h-[4.75cqw] items-start justify-between px-[1.15cqw] py-[1cqw]">
               <div>
-                <span class="mb-[.5cqw] block text-[.75cqw] font-medium text-(--hm-muted)">Revenue growth</span>
-                <strong class="font-mono text-[1.3cqw] font-medium text-(--hm-text)" data-count="184620" data-decimals="0" data-prefix="$">$184,620</strong>
+                <span class="mb-[.5cqw] block text-[.75cqw] font-medium text-(--hm-muted)">
+                  Revenue growth
+                </span>
+                <strong
+                  class="font-mono text-[1.3cqw] font-medium text-(--hm-text)"
+                  data-count="184620"
+                  data-decimals="0"
+                  data-prefix="$"
+                >
+                  $184,620
+                </strong>
               </div>
-              <span class="rounded-[.4cqw] border border-(--hm-border) bg-(--hm-surface) px-[.55cqw] py-[.4cqw] text-[.65cqw] text-(--hm-muted)">30 days⌄</span>
+              <span class="rounded-[.4cqw] border border-(--hm-border) bg-(--hm-surface) px-[.55cqw] py-[.4cqw] text-[.65cqw] text-(--hm-muted)">
+                30 days⌄
+              </span>
             </div>
 
             <div class="relative h-[15cqw] pl-[3.3cqw]">
               <div class="absolute bottom-[2cqw] left-[1.1cqw] top-[.3cqw] flex flex-col justify-between font-mono text-[.58cqw] text-(--hm-faint)">
-                <span>60k</span><span>40k</span><span>20k</span><span>0</span>
+                <span>60k</span>
+                <span>40k</span>
+                <span>20k</span>
+                <span>0</span>
               </div>
-              <svg class="h-[11.5cqw] w-[calc(100%-.5cqw)] overflow-visible" viewBox="0 0 430 132" preserveAspectRatio="none" aria-hidden="true">
+              <svg
+                class="h-[11.5cqw] w-[calc(100%-.5cqw)] overflow-visible"
+                viewBox="0 0 430 132"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
                 <defs>
-                  <linearGradient id="heroChartFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" style="stop-color: var(--hm-primary)" stop-opacity=".26" />
-                    <stop offset="1" style="stop-color: var(--hm-primary)" stop-opacity="0" />
+                  <linearGradient
+                    id="heroChartFill"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop
+                      offset="0"
+                      style="stop-color: var(--hm-primary)"
+                      stop-opacity=".26"
+                    />
+                    <stop
+                      offset="1"
+                      style="stop-color: var(--hm-primary)"
+                      stop-opacity="0"
+                    />
                   </linearGradient>
                 </defs>
-                <path d="M0 10H430M0 47H430M0 84H430M0 121H430" fill="none" class="stroke-(--hm-line)" stroke-width="1" />
-                <path class="hm-area" d="M0 111 C28 105 40 88 67 92 S105 100 126 80 S170 55 194 67 S232 88 258 56 S300 27 325 38 S365 58 386 30 S416 14 430 20 L430 132 L0 132Z" fill="url(#heroChartFill)" />
+                <path
+                  d="M0 10H430M0 47H430M0 84H430M0 121H430"
+                  fill="none"
+                  class="stroke-(--hm-line)"
+                  stroke-width="1"
+                />
+                <path
+                  class="hm-area"
+                  d="M0 111 C28 105 40 88 67 92 S105 100 126 80 S170 55 194 67 S232 88 258 56 S300 27 325 38 S365 58 386 30 S416 14 430 20 L430 132 L0 132Z"
+                  fill="url(#heroChartFill)"
+                />
                 <g class="hm-line">
-                  <path d="M0 111 C28 105 40 88 67 92 S105 100 126 80 S170 55 194 67 S232 88 258 56 S300 27 325 38 S365 58 386 30 S416 14 430 20" fill="none" class="stroke-(--hm-primary)" stroke-width="2" vector-effect="non-scaling-stroke" />
+                  <path
+                    d="M0 111 C28 105 40 88 67 92 S105 100 126 80 S170 55 194 67 S232 88 258 56 S300 27 325 38 S365 58 386 30 S416 14 430 20"
+                    fill="none"
+                    class="stroke-(--hm-primary)"
+                    stroke-width="2"
+                    vector-effect="non-scaling-stroke"
+                  />
                 </g>
-                <circle class="hm-ping stroke-(--hm-primary)" cx="386" cy="30" r="4" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke" />
-                <circle class="hm-point fill-(--hm-panel) stroke-(--hm-primary)" cx="386" cy="30" r="4" stroke-width="2" vector-effect="non-scaling-stroke" />
+                <circle
+                  class="hm-ping stroke-(--hm-primary)"
+                  cx="386"
+                  cy="30"
+                  r="4"
+                  fill="none"
+                  stroke-width="1.5"
+                  vector-effect="non-scaling-stroke"
+                />
+                <circle
+                  class="hm-point fill-(--hm-panel) stroke-(--hm-primary)"
+                  cx="386"
+                  cy="30"
+                  r="4"
+                  stroke-width="2"
+                  vector-effect="non-scaling-stroke"
+                />
               </svg>
               <div class="flex justify-between pr-[.8cqw] pt-[.15cqw] font-mono text-[.58cqw] text-(--hm-faint)">
-                <span>May 02</span><span>May 09</span><span>May 16</span><span>May 23</span><span>May 30</span>
+                <span>May 02</span>
+                <span>May 09</span>
+                <span>May 16</span>
+                <span>May 23</span>
+                <span>May 30</span>
               </div>
             </div>
           </div>
 
           <div class="h-[20.65cqw] overflow-hidden rounded-[.75cqw] border border-(--hm-line) bg-(--hm-inset)">
             <div class="flex h-[4.75cqw] items-center justify-between border-b border-(--hm-line) px-[1.15cqw] py-[1cqw]">
-              <span class="text-[.75cqw] font-medium text-(--hm-muted)">Live activity</span>
+              <span class="text-[.75cqw] font-medium text-(--hm-muted)">
+                Live activity
+              </span>
               <span class="text-[.8cqw] text-(--hm-muted)">•••</span>
             </div>
 
@@ -214,26 +365,44 @@ sync.<span class="text-(--hm-fn)">start</span>();<span class="hm-caret"></span><
               <div class="hm-row grid h-[3.75cqw] grid-cols-[.75cqw_1fr_auto] items-center gap-[.6cqw] border-b border-(--hm-line) px-[1.05cqw]">
                 <i class="hm-live size-[.5cqw] rounded-full bg-(--hm-primary)"></i>
                 <div>
-                  <strong class="mb-[.2cqw] block text-[.67cqw] font-medium text-(--hm-soft)">Deployment complete</strong>
-                  <small class="block text-[.58cqw] text-(--hm-muted)">Production</small>
+                  <strong class="mb-[.2cqw] block text-[.67cqw] font-medium text-(--hm-soft)">
+                    Deployment complete
+                  </strong>
+                  <small class="block text-[.58cqw] text-(--hm-muted)">
+                    Production
+                  </small>
                 </div>
-                <time class="font-mono text-[.58cqw] text-(--hm-muted)">2m</time>
+                <time class="font-mono text-[.58cqw] text-(--hm-muted)">
+                  2m
+                </time>
               </div>
               <div class="hm-row grid h-[3.75cqw] grid-cols-[.75cqw_1fr_auto] items-center gap-[.6cqw] border-b border-(--hm-line) px-[1.05cqw]">
                 <i class="size-[.5cqw] rounded-full bg-(--hm-accent)"></i>
                 <div>
-                  <strong class="mb-[.2cqw] block text-[.67cqw] font-medium text-(--hm-soft)">New subscription</strong>
-                  <small class="block text-[.58cqw] text-(--hm-muted)">Enterprise</small>
+                  <strong class="mb-[.2cqw] block text-[.67cqw] font-medium text-(--hm-soft)">
+                    New subscription
+                  </strong>
+                  <small class="block text-[.58cqw] text-(--hm-muted)">
+                    Enterprise
+                  </small>
                 </div>
-                <time class="font-mono text-[.58cqw] text-(--hm-muted)">18m</time>
+                <time class="font-mono text-[.58cqw] text-(--hm-muted)">
+                  18m
+                </time>
               </div>
               <div class="hm-row grid h-[3.75cqw] grid-cols-[.75cqw_1fr_auto] items-center gap-[.6cqw] border-b border-(--hm-line) px-[1.05cqw]">
                 <i class="size-[.5cqw] rounded-full bg-(--hm-muted)"></i>
                 <div>
-                  <strong class="mb-[.2cqw] block text-[.67cqw] font-medium text-(--hm-soft)">Usage threshold</strong>
-                  <small class="block text-[.58cqw] text-(--hm-muted)">API Gateway</small>
+                  <strong class="mb-[.2cqw] block text-[.67cqw] font-medium text-(--hm-soft)">
+                    Usage threshold
+                  </strong>
+                  <small class="block text-[.58cqw] text-(--hm-muted)">
+                    API Gateway
+                  </small>
                 </div>
-                <time class="font-mono text-[.58cqw] text-(--hm-muted)">42m</time>
+                <time class="font-mono text-[.58cqw] text-(--hm-muted)">
+                  42m
+                </time>
               </div>
             </div>
 
@@ -246,20 +415,27 @@ sync.<span class="text-(--hm-fn)">start</span>();<span class="hm-caret"></span><
     </section>
 
     <!-- Product operations panel -->
-    <section class="hm-panel hm-p3 absolute left-[32.83%] top-[69%] z-3 h-[25.5%] w-[58.5%] rotate-[1.7deg] overflow-hidden rounded-[1.05cqw] border max-sm:left-[25%] max-sm:top-[70%] max-sm:h-[24%] max-sm:w-[72%]" aria-hidden="true">
+    <section
+      class="hm-panel hm-p3 absolute left-[32.83%] top-[69%] z-3 h-[25.5%] w-[58.5%] rotate-[1.7deg] overflow-hidden rounded-[1.05cqw] border max-sm:left-[25%] max-sm:top-[70%] max-sm:h-[24%] max-sm:w-[72%]"
+      aria-hidden="true"
+    >
       <header class="flex h-[18%] items-center border-b border-(--hm-border) px-[1.5cqw]">
         <div class="flex w-[25%] items-center gap-[.6cqw] font-mono text-[.67cqw] font-medium tracking-widest text-(--hm-soft)">
           <i class="size-[1.1cqw] rotate-[8deg] rounded-[.3cqw_.15cqw_.3cqw_.15cqw] border border-(--hm-primary) shadow-[inset_.25cqw_-.25cqw_var(--hm-primary)]"></i>
           OPERATIONS
         </div>
         <nav class="flex h-full items-center gap-[2.1cqw] text-[.67cqw]">
-          <span class="relative flex h-full items-center text-(--hm-text) after:absolute after:-bottom-px after:left-0 after:right-0 after:h-0.5 after:bg-(--hm-primary)">Orders</span>
+          <span class="relative flex h-full items-center text-(--hm-text) after:absolute after:-bottom-px after:left-0 after:right-0 after:h-0.5 after:bg-(--hm-primary)">
+            Orders
+          </span>
           <span class="text-(--hm-muted)">Customers</span>
           <span class="text-(--hm-muted)">Inventory</span>
         </nav>
         <div class="ml-auto flex items-center gap-[.7cqw] text-[1.1cqw] text-(--hm-muted)">
           <span>⌕</span>
-          <span class="size-[2.1cqw] rounded-full border border-(--hm-border) bg-(--hm-chip) text-center font-mono text-[.67cqw] leading-[2.1cqw] text-(--hm-soft)">AK</span>
+          <span class="size-[2.1cqw] rounded-full border border-(--hm-border) bg-(--hm-chip) text-center font-mono text-[.67cqw] leading-[2.1cqw] text-(--hm-soft)">
+            AK
+          </span>
         </div>
       </header>
 
@@ -267,46 +443,116 @@ sync.<span class="text-(--hm-fn)">start</span>();<span class="hm-caret"></span><
         <div class="border-r border-(--hm-border) px-[1.5cqw] py-[1.3cqw]">
           <div class="flex h-[3.25cqw] items-start justify-between">
             <div>
-              <span class="mb-[.25cqw] block text-[.5cqw] font-semibold tracking-[.13em] text-(--hm-muted)">COMMERCE</span>
-              <h3 class="m-0 text-[1.15cqw] font-semibold tracking-tight text-(--hm-text)">Recent orders</h3>
+              <span class="mb-[.25cqw] block text-[.5cqw] font-semibold tracking-[.13em] text-(--hm-muted)">
+                COMMERCE
+              </span>
+              <h3 class="m-0 text-[1.15cqw] font-semibold tracking-tight text-(--hm-text)">
+                Recent orders
+              </h3>
             </div>
-            <span class="flex items-center gap-[.4cqw] rounded-[.4cqw] border border-(--hm-border) bg-(--hm-surface) px-[.6cqw] py-[.4cqw] text-[.58cqw] text-(--hm-muted)">☷ Filter</span>
+            <span class="flex items-center gap-[.4cqw] rounded-[.4cqw] border border-(--hm-border) bg-(--hm-surface) px-[.6cqw] py-[.4cqw] text-[.58cqw] text-(--hm-muted)">
+              ☷ Filter
+            </span>
           </div>
 
           <div class="overflow-hidden rounded-[.5cqw] border border-(--hm-line)">
             <div class="grid h-[2cqw] grid-cols-[.8fr_1.4fr_.65fr_.8fr_.7fr] items-center bg-(--hm-surface) px-[.8cqw] text-[.5cqw] tracking-[.08em] text-(--hm-muted) uppercase">
-              <span>Order</span><span>Customer</span><span>Plan</span><span>Status</span><span>Total</span>
+              <span>Order</span>
+              <span>Customer</span>
+              <span>Plan</span>
+              <span>Status</span>
+              <span>Total</span>
             </div>
             <div class="hm-row grid h-[2.55cqw] grid-cols-[.8fr_1.4fr_.65fr_.8fr_.7fr] items-center border-t border-(--hm-line) px-[.8cqw] text-[.58cqw] text-(--hm-soft)">
-              <span class="font-mono text-(--hm-primary-text)">OR-8421</span><span>Aperture Studio</span><span class="text-(--hm-muted)">Pro</span><span><i class="rounded-[.6cqw] bg-(--hm-primary-soft) px-[.4cqw] py-[.25cqw] text-[.5cqw] not-italic text-(--hm-primary-text)">Active</i></span><span>$2,480</span>
+              <span class="font-mono text-(--hm-primary-text)">OR-8421</span>
+              <span>Aperture Studio</span>
+              <span class="text-(--hm-muted)">Pro</span>
+              <span>
+                <i class="rounded-[.6cqw] bg-(--hm-primary-soft) px-[.4cqw] py-[.25cqw] text-[.5cqw] not-italic text-(--hm-primary-text)">
+                  Active
+                </i>
+              </span>
+              <span>$2,480</span>
             </div>
             <div class="hm-row grid h-[2.55cqw] grid-cols-[.8fr_1.4fr_.65fr_.8fr_.7fr] items-center border-t border-(--hm-line) px-[.8cqw] text-[.58cqw] text-(--hm-soft)">
-              <span class="font-mono text-(--hm-primary-text)">OR-8419</span><span>Northstar Labs</span><span class="text-(--hm-muted)">Scale</span><span><i class="rounded-[.6cqw] bg-(--hm-accent-soft) px-[.4cqw] py-[.25cqw] text-[.5cqw] not-italic text-(--hm-accent-text)">Review</i></span><span>$4,120</span>
+              <span class="font-mono text-(--hm-primary-text)">OR-8419</span>
+              <span>Northstar Labs</span>
+              <span class="text-(--hm-muted)">Scale</span>
+              <span>
+                <i class="rounded-[.6cqw] bg-(--hm-accent-soft) px-[.4cqw] py-[.25cqw] text-[.5cqw] not-italic text-(--hm-accent-text)">
+                  Review
+                </i>
+              </span>
+              <span>$4,120</span>
             </div>
             <div class="hm-row grid h-[2.55cqw] grid-cols-[.8fr_1.4fr_.65fr_.8fr_.7fr] items-center border-t border-(--hm-line) px-[.8cqw] text-[.58cqw] text-(--hm-soft)">
-              <span class="font-mono text-(--hm-primary-text)">OR-8416</span><span>Meridian Works</span><span class="text-(--hm-muted)">Pro</span><span><i class="rounded-[.6cqw] bg-(--hm-primary-soft) px-[.4cqw] py-[.25cqw] text-[.5cqw] not-italic text-(--hm-primary-text)">Active</i></span><span>$1,860</span>
+              <span class="font-mono text-(--hm-primary-text)">OR-8416</span>
+              <span>Meridian Works</span>
+              <span class="text-(--hm-muted)">Pro</span>
+              <span>
+                <i class="rounded-[.6cqw] bg-(--hm-primary-soft) px-[.4cqw] py-[.25cqw] text-[.5cqw] not-italic text-(--hm-primary-text)">
+                  Active
+                </i>
+              </span>
+              <span>$1,860</span>
             </div>
           </div>
         </div>
 
         <aside class="bg-(--hm-inset) px-[1.3cqw] pb-[1cqw] pt-[1.5cqw]">
           <div class="flex justify-between font-mono text-[.5cqw] font-medium tracking-widest text-(--hm-muted)">
-            <span>MONTHLY VOLUME</span><span>•••</span>
+            <span>MONTHLY VOLUME</span>
+            <span>•••</span>
           </div>
-          <strong class="mt-[1.4cqw] block font-mono text-[1.65cqw] font-medium tracking-[-.04em] text-(--hm-text)" data-count="86240" data-decimals="0" data-prefix="$">$86,240</strong>
-          <div class="mt-[.4cqw] text-[.5cqw] text-(--hm-muted)"><b class="font-medium text-(--hm-primary-text)">↑ 14.2%</b> from last month</div>
+          <strong
+            class="mt-[1.4cqw] block font-mono text-[1.65cqw] font-medium tracking-[-.04em] text-(--hm-text)"
+            data-count="86240"
+            data-decimals="0"
+            data-prefix="$"
+          >
+            $86,240
+          </strong>
+          <div class="mt-[.4cqw] text-[.5cqw] text-(--hm-muted)">
+            <b class="font-medium text-(--hm-primary-text)">↑ 14.2%</b> from
+            last month
+          </div>
           <div class="my-[.7cqw] mt-[1.1cqw] flex h-[4.6cqw] items-end gap-[.4cqw] border-b border-(--hm-border)">
-            <i class="hm-bar min-h-[.6cqw] flex-1 rounded-t-[.2cqw] bg-(--hm-bar) h-[38%]" style="--i:0"></i>
-            <i class="hm-bar min-h-[.6cqw] flex-1 rounded-t-[.2cqw] bg-(--hm-bar) h-[52%]" style="--i:1"></i>
-            <i class="hm-bar min-h-[.6cqw] flex-1 rounded-t-[.2cqw] bg-(--hm-bar) h-[44%]" style="--i:2"></i>
-            <i class="hm-bar min-h-[.6cqw] flex-1 rounded-t-[.2cqw] bg-(--hm-bar) h-[68%]" style="--i:3"></i>
-            <i class="hm-bar min-h-[.6cqw] flex-1 rounded-t-[.2cqw] bg-(--hm-primary) opacity-70 h-[61%]" style="--i:4"></i>
-            <i class="hm-bar min-h-[.6cqw] flex-1 rounded-t-[.2cqw] bg-(--hm-primary) opacity-70 h-[83%]" style="--i:5"></i>
-            <i class="hm-bar min-h-[.6cqw] flex-1 rounded-t-[.2cqw] bg-(--hm-primary) opacity-70 h-[74%]" style="--i:6"></i>
-            <i class="hm-bar min-h-[.6cqw] flex-1 rounded-t-[.2cqw] bg-(--hm-primary) h-[96%]" style="--i:7"></i>
+            <i
+              class="hm-bar min-h-[.6cqw] flex-1 rounded-t-[.2cqw] bg-(--hm-bar) h-[38%]"
+              style="--i:0"
+            ></i>
+            <i
+              class="hm-bar min-h-[.6cqw] flex-1 rounded-t-[.2cqw] bg-(--hm-bar) h-[52%]"
+              style="--i:1"
+            ></i>
+            <i
+              class="hm-bar min-h-[.6cqw] flex-1 rounded-t-[.2cqw] bg-(--hm-bar) h-[44%]"
+              style="--i:2"
+            ></i>
+            <i
+              class="hm-bar min-h-[.6cqw] flex-1 rounded-t-[.2cqw] bg-(--hm-bar) h-[68%]"
+              style="--i:3"
+            ></i>
+            <i
+              class="hm-bar min-h-[.6cqw] flex-1 rounded-t-[.2cqw] bg-(--hm-primary) opacity-70 h-[61%]"
+              style="--i:4"
+            ></i>
+            <i
+              class="hm-bar min-h-[.6cqw] flex-1 rounded-t-[.2cqw] bg-(--hm-primary) opacity-70 h-[83%]"
+              style="--i:5"
+            ></i>
+            <i
+              class="hm-bar min-h-[.6cqw] flex-1 rounded-t-[.2cqw] bg-(--hm-primary) opacity-70 h-[74%]"
+              style="--i:6"
+            ></i>
+            <i
+              class="hm-bar min-h-[.6cqw] flex-1 rounded-t-[.2cqw] bg-(--hm-primary) h-[96%]"
+              style="--i:7"
+            ></i>
           </div>
           <div class="flex justify-between text-[.58cqw] text-(--hm-muted)">
-            <span>Target</span><strong class="font-mono font-medium text-(--hm-soft)">86%</strong>
+            <span>Target</span>
+            <strong class="font-mono font-medium text-(--hm-soft)">86%</strong>
           </div>
         </aside>
       </div>
