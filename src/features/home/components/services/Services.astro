@@ -58,153 +58,118 @@ const closingLink = buildContactLink(copy.closing.message);
 
     <!-- Bancada: peças apoiadas numa linha, textos pendurados abaixo -->
     <div class="svc-bench mt-16 lg:mt-24">
-      {
-        copy.services.map((service) => {
-          const { Outside, Inside } = pieces[service.piece];
-          const link = buildContactLink(service.cta.message);
+      {copy.services.map((service) => {
+        const { Outside, Inside } = pieces[service.piece];
+        const link = buildContactLink(service.cta.message);
 
-          return (
-            <article
-              class="svc-col"
-              data-service={service.id}
-              aria-labelledby={`svc-${service.id}`}
-            >
-              <div class="svc-figure">
-                <div class="svc-piece svc-stage">
+        return (
+          <article
+            class="svc-col"
+            data-service={service.id}
+            aria-labelledby={`svc-${service.id}`}
+          >
+            <div class="svc-figure">
+              <div class="svc-piece svc-stage">
+                <div class="svc-layers" data-layers>
                   <div
-                    class:list={[
-                      "svc-layers",
-                      `svc-layers--${service.id}`,
-                    ]}
-                    data-layers
+                    class="svc-layer svc-layer--outside"
+                    role="img"
+                    aria-label={service.pieceLabel.outside}
                   >
-                    <div
-                      class="svc-layer svc-layer--outside"
-                      role="img"
-                      aria-label={service.pieceLabel.outside}
-                    >
-                      {service.id === "systems" ? (
-                        <img
-                          class="svc-image svc-image--systems"
-                          src="/uploads/jdb-mapa.webp"
-                          alt=""
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      ) : service.id === "sites" ? (
-                        <div class="svc-image-composition">
-                          <img
-                            class="svc-image svc-image--desktop"
-                            src="/uploads/midas-service-image.webp"
-                            alt=""
-                            loading="lazy"
-                            decoding="async"
-                          />
-
-                          <img
-                            class="svc-image svc-image--mobile"
-                            src="/uploads/midas-hero-mobile.webp"
-                            alt=""
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </div>
-                      ) : (
-                        <Outside className="w-full" />
-                      )}
-                    </div>
-
-                    <div
-                      class="svc-layer svc-layer--inside"
-                      role="img"
-                      aria-label={service.pieceLabel.inside}
-                      aria-hidden="true"
-                    >
-                      <Inside className="w-full" />
-                    </div>
-
-                    <span
-                      class="svc-lens"
-                      data-label={copy.ui.lensLabel}
-                      aria-hidden="true"
-                    ></span>
+                    <Outside className="w-full" />
                   </div>
-                </div>
 
-                <div class="svc-controls">
-                  <p class="svc-hint" aria-hidden="true">
-                    {copy.ui.lensHint}
-                  </p>
-
-                  <button
-                    type="button"
-                    class="svc-toggle"
-                    aria-pressed="false"
-                    data-toggle
-                    data-label-show={copy.ui.showInside}
-                    data-label-hide={copy.ui.showOutside}
+                  <div
+                    class="svc-layer svc-layer--inside"
+                    role="img"
+                    aria-label={service.pieceLabel.inside}
+                    aria-hidden="true"
                   >
-                    <span class="svc-toggle-icon" aria-hidden="true"></span>
-                    <span data-toggle-label>{copy.ui.showInside}</span>
-                  </button>
+                    <Inside className="w-full" />
+                  </div>
+
+                  <span
+                    class="svc-lens"
+                    data-label={copy.ui.lensLabel}
+                    aria-hidden="true"
+                  ></span>
                 </div>
               </div>
 
-              <div class="svc-text">
-                <p class="svc-label">{service.label}</p>
-
-                <p class="svc-today">
-                  <span class="svc-tag">{copy.ui.today}</span>
-                  {service.today}
+              <div class="svc-controls">
+                <p class="svc-hint" aria-hidden="true">
+                  {copy.ui.lensHint}
                 </p>
 
-                <h3 id={`svc-${service.id}`} class="svc-headline">
-                  {service.headline}
-                </h3>
-
-                <ul class="svc-chips">
-                  {service.chips.map((chip) => (
-                    <li>{chip}</li>
-                  ))}
-                </ul>
-
-                <p class="svc-proof">
-                  <span class="svc-tag">{copy.ui.proof}</span>
-                  <a href="#projetos">{service.proof.project}</a>: {service.proof.text}
-                </p>
-
-                {service.pricing.type === "tiers" ? (
-                  <dl class="svc-price">
-                    {service.pricing.tiers.map((tier) => (
-                      <div class="svc-price-row">
-                        <dt>{tier.name}</dt>
-                        <dd>
-                          {tier.time} · <b>{tier.price}</b>
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                ) : (
-                  <p class="svc-price svc-price--custom">
-                    <span class="svc-dot" aria-hidden="true" />
-                    {service.pricing.text}
-                  </p>
-                )}
-
-                <a
-                  class="svc-cta"
-                  href={link.href}
-                  target={link.external ? "_blank" : undefined}
-                  rel={link.external ? "noopener noreferrer" : undefined}
+                <button
+                  type="button"
+                  class="svc-toggle"
+                  aria-pressed="false"
+                  data-toggle
+                  data-label-show={copy.ui.showInside}
+                  data-label-hide={copy.ui.showOutside}
                 >
-                  {service.cta.label}
-                  <span aria-hidden="true">↗</span>
-                </a>
+                  <span class="svc-toggle-icon" aria-hidden="true"></span>
+                  <span data-toggle-label>{copy.ui.showInside}</span>
+                </button>
               </div>
-            </article>
-          );
-        })
-      }
+            </div>
+
+            <div class="svc-text">
+              <p class="svc-label">{service.label}</p>
+
+              <p class="svc-today">
+                <span class="svc-tag">{copy.ui.today}</span>
+                {service.today}
+              </p>
+
+              <h3 id={`svc-${service.id}`} class="svc-headline">
+                {service.headline}
+              </h3>
+
+              <ul class="svc-chips">
+                {service.chips.map((chip) => (
+                  <li>{chip}</li>
+                ))}
+              </ul>
+
+              <p class="svc-proof">
+                <span class="svc-tag">{copy.ui.proof}</span>
+                <a href="#projetos">{service.proof.project}</a>:{" "}
+                {service.proof.text}
+              </p>
+
+              {service.pricing.type === "tiers" ? (
+                <dl class="svc-price">
+                  {service.pricing.tiers.map((tier) => (
+                    <div class="svc-price-row">
+                      <dt>{tier.name}</dt>
+                      <dd>
+                        {tier.time} · <b>{tier.price}</b>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <p class="svc-price svc-price--custom">
+                  <span class="svc-dot" aria-hidden="true" />
+                  {service.pricing.text}
+                </p>
+              )}
+
+              <a
+                class="svc-cta"
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+              >
+                {service.cta.label}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        );
+      })}
     </div>
 
     <!-- Fechamento: único botão laranja da seção -->

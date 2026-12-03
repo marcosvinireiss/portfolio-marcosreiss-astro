@@ -24,21 +24,22 @@
 .svc-layer--inside {
   clip-path: circle(var(--lr) at var(--lx, 50%) var(--ly, 50%));
   transition:
-    clip-path 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
-    opacity 0.45s ease,
-    visibility 0s linear 0.45s;
+    opacity 0.3s ease,
+    visibility 0s linear 0.3s;
 }
 
-.svc-layers[data-lens="on"] .svc-layer--inside,
-.svc-layers[data-pinned="true"] .svc-layer--inside {
+.svc-layers[data-lens="on"] .svc-layer--inside {
   opacity: 1;
   visibility: visible;
   transition-delay: 0s;
 }
 
-/* Modo fixo (botão): expande o recorte para revelar a camada inteira */
-.svc-layers[data-pinned="true"] {
-  --lr: 150vmax;
+/* Modo fixo (botão): camada inteira, sem recorte */
+.svc-layers[data-pinned="true"] .svc-layer--inside {
+  opacity: 1;
+  visibility: visible;
+  clip-path: none;
+  transition-delay: 0s;
 }
 
 /* Anel da lente */
@@ -84,8 +85,14 @@
   opacity: 0;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .svc-layers {
+    cursor: crosshair;
+  }
+}
+
 /* ========================================
-   Linha de controles abaixo da peça
+   Linha de controles abaixo da peça (altura fixa: mantém a bancada alinhada)
 ======================================== */
 
 .svc-controls {
@@ -159,12 +166,6 @@
   height: 1.5px;
   background: currentColor;
   rotate: 45deg;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .svc-layers {
-    cursor: crosshair;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
