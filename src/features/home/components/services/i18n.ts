@@ -169,7 +169,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
       cta: "Contar meu problema",
       message:
         "Olá, Marcos! Vi seu portfólio e quero te contar um problema do meu negócio para entender qual solução faz sentido.",
-      response: "Costumo responder em menos de meia hora.",
+      response: "Resposta em menos de 15 minutos.",
     },
   },
 
@@ -296,7 +296,7 @@ export const servicesCopy: Record<Lang, ServicesCopy> = {
       cta: "Tell me your problem",
       message:
         "Hi Marcos! I saw your portfolio and I'd like to tell you about a problem in my business to see which solution makes sense.",
-      response: "I usually reply in under half an hour.",
+      response: "Response in less than 15 minutes.",
     },
   },
 };

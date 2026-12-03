@@ -1,3 +1,5 @@
+// src/features/home/components/services/pieces/Piece2Outside.tsx
+
 import type { CSSProperties } from 'react'
 import { Abs, Root, Txt, box, v, HAIR, type PieceProps } from './kit'
 

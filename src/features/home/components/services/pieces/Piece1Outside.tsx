@@ -1,3 +1,5 @@
+// src/features/home/components/services/pieces/Piece1Outside.tsx
+
 import { Abs, Root, Txt, box, v, HAIR, MONO, type PieceProps } from './kit'
 
 type Lot = { id: number; x: number; y: number; state: 'free' | 'reserved' | 'sold'; q: number }

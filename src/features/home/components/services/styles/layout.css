@@ -33,7 +33,7 @@
   width: var(--svc-piece-w, 100%);
 }
 
-/* Camadas: "por dentro" fica empilhada sobre "resultado" (a lente chega no Lote 3) */
+/* Camadas */
 .svc-layers {
   position: relative;
 }
@@ -41,9 +41,63 @@
 .svc-layer--inside {
   position: absolute;
   inset: 0;
+  z-index: 1;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+/* Dimensões das composições com imagens */
+.svc-layers--systems,
+.svc-layers--sites {
+  aspect-ratio: 1;
+}
+
+.svc-layers--systems {
+  aspect-ratio: 5 / 4;
+}
+
+.svc-layers--systems .svc-layer--outside,
+.svc-layers--sites .svc-layer--outside {
+  position: absolute;
+  inset: 0;
+}
+
+.svc-image {
+  display: block;
+  max-width: 100%;
+}
+
+.svc-image--systems {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Serviço 2: desktop ao fundo e mobile sobreposta à frente */
+.svc-image-composition {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.svc-image--desktop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.svc-image--mobile {
+  position: absolute;
+  z-index: 1;
+  right: 2%;
+  bottom: 1%;
+  width: 30%;
+  height: 49%;
+  object-fit: contain;
+  filter: drop-shadow(0 0.5rem 1rem rgb(0 0 0 / 14%));
 }
 
 /* Linha da bancada + marcador */

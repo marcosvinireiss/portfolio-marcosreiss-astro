@@ -1,3 +1,5 @@
+// src/features/home/components/services/pieces/Piece1Inside.tsx
+
 import { DotGrid, Head, Root, St, Svg, v, type PieceProps } from './kit'
 
 const roles = [

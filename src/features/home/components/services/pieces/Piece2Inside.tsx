@@ -1,3 +1,5 @@
+// src/features/home/components/services/pieces/Piece2Inside.tsx
+
 import { DotGrid, Root, St, Svg, v, type PieceProps } from './kit'
 
 const dash = { fill: 'none', stroke: v('muted'), strokeWidth: 1, strokeDasharray: '2 1.6' }
