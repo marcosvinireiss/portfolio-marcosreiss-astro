@@ -278,5 +278,10 @@ thumb:
   desktop: /uploads/prismaflow-capa.png
   mobile: /uploads/prismaflow-capa-mobile.png
 links: {}
-gallery: []
+gallery:
+  - src: /uploads/prismaflow-capa.png
+    title: ""
+    alt: tela de login do sistema
+  - src: /uploads/prismaflow-capa-mobile.png
+    alt: tela de login mobile
 ---

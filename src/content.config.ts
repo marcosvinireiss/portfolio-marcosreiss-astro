@@ -5,7 +5,6 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 import { isValidDateString, isDateBefore } from "./utils/date";
-import { SHOWCASE_SLOTS, SHOWCASE_VARIANTS } from "./utils/showcase";
 
 const dateSchema = z.string().refine(isValidDateString, {
   message: "Informe uma data válida no formato DD-MM-YYYY.",
@@ -98,13 +97,6 @@ const projects = defineCollection({
         })
         .optional(),
 
-      // Escolhe a composição do capítulo na Home. As imagens vêm da `gallery`.
-      showcase: z
-        .object({
-          variant: z.enum(SHOWCASE_VARIANTS),
-        })
-        .optional(),
-
       status: z
         .enum(["live", "migrating", "private", "offline"])
         .default("live"),
@@ -189,7 +181,7 @@ const projects = defineCollection({
         }
       }
 
-      // Projetos em destaque precisam ter tudo que a Home consome
+      // Projetos em destaque precisam de highlight em PT e EN
       if (project.featured) {
         if (!project.highlight) {
           ctx.addIssue({
@@ -206,43 +198,6 @@ const projects = defineCollection({
             message:
               "Projetos em destaque precisam de highlight.outcome em PT e EN.",
           });
-        }
-
-        if (!project.showcase) {
-          ctx.addIssue({
-            code: "custom",
-            path: ["showcase"],
-            message: "Projetos em destaque precisam de showcase.variant.",
-          });
-        } else {
-          const { variant } = project.showcase;
-          const slots = SHOWCASE_SLOTS[variant];
-
-          if (project.gallery.length < slots) {
-            ctx.addIssue({
-              code: "custom",
-              path: ["gallery"],
-              message: `A composição "${variant}" usa as ${slots} primeira(s) imagem(ns) da galeria.`,
-            });
-          }
-
-          project.gallery.slice(0, slots).forEach((image, index) => {
-            if (!image.alt) {
-              ctx.addIssue({
-                code: "custom",
-                path: ["gallery", index, "alt"],
-                message: "Imagens usadas na Home precisam de alt.",
-              });
-            }
-          });
-
-          if (variant === "device" && !project.thumb.mobile) {
-            ctx.addIssue({
-              code: "custom",
-              path: ["thumb", "mobile"],
-              message: 'A composição "device" usa thumb.mobile como celular.',
-            });
-          }
         }
       }
     }),
