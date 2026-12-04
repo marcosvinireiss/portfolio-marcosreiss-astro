@@ -50,13 +50,13 @@ const eyebrowClasses = ["mb-6", "text-primary-text"];
   data-results-label={copy.results}
 >
   <Container size="wide">
-    <header class:list={["pl-header", "max-w-220 mb-[clamp(2.5rem,5vw,4rem)]"]}>
+    <header class:list={["pl-header", "max-w-7xl mb-[clamp(2.5rem,5vw,4rem)]"]}>
       <Eyebrow className={eyebrowClasses.join(" ")}>{copy.eyebrow}</Eyebrow>
 
       <h1
         id="projects-catalog-title"
         class:list={[
-          "m-0 max-w-[19ch]",
+          "m-0",
           "text-foreground",
           "font-heading text-[clamp(2.5rem,5.5vw,5rem)]",
           "font-medium leading-[1.05] tracking-[-0.055em]",
@@ -67,7 +67,7 @@ const eyebrowClasses = ["mb-6", "text-primary-text"];
 
       <p
         class:list={[
-          "m-0 mt-6 max-w-[52ch]",
+          "m-0 mt-6",
           "text-muted",
           "text-[1.05rem] leading-[1.8]",
         ]}
