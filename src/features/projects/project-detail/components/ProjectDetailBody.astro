@@ -1,4 +1,5 @@
 ---
+// src/features/projects/project-detail/components/ProjectDetailBody.astro
 import type { ProjectLang } from "../get-project-detail";
 import ProjectCoverAndHighlight from "./body-sections/ProjectCoverAndHighlight.astro";
 import ProjectFeaturesAndResults from "./body-sections/ProjectFeaturesAndResults.astro";
@@ -23,6 +24,7 @@ interface Props {
   title: string;
   coverSrc?: string;
   coverAlt: string;
+  mobileSrc?: string;
   highlight?: {
     outcome?: string;
     metrics: Metric[];
@@ -50,6 +52,7 @@ const {
   title,
   coverSrc,
   coverAlt,
+  mobileSrc,
   highlight,
   caseStudy,
   images,
@@ -62,6 +65,7 @@ const {
   lang={lang}
   coverSrc={coverSrc}
   coverAlt={coverAlt}
+  mobileSrc={mobileSrc}
   highlight={highlight}
 />
 

@@ -11,36 +11,79 @@ interface Props {
   lang: ProjectLang;
   coverSrc?: string;
   coverAlt: string;
+  mobileSrc?: string;
   highlight?: {
     outcome?: string;
     metrics: Metric[];
   };
 }
 
-const { lang, coverSrc, coverAlt, highlight } = Astro.props;
+const { lang, coverSrc, coverAlt, mobileSrc, highlight } = Astro.props;
 
 const copy = {
   pt: {
     results: "O que mudou",
+    mobileAlt: "Versão mobile da interface",
   },
   en: {
     results: "What changed",
+    mobileAlt: "Mobile interface version",
   },
 }[lang];
 ---
 
 {coverSrc && (
-  <figure class="m-0 overflow-hidden border border-border bg-surface-elevated">
-    <img
-      class="block aspect-16/10 h-auto w-full object-cover object-top"
-      src={coverSrc}
-      alt={coverAlt}
-      width="1440"
-      height="900"
-      loading="eager"
-      decoding="async"
-    />
-  </figure>
+  <div class:list={["relative", mobileSrc && "pb-6 sm:pb-10 md:pr-8 lg:pr-12"]}>
+    {/* Mockup Desktop (Monitor) */}
+    <figure class="m-0 flex flex-col items-center">
+      <div class="w-full overflow-hidden rounded-t-lg border border-border-strong bg-surface-elevated p-1.5 sm:p-2.5">
+        <div class="overflow-hidden rounded-sm border border-border bg-surface">
+          <img
+            class="block aspect-video h-auto w-full object-cover object-top"
+            src={coverSrc}
+            alt={coverAlt}
+            width="1440"
+            height="810"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+
+      {/* Pedestal do monitor */}
+      <div
+        class="h-4 w-16 border-x border-border-strong bg-surface-elevated sm:h-6 sm:w-20"
+        aria-hidden="true"
+      />
+      <div
+        class="h-1.5 w-32 rounded-t-sm border border-b-0 border-border-strong bg-surface-elevated sm:w-44"
+        aria-hidden="true"
+      />
+    </figure>
+
+    {/* Mockup Mobile (Smartphone sobreposto quando existir) */}
+    {mobileSrc && (
+      <figure class="m-0 mt-6 ml-auto w-[42%] max-w-44 sm:w-[30%] sm:max-w-52 md:absolute md:right-0 md:bottom-0 md:mt-0 md:w-[24%] md:max-w-56">
+        <div class="overflow-hidden rounded-[1.25rem] border-2 border-border-strong bg-surface-elevated p-1.5 shadow-xl sm:rounded-3xl sm:p-2">
+          <div
+            class="mx-auto mb-1.5 h-1 w-8 rounded-full bg-border-strong"
+            aria-hidden="true"
+          />
+          <div class="overflow-hidden rounded-[0.9rem] border border-border bg-surface sm:rounded-[1.1rem]">
+            <img
+              class="block aspect-9/19 h-auto w-full object-cover object-top"
+              src={mobileSrc}
+              alt={copy.mobileAlt}
+              width="390"
+              height="844"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </figure>
+    )}
+  </div>
 )}
 
 {highlight?.outcome && (

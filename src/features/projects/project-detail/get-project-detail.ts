@@ -21,13 +21,19 @@ export async function getProjectDetail(entry: Project, lang: ProjectLang) {
   const highlight = data.highlight?.[lang];
 
   const gallery = data.gallery;
-  const cover = gallery[0];
+  const desktopThumb = data.thumb.desktop?.trim();
+  const fallbackCover = gallery[0];
 
-  const coverSrc = cover?.src || data.thumb.desktop;
-  const coverAlt = cover?.src ? cover.alt || cover.title || title : title;
+  const coverSrc = desktopThumb || fallbackCover?.src;
+  const coverAlt = desktopThumb
+    ? title
+    : fallbackCover?.alt || fallbackCover?.title || title;
 
-  // A primeira imagem já aparece na abertura.
-  const remainingImages = cover?.src ? gallery.slice(1) : gallery;
+  const mobileSrc = data.thumb.mobile?.trim() || undefined;
+
+  // Só remove a primeira imagem da galeria se ela precisou ser usada como fallback da capa
+  const images =
+    !desktopThumb && fallbackCover?.src ? gallery.slice(1) : gallery;
 
   const canVisit = data.status === "live" || data.status === "migrating";
   const base = lang === "en" ? "/en/projects/" : "/projetos/";
@@ -88,7 +94,8 @@ export async function getProjectDetail(entry: Project, lang: ProjectLang) {
     isoDate,
     coverSrc,
     coverAlt,
-    images: remainingImages,
+    mobileSrc,
+    images,
     liveUrl: canVisit ? data.links.liveUrl : undefined,
     repoUrl: data.links.repoUrl,
     video: data.video,
