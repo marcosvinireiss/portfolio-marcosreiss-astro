@@ -13,6 +13,9 @@ function initCatalog(root: HTMLElement): () => void {
 
   const form = root.querySelector<HTMLFormElement>("[data-project-filters]");
   const search = root.querySelector<HTMLInputElement>("[data-project-search]");
+  const categorySelect = root.querySelector<HTMLSelectElement>(
+    "[data-project-category-select]",
+  );
   const categoryButtons = Array.from(
     root.querySelectorAll<HTMLButtonElement>("[data-category-btn]"),
   );
@@ -36,7 +39,11 @@ function initCatalog(root: HTMLElement): () => void {
   let activeCategory = "all";
   let timer: number | undefined;
 
-  const syncButtons = () => {
+  const syncCategoryControls = () => {
+    if (categorySelect) {
+      categorySelect.value = activeCategory;
+    }
+
     categoryButtons.forEach((btn) => {
       const isSelected = btn.dataset.categoryBtn === activeCategory;
       btn.setAttribute("aria-pressed", String(isSelected));
@@ -103,14 +110,20 @@ function initCatalog(root: HTMLElement): () => void {
     search.value = params.get("q") ?? "";
 
     const requestedCategory = params.get("category") ?? "all";
-    const isValid =
+    const validFromButtons =
       categoryButtons.length === 0 ||
       categoryButtons.some(
         (btn) => btn.dataset.categoryBtn === requestedCategory,
       );
+    const validFromSelect =
+      !categorySelect ||
+      Array.from(categorySelect.options).some(
+        (opt) => opt.value === requestedCategory,
+      );
 
-    activeCategory = isValid ? requestedCategory : "all";
-    syncButtons();
+    activeCategory =
+      validFromButtons && validFromSelect ? requestedCategory : "all";
+    syncCategoryControls();
     apply(false, false);
   };
 
@@ -123,12 +136,22 @@ function initCatalog(root: HTMLElement): () => void {
     { signal },
   );
 
+  categorySelect?.addEventListener(
+    "change",
+    () => {
+      activeCategory = categorySelect.value || "all";
+      syncCategoryControls();
+      apply(true, true);
+    },
+    { signal },
+  );
+
   categoryButtons.forEach((btn) => {
     btn.addEventListener(
       "click",
       () => {
         activeCategory = btn.dataset.categoryBtn ?? "all";
-        syncButtons();
+        syncCategoryControls();
         apply(true, true);
       },
       { signal },
@@ -152,7 +175,7 @@ function initCatalog(root: HTMLElement): () => void {
         if (timer !== undefined) window.clearTimeout(timer);
         search.value = "";
         activeCategory = "all";
-        syncButtons();
+        syncCategoryControls();
         apply(true, true);
         search.focus();
       },

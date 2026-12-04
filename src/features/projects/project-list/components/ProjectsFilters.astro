@@ -2,7 +2,7 @@
 // src/features/projects/project-list/components/ProjectsFilters.astro
 
 import type { CollectionEntry } from "astro:content";
-import { Search, X } from "lucide-react";
+import { ChevronDown, Search, X } from "lucide-react";
 
 export type ProjectsLang = "pt" | "en";
 export type ProjectCategory = CollectionEntry<"projects">["data"]["category"];
@@ -16,7 +16,8 @@ const { lang, categories } = Astro.props;
 
 const copy = {
   pt: {
-    all: "Todos",
+    all: "Todas as categorias",
+    allChip: "Todos",
     categoryLabel: "Filtrar por categoria",
     searchLabel: "Buscar projetos",
     placeholder: "Buscar por nome, cliente ou tecnologia...",
@@ -32,7 +33,8 @@ const copy = {
     },
   },
   en: {
-    all: "All",
+    all: "All categories",
+    allChip: "All",
     categoryLabel: "Filter by category",
     searchLabel: "Search projects",
     placeholder: "Search by name, client or technology...",
@@ -56,8 +58,8 @@ const copy = {
   hidden
   role="search"
 >
-  <!-- Linha superior: busca + botão limpar -->
-  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+  <!-- Linha superior: busca + select mobile + botão limpar -->
+  <div class="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
     <div class="relative flex-1 sm:max-w-md">
       <label for="projects-search" class="sr-only">
         {copy.searchLabel}
@@ -79,6 +81,33 @@ const copy = {
       />
     </div>
 
+    {/* Select estilizado exclusivamente para mobile (< 640px), sem scroll horizontal */}
+    {categories.length > 1 && (
+      <div class="relative sm:hidden">
+        <label for="projects-category-select" class="sr-only">
+          {copy.categoryLabel}
+        </label>
+
+        <select
+          id="projects-category-select"
+          name="category"
+          data-project-category-select
+          class="min-h-11 w-full cursor-pointer appearance-none rounded-none border border-border-strong bg-background py-2.5 pr-10 pl-3.5 font-mono text-xs tracking-[0.02em] text-foreground transition-colors focus:border-primary-text focus:outline-none"
+        >
+          <option value="all">{copy.all}</option>
+
+          {categories.map((category) => (
+            <option value={category}>{copy.categories[category]}</option>
+          ))}
+        </select>
+
+        <ChevronDown
+          className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-primary-text"
+          aria-hidden="true"
+        />
+      </div>
+    )}
+
     <button
       type="button"
       class="inline-flex min-h-10 cursor-pointer items-center gap-1.5 self-start border-0 bg-transparent px-0 font-mono text-xs uppercase tracking-[0.06em] text-primary-text underline decoration-primary-text/40 underline-offset-[0.35em] transition-colors hover:decoration-primary-text sm:self-auto"
@@ -90,20 +119,20 @@ const copy = {
     </button>
   </div>
 
-  <!-- Chips de categoria (scroll horizontal no mobile, wrap no desktop) -->
+  <!-- Chips de categoria para tablet e desktop (>= 640px) -->
   {categories.length > 1 && (
     <div
       role="group"
       aria-label={copy.categoryLabel}
-      class="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+      class="hidden flex-wrap items-center gap-2 sm:flex"
     >
       <button
         type="button"
         data-category-btn="all"
         aria-pressed="true"
-        class="min-h-9 shrink-0 cursor-pointer border border-border-strong bg-transparent px-3.5 py-1.5 font-mono text-xs tracking-[0.02em] text-muted transition-colors hover:border-primary-text hover:text-foreground aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary"
+        class="min-h-9 cursor-pointer border border-border-strong bg-transparent px-3.5 py-1.5 font-mono text-xs tracking-[0.02em] text-muted transition-colors hover:border-primary-text hover:text-foreground aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary"
       >
-        {copy.all}
+        {copy.allChip}
       </button>
 
       {categories.map((category) => (
@@ -111,7 +140,7 @@ const copy = {
           type="button"
           data-category-btn={category}
           aria-pressed="false"
-          class="min-h-9 shrink-0 cursor-pointer border border-border-strong bg-transparent px-3.5 py-1.5 font-mono text-xs tracking-[0.02em] text-muted transition-colors hover:border-primary-text hover:text-foreground aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary"
+          class="min-h-9 cursor-pointer border border-border-strong bg-transparent px-3.5 py-1.5 font-mono text-xs tracking-[0.02em] text-muted transition-colors hover:border-primary-text hover:text-foreground aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary"
         >
           {copy.categories[category]}
         </button>

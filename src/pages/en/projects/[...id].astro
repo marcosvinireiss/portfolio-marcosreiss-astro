@@ -4,7 +4,7 @@
 import { getCollection, type CollectionEntry } from "astro:content";
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import ProjectDetail from "@/features/projects/components/project-detail/ProjectDetail.astro";
+import ProjectDetail from "@/features/projects/project-detail/ProjectDetail.astro";
 
 export async function getStaticPaths() {
   const projects = await getCollection(
