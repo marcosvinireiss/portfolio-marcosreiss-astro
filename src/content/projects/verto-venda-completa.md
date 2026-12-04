@@ -117,7 +117,6 @@ highlight:
         value: 2+
       - label: Partnership since
         value: "2024"
-
 status: live
 featured: false
 published: true
@@ -130,17 +129,8 @@ startDate: 29-09-2025
 launchDate: 15-11-2025
 thumb:
   desktop: /uploads/verto-capa.png
+  mobile: /uploads/verto-capa-mobile.png
 links:
   liveUrl: https://verto-lp.vercel.app/
-gallery:
-  - src: /uploads/verto-capa.png
-    title: Apresentação da Verto
-    description: Hero principal com a proposta de valor da assessoria e chamada para
-      contratação.
-    alt: Seção principal da landing page Verto Venda Completa.
-  - src: /uploads/verto-entenda-o-caminho.png
-    title: Metodologia Venda Completa
-    description: Apresentação visual das etapas do processo, desde a construção da
-      marca até o fechamento das vendas.
-    alt: Seção que apresenta as etapas da metodologia comercial da Verto.
+gallery: []
 ---

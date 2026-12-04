@@ -4,18 +4,22 @@ kind: detailed
 category: web-system
 client: João Henrique
 apresentacao:
-  subtitle: Catálogo digital e pedidos pelo WhatsApp em uma experiência de compra
+  subtitle:
+    Catálogo digital e pedidos pelo WhatsApp em uma experiência de compra
     simplificada.
-  description: Plataforma de vendas mobile first que combina catálogo de produtos,
+  description:
+    Plataforma de vendas mobile first que combina catálogo de produtos,
     gerenciamento de conteúdo e checkout conversacional pelo WhatsApp.
 presentation:
   title: FireCloud Tabacaria
   subtitle: A digital catalog and WhatsApp ordering experience.
-  description: A mobile-first sales platform combining a product catalog, content
+  description:
+    A mobile-first sales platform combining a product catalog, content
     management and conversational checkout through WhatsApp.
 caseStudy:
   pt:
-    context: A FireCloud precisava de uma maneira mais organizada de apresentar seus
+    context:
+      A FireCloud precisava de uma maneira mais organizada de apresentar seus
       produtos e receber pedidos. Anteriormente, os clientes precisavam
       solicitar informações pelo WhatsApp, enquanto a loja enviava manualmente
       detalhes dos produtos e coletava as informações necessárias para cada
@@ -24,7 +28,8 @@ caseStudy:
       reduzisse a troca de mensagens necessária para concluir um pedido, sem
       introduzir a complexidade de um sistema tradicional de e-commerce com
       processamento próprio de pagamentos e pedidos.
-    solution: Desenvolvimento de uma plataforma mobile first com página inicial no
+    solution:
+      Desenvolvimento de uma plataforma mobile first com página inicial no
       formato de link na bio, catálogo de produtos com pesquisa e filtros por
       nome, categoria e marca, além de carrinho com checkout dividido em etapas.
       O cliente seleciona produtos e quantidades, informa seus dados, escolhe a
@@ -34,7 +39,8 @@ caseStudy:
       catálogo, produtos, categorias, marcas e links da página inicial são
       gerenciados por meio do Storyblok, permitindo atualização dinâmica do
       conteúdo.
-    role: Responsável individual por todo o projeto, incluindo design da interface,
+    role:
+      Responsável individual por todo o projeto, incluindo design da interface,
       experiência do usuário, arquitetura frontend, desenvolvimento e integração
       com o CMS.
     architecture: Aplicação frontend desenvolvida com Next.js e Tailwind CSS,
@@ -156,19 +162,19 @@ links:
   liveUrl: https://firecloud.vercel.app/
 gallery:
   - src: /uploads/firecloud-catalogo.png
-    title: Catálogo de produtos
-    description: Catálogo dinâmico com informações, imagens, preços e filtros por
-      nome, categoria e marca.
-    alt: Catálogo de produtos da FireCloud Tabacaria.
+    title: "Catálogo dinâmico de produtos"
+    description: "Vitrine mobile first com busca instantânea, filtros combinados por nome, categoria e marca, além da exibição clara de preços e disponibilidade."
+    alt: "Tela do catálogo de produtos da FireCloud Tabacaria com filtros e listagem de itens"
   - src: /uploads/firecloud-carrinho-passo-1.png
-    title: Carrinho de compras
-    description: Primeira etapa do checkout, permitindo revisar os produtos
-      selecionados e ajustar suas quantidades.
-    alt: Primeira etapa do carrinho com produtos e quantidades selecionadas.
+    title: "Carrinho de compras e revisão de itens"
+    description: "Primeira etapa do checkout persistente, permitindo revisar os produtos selecionados, ajustar quantidades e conferir o subtotal em tempo real."
+    alt: "Primeira etapa do carrinho de compras exibindo produtos, quantidades e subtotal"
   - src: /uploads/firecloud-carrinho-passo-2.png
-    title: Finalização do pedido
-    description: Segunda etapa do checkout para preenchimento dos dados do cliente,
-      escolha da forma de pagamento e inclusão de observações antes do envio
-      pelo WhatsApp.
-    alt: Segunda etapa do checkout com dados do cliente e informações de pagamento.
+    title: "Checkout estruturado e envio ao WhatsApp"
+    description: "Segunda etapa da finalização com validação dos dados do comprador, escolha da forma de pagamento e geração automática da ordem de serviço formatada."
+    alt: "Segunda etapa do checkout com formulário de dados do cliente e opções de pagamento"
+  - src: /uploads/firecloud-painel-storiblock-cms.png
+    title: "Gerenciamento de conteúdo via Storyblok"
+    description: "Painel administrativo utilizado pela loja para cadastrar e atualizar produtos, categorias, marcas e links da página inicial sem depender de alterações no código."
+    alt: "Interface do Storyblok CMS exibindo o gerenciamento de produtos e conteúdo da FireCloud Tabacaria"
 ---
