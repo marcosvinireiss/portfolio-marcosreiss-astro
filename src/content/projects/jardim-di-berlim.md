@@ -271,8 +271,44 @@ startDate: 01-09-2025
 launchDate: 24-12-2025
 thumb:
   desktop: /uploads/jdb-capa.png
+  mobile: /uploads/jdb-capa-mobile.png
 links:
   liveUrl: https://jardimdiberlim.com.br
 gallery:
+  - src: /uploads/jdb-home-manifesto.png
+    title: "Narrativa e posicionamento do empreendimento"
+    description: "Seção editorial da landing page que apresenta o conceito arquitetônico, a localização em São José de Ribamar e o posicionamento do Jardim di Berlim."
+    alt: "Seção inicial da landing page do Jardim di Berlim apresentando o conceito e manifesto do condomínio"
+  - src: /uploads/jdb-piscina.png
+    title: "Infraestrutura e áreas de lazer"
+    description: "Apresentação visual dos espaços comuns e equipamentos de lazer do condomínio, conduzindo o visitante pelos diferenciais do projeto."
+    alt: "Galeria visual da área de lazer e piscina do Jardim di Berlim na landing page"
   - src: /uploads/jdb-mapa.webp
+    title: "Mapa interativo de disponibilidade"
+    description: "Visualização dinâmica dos 171 lotes com identificação imediata de unidades disponíveis, reservadas e vendidas para apoiar a negociação."
+    alt: "Mapa interativo do Jardim di Berlim exibindo a situação comercial dos 171 lotes"
+  - src: /uploads/jdb-tela-login.png
+    title: "Acesso restrito ao ambiente comercial"
+    description: "Porta de entrada autenticada para administradores, corretores e imobiliárias parceiras com controle de permissão por perfil."
+    alt: "Tela de login do sistema de gestão comercial do Jardim di Berlim"
+  - src: /uploads/jdb-dashboard-adm.png
+    title: "Dashboard administrativo e financeiro"
+    description: "Painel consolidado com indicadores de VGV, receita mensal, ticket médio, estoque de lotes e rankings de desempenho das imobiliárias."
+    alt: "Dashboard administrativo exibindo indicadores financeiros, vendas e reservas do empreendimento"
+  - src: /uploads/jdb-dashboard-imobiliaria.png
+    title: "Painel operacional da imobiliária parceira"
+    description: "Visão dedicada às imobiliárias credenciadas para acompanhar leads cadastrados, solicitações de reserva e andamento das negociações."
+    alt: "Dashboard da imobiliária parceira com resumo de leads e reservas solicitadas"
+  - src: /uploads/jdb-cadastro-imobiliaria.png
+    title: "Credenciamento de imobiliárias parceiras"
+    description: "Fluxo de cadastro e validação de empresas parceiras antes da liberação de acesso à operação comercial do empreendimento."
+    alt: "Formulário de cadastro e credenciamento de imobiliárias parceiras no sistema"
+  - src: /uploads/jdb-cadastro-cliente.png
+    title: "Registro e gestão de interessados (leads)"
+    description: "Cadastro estruturado de potenciais compradores pelas imobiliárias, vinculando cada cliente às oportunidades e lotes de interesse."
+    alt: "Tela de cadastro de clientes interessados no sistema comercial do Jardim di Berlim"
+  - src: /uploads/jdb-nova-reserva.png
+    title: "Solicitação e controle de reservas"
+    description: "Interface para abertura de reserva vinculando cliente, lote disponível e imobiliária, submetendo a solicitação à aprovação administrativa."
+    alt: "Formulário de solicitação de nova reserva de lote no sistema comercial"
 ---
