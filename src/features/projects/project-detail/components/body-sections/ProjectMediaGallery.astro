@@ -1,6 +1,8 @@
 ---
 // src/features/projects/project-detail/components/body-sections/ProjectMediaGallery.astro
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+
+import Button from "@/components/ui/Button.astro";
 import type { ProjectLang } from "../../get-project-detail";
 
 interface GalleryImage {
@@ -18,13 +20,15 @@ interface Props {
     src?: string;
     poster?: string;
   };
+  liveUrl?: string;
 }
 
-const { lang, title, images, video } = Astro.props;
+const { lang, title, images, video, liveUrl } = Astro.props;
 
 const copy = {
   pt: {
     gallery: "O projeto em uso",
+    live: "Visitar o projeto",
     openImage: "Abrir imagem em tela cheia:",
     openVideo: "Abrir vídeo do projeto",
     prev: "Imagem anterior",
@@ -33,6 +37,7 @@ const copy = {
   },
   en: {
     gallery: "The project in use",
+    live: "Visit the project",
     openImage: "Open full-size image:",
     openVideo: "Open project video",
     prev: "Previous image",
@@ -43,20 +48,33 @@ const copy = {
 
 const totalImages = images.length;
 const hasMultiple = totalImages > 1;
+const hasMedia = totalImages > 0 || Boolean(video?.src);
 ---
 
-{totalImages > 0 && (
+{hasMedia ? (
   <section
     class="mx-auto my-[clamp(3rem,6vw,5rem)] max-w-3xl lg:max-w-4xl"
     aria-labelledby="project-gallery-title"
   >
     <div class="flex flex-wrap items-end justify-between gap-4">
-      <h2
-        id="project-gallery-title"
-        class="m-0 font-heading text-[clamp(1.4rem,2.4vw,2rem)] font-medium leading-tight tracking-[-0.035em] text-foreground"
-      >
-        {copy.gallery}
-      </h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <h2
+          id="project-gallery-title"
+          class="m-0 font-heading text-[clamp(1.4rem,2.4vw,2rem)] font-medium leading-tight tracking-[-0.035em] text-foreground"
+        >
+          {copy.gallery}
+        </h2>
+
+        {liveUrl && (
+          <Button href={liveUrl} variant="secondary" size="sm" external>
+            <span>{copy.live}</span>
+            <ArrowUpRight
+              className="size-4 shrink-0 transition-transform duration-180 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+              aria-hidden="true"
+            />
+          </Button>
+        )}
+      </div>
 
       {hasMultiple && (
         <div class="flex items-center gap-3">
@@ -90,117 +108,131 @@ const hasMultiple = totalImages > 1;
       )}
     </div>
 
-    <div
-      class="mt-6"
-      data-fade-gallery
-      data-total={totalImages}
-      tabindex={hasMultiple ? "0" : undefined}
-    >
-      <div class="grid">
-        {images.map((image, index) => {
-          const label = image.alt || image.title || title;
-          const isFirst = index === 0;
-
-          return (
-            <figure
-              class:list={[
-                "gallery-slide col-start-1 row-start-1 m-0 min-w-0",
-                isFirst ? "is-active" : "pointer-events-none opacity-0",
-              ]}
-              data-gallery-slide
-              data-index={index}
-              aria-hidden={!isFirst}
-            >
-              <a
-                class="block border border-border bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-text"
-                href={image.src}
-                target="_blank"
-                rel="noopener noreferrer"
-                tabindex={isFirst ? undefined : -1}
-                aria-label={`${copy.openImage} ${label}`}
-              >
-                <img
-                  class="block aspect-video h-auto w-full object-contain object-center"
-                  src={image.src}
-                  alt={label}
-                  width="1440"
-                  height="810"
-                  loading={isFirst ? "eager" : "lazy"}
-                  decoding="async"
-                />
-              </a>
-
-              {(image.title || image.description) && (
-                <figcaption class="mt-4 max-w-[65ch]">
-                  {image.title && (
-                    <h3 class="m-0 text-[0.9rem] font-medium text-foreground">
-                      {image.title}
-                    </h3>
-                  )}
-                  {image.description && (
-                    <p class="mt-2 mb-0 text-[0.85rem] leading-[1.7] text-muted">
-                      {image.description}
-                    </p>
-                  )}
-                </figcaption>
-              )}
-            </figure>
-          );
-        })}
-      </div>
-
-      {hasMultiple && (
-        <div class="mt-5 flex flex-wrap items-center gap-2" role="tablist">
-          {images.map((image, index) => (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={index === 0 ? "true" : "false"}
-              aria-label={`${copy.goTo} ${index + 1}${image.title ? `: ${image.title}` : ""}`}
-              data-gallery-dot
-              data-index={index}
-              class:list={[
-                "h-1.5 cursor-pointer transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-text motion-reduce:transition-none",
-                index === 0
-                  ? "w-8 bg-primary-text"
-                  : "w-3 bg-border-strong hover:bg-muted",
-              ]}
-            />
-          ))}
-        </div>
-      )}
-    </div>
-  </section>
-)}
-
-{video?.src && (
-  <div class="mx-auto my-[clamp(3rem,6vw,5rem)] max-w-3xl lg:max-w-4xl">
-    {video.src.includes("vimeo.com") ? (
-      <iframe
-        src={
-          video.src.includes("player.vimeo.com")
-            ? video.src
-            : `https://player.vimeo.com/video/${video.src.split("/").pop()}`
-        }
-        class="block aspect-video w-full border border-border bg-surface-elevated"
-        allow="autoplay; fullscreen; picture-in-picture"
-        allowfullscreen
-        title={title}
-      />
-    ) : (
-      <video
-        class="block aspect-video w-full border border-border bg-surface-elevated object-cover"
-        controls
-        playsinline
-        preload="none"
-        poster={video.poster || undefined}
-        aria-label={title}
+    {totalImages > 0 && (
+      <div
+        class="mt-6"
+        data-fade-gallery
+        data-total={totalImages}
+        tabindex={hasMultiple ? "0" : undefined}
       >
-        <source src={video.src} />
-        <a href={video.src}>{copy.openVideo}</a>
-      </video>
+        <div class="grid">
+          {images.map((image, index) => {
+            const label = image.alt || image.title || title;
+            const isFirst = index === 0;
+
+            return (
+              <figure
+                class:list={[
+                  "gallery-slide col-start-1 row-start-1 m-0 min-w-0",
+                  isFirst ? "is-active" : "pointer-events-none opacity-0",
+                ]}
+                data-gallery-slide
+                data-index={index}
+                aria-hidden={!isFirst}
+              >
+                <a
+                  class="block border border-border bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-text"
+                  href={image.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabindex={isFirst ? undefined : -1}
+                  aria-label={`${copy.openImage} ${label}`}
+                >
+                  <img
+                    class="block aspect-video h-auto w-full object-contain object-center"
+                    src={image.src}
+                    alt={label}
+                    width="1440"
+                    height="810"
+                    loading={isFirst ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                </a>
+
+                {(image.title || image.description) && (
+                  <figcaption class="mt-4 max-w-[65ch]">
+                    {image.title && (
+                      <h3 class="m-0 text-[0.9rem] font-medium text-foreground">
+                        {image.title}
+                      </h3>
+                    )}
+                    {image.description && (
+                      <p class="mt-2 mb-0 text-[0.85rem] leading-[1.7] text-muted">
+                        {image.description}
+                      </p>
+                    )}
+                  </figcaption>
+                )}
+              </figure>
+            );
+          })}
+        </div>
+
+        {hasMultiple && (
+          <div class="mt-5 flex flex-wrap items-center gap-2" role="tablist">
+            {images.map((image, index) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={index === 0 ? "true" : "false"}
+                aria-label={`${copy.goTo} ${index + 1}${image.title ? `: ${image.title}` : ""}`}
+                data-gallery-dot
+                data-index={index}
+                class:list={[
+                  "h-1.5 cursor-pointer transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-text motion-reduce:transition-none",
+                  index === 0
+                    ? "w-8 bg-primary-text"
+                    : "w-3 bg-border-strong hover:bg-muted",
+                ]}
+              />
+            ))}
+          </div>
+        )}
+      </div>
     )}
-  </div>
+
+    {video?.src && (
+      <div class:list={[totalImages > 0 ? "mt-10" : "mt-6"]}>
+        {video.src.includes("vimeo.com") ? (
+          <iframe
+            src={
+              video.src.includes("player.vimeo.com")
+                ? video.src
+                : `https://player.vimeo.com/video/${video.src.split("/").pop()}`
+            }
+            class="block aspect-video w-full border border-border bg-surface-elevated"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+            title={title}
+          />
+        ) : (
+          <video
+            class="block aspect-video w-full border border-border bg-surface-elevated object-cover"
+            controls
+            playsinline
+            preload="none"
+            poster={video.poster || undefined}
+            aria-label={title}
+          >
+            <source src={video.src} />
+            <a href={video.src}>{copy.openVideo}</a>
+          </video>
+        )}
+      </div>
+    )}
+  </section>
+) : (
+  liveUrl && (
+    <div class="my-[clamp(3rem,6vw,5rem)] flex justify-start">
+      <Button href={liveUrl} variant="primary" size="md" external>
+        <span>{copy.live}</span>
+        <ArrowUpRight
+          className="size-4 shrink-0 transition-transform duration-180 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+          aria-hidden="true"
+        />
+      </Button>
+    </div>
+  )
 )}
 
 <style>
