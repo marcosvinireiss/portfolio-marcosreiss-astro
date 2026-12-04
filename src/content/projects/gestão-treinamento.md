@@ -72,8 +72,6 @@ highlight:
       - label: Monthly registrations
         value: "+10"
 
-showcase:
-  variant: cover
 
 status: live
 featured: false

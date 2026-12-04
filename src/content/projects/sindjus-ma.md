@@ -236,8 +236,6 @@ highlight:
         label: news articles published weekly by the team
       - value: 100%
         label: of content manageable through the admin panel
-showcase:
-  variant: editorial
 status: live
 featured: true
 published: true
@@ -256,11 +254,4 @@ links:
   liveUrl: https://sindjusma.com.br
 gallery:
   - src: /uploads/sindjusma-cms.png
-    title: Gestão de conteúdo
-    description: >
-      O painel administrativo permite que a equipe organize páginas e atualize
-      seus conteúdos de maneira independente, mantendo a comunicação
-      institucional sem depender de alterações diretamente no código.
-    alt: Painel administrativo do Strapi exibindo a composição de uma página
-      institucional por blocos e componentes.
 ---

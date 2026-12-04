@@ -117,8 +117,7 @@ highlight:
         value: 2+
       - label: Partnership since
         value: "2024"
-showcase:
-  variant: cover
+
 status: live
 featured: false
 published: true

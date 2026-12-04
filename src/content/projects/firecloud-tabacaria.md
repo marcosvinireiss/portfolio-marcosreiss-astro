@@ -72,8 +72,6 @@ highlight:
       - label: Weekly sales
         value: "2+"
 
-showcase:
-  variant: cover
 
 status: live
 featured: false

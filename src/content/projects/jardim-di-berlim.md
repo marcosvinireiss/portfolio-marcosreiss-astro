@@ -259,8 +259,6 @@ highlight:
         label: lots managed through an interactive map
       - value: "3"
         label: system access roles
-showcase:
-  variant: cover
 status: live
 featured: true
 published: true
@@ -276,25 +274,5 @@ thumb:
 links:
   liveUrl: https://jardimdiberlim.com.br
 gallery:
-  - src: /uploads/jdb-capa.png
-    title: Mapa de lotes
-    description: >
-      Visão interativa dos terrenos do empreendimento, permitindo acompanhar a
-      disponibilidade e identificar lotes reservados ou vendidos durante a
-      operação comercial.
-    alt: Mapa interativo do Jardim di Berlim com lotes identificados por diferentes
-      situações comerciais.
-  - src: /uploads/jdb-piscina.png
-    title: Experiência do empreendimento
-    description: >
-      Apresentação visual das áreas de lazer e dos diferenciais do projeto,
-      reforçando o posicionamento premium e aproximando o visitante da
-      experiência proposta.
-    alt: Imagem da piscina e da área de lazer do condomínio Jardim di Berlim.
-  - src: /uploads/jdb-appia.png
-    title: Gestão comercial
-    description: >
-      Ambiente administrativo para acompanhar interessados, negociações e
-      informações comerciais, centralizando atividades importantes da operação.
-    alt: Painel administrativo do sistema de gestão comercial do Jardim di Berlim.
+  - src: /uploads/jdb-mapa.webp
 ---

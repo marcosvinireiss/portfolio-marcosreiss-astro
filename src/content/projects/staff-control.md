@@ -72,8 +72,6 @@ highlight:
       - label: Staff members in one event
         value: "90"
 
-showcase:
-  variant: cover
 
 status: private
 featured: false

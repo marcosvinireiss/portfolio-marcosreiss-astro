@@ -33,8 +33,6 @@ caseStudy:
     role: Backend and REST API.
     results:
       - Congress held successfully, from participant registration to voting.
-showcase:
-  variant: cover
 status: private
 featured: false
 published: false

@@ -259,8 +259,7 @@ highlight:
         label: independent businesses using the platform
       - value: 7,500
         label: customers registered on the platform
-showcase:
-  variant: diagram
+
 status: live
 featured: true
 published: true

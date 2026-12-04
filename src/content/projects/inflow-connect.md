@@ -64,8 +64,7 @@ highlight:
     outcome: A published digital presence designed to communicate value and turn
       interest into contact opportunities.
     metrics: []
-showcase:
-  variant: device
+
 status: live
 featured: true
 published: true

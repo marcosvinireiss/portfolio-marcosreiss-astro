@@ -62,8 +62,6 @@ highlight:
     outcome: A multi-page institutional presence connecting MIDAS's solutions portfolio with commercial acquisition and opportunity measurement.
     metrics: []
 
-showcase:
-  variant: cover
 
 status: live
 featured: false
