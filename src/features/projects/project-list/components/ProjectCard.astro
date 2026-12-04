@@ -1,0 +1,195 @@
+---
+// src/features/projects/project-list/components/ProjectCard.astro
+
+import { ArrowUpRight } from "lucide-react";
+
+import type { ProjectListItem } from "../get-projects-list";
+import type { ProjectsLang } from "./ProjectsHeader.astro";
+
+interface Props {
+  project: ProjectListItem;
+  lang: ProjectsLang;
+  priority?: boolean;
+}
+
+const { project, lang, priority = false } = Astro.props;
+
+const copy = {
+  pt: {
+    featured: "Destaque",
+    details: "Conhecer o projeto",
+    external: "Visitar o site",
+    unavailable: "Acesso externo indisponível",
+    imageFallback: "Apresentação do projeto",
+    techLabel: "Tecnologias",
+    categories: {
+      "web-system": "Sistema web",
+      "institutional-site": "Site institucional",
+      "landing-page": "Landing page",
+      "saas-platform": "Plataforma SaaS",
+      "api-integration": "API e integração",
+      "internal-application": "Aplicação interna",
+      other: "Projeto",
+    },
+    status: {
+      live: "No ar",
+      migrating: "Em migração",
+      private: "Acesso restrito",
+      offline: "Fora do ar",
+    },
+  },
+  en: {
+    featured: "Featured",
+    details: "Explore the project",
+    external: "Visit the website",
+    unavailable: "External access unavailable",
+    imageFallback: "Project preview",
+    techLabel: "Technologies",
+    categories: {
+      "web-system": "Web system",
+      "institutional-site": "Business website",
+      "landing-page": "Landing page",
+      "saas-platform": "SaaS platform",
+      "api-integration": "API and integration",
+      "internal-application": "Internal application",
+      other: "Project",
+    },
+    status: {
+      live: "Live",
+      migrating: "Migrating",
+      private: "Restricted access",
+      offline: "Offline",
+    },
+  },
+}[lang];
+
+const titleId = `catalog-project-${project.id}`;
+const isLinked = Boolean(project.href);
+---
+
+<li
+  class="min-w-0"
+  data-project-item
+  data-category={project.category}
+  data-search={project.searchText}
+>
+  <article
+    class:list={[
+      "group relative flex h-full flex-col",
+      isLinked &&
+        "focus-within:outline-2 focus-within:outline-offset-6 focus-within:outline-ring",
+    ]}
+    aria-labelledby={titleId}
+  >
+    <!-- Imagem 16:10 ou placeholder tipográfico -->
+    <div class="relative aspect-16/10 overflow-hidden border border-border bg-surface-elevated">
+      {project.image ? (
+        <img
+          class="block size-full object-cover object-top transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:transform-none"
+          src={project.image}
+          alt={project.imageAlt}
+          width="1440"
+          height="900"
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
+        />
+      ) : (
+        <div class="flex h-full flex-col justify-end p-[clamp(1.25rem,3vw,2.5rem)]">
+          <span class="font-mono text-[0.65rem] text-muted">
+            {copy.imageFallback}
+          </span>
+
+          <p class="m-0 mt-4 font-heading text-[clamp(1.5rem,3vw,2.5rem)] leading-[1.15] tracking-[-0.04em] text-foreground">
+            {project.title}
+          </p>
+        </div>
+      )}
+
+      {project.featured && (
+        <span class="absolute top-3.5 left-3.5 border border-border-strong bg-background px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.06em] text-foreground">
+          {copy.featured}
+        </span>
+      )}
+    </div>
+
+    <!-- Categoria e status -->
+    <div class="mt-5 flex flex-wrap justify-between gap-x-4 gap-y-2 font-mono text-[0.68rem] leading-[1.6] text-muted">
+      <span>{copy.categories[project.category]}</span>
+
+      <span class="inline-flex items-center gap-1.5">
+        <i
+          class:list={[
+            "size-1.5 rounded-full",
+            project.status === "live"
+              ? "bg-success"
+              : project.status === "migrating"
+                ? "bg-warning"
+                : "bg-muted",
+          ]}
+          aria-hidden="true"
+        />
+        {copy.status[project.status]}
+      </span>
+    </div>
+
+    <!-- Título e ano -->
+    <div class="mt-3 flex items-baseline justify-between gap-4">
+      <h2
+        id={titleId}
+        class="m-0 font-heading text-[clamp(1.4rem,2.3vw,2rem)] font-medium leading-[1.2] tracking-[-0.035em] text-foreground transition-colors group-hover:text-primary-text"
+      >
+        {project.href ? (
+          <a
+            class="inline-flex items-baseline gap-1.5 text-inherit no-underline after:absolute after:inset-0 after:z-1 after:content-['']"
+            href={project.href}
+            target={project.external ? "_blank" : undefined}
+            rel={project.external ? "noopener noreferrer" : undefined}
+          >
+            <span>{project.title}</span>
+            <ArrowUpRight
+              className="size-4 shrink-0 self-center text-primary-text transition-transform duration-180 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:transform-none"
+              aria-hidden="true"
+            />
+          </a>
+        ) : (
+          project.title
+        )}
+      </h2>
+
+      {project.year && (
+        <span class="shrink-0 font-mono text-[0.7rem] text-muted">
+          {project.year}
+        </span>
+      )}
+    </div>
+
+    <!-- Subtítulo -->
+    <p class="m-0 mt-3.5 max-w-[52ch] text-[0.95rem] leading-[1.75] text-muted">
+      {project.subtitle}
+    </p>
+
+    <!-- Stack -->
+    {project.stack.length > 0 && (
+      <ul
+        class="m-0 mt-4 flex list-none flex-wrap gap-x-3.5 gap-y-1.5 p-0 font-mono text-[0.65rem] leading-[1.7] text-muted"
+        aria-label={copy.techLabel}
+      >
+        {project.stack.slice(0, 4).map((technology) => (
+          <li>{technology}</li>
+        ))}
+      </ul>
+    )}
+
+    <!-- Ação inferior -->
+    <p
+      class="mt-auto mb-0 pt-5 font-mono text-[0.72rem] uppercase tracking-[0.06em] text-primary-text"
+      aria-hidden={project.href ? "true" : undefined}
+    >
+      {project.href
+        ? project.external
+          ? copy.external
+          : copy.details
+        : copy.unavailable}
+    </p>
+  </article>
+</li>

@@ -2,13 +2,13 @@
 // src/pages/projetos/index.astro
 
 import BaseLayout from "@/layouts/BaseLayout.astro";
-
-import { projectsListCopy } from "@/features/projects/project-list/i18n";
 import ProjectsList from "@/features/projects/project-list/ProjectsList.astro";
-
-const copy = projectsListCopy.pt;
 ---
 
-<BaseLayout title={copy.title} description={copy.description} alternateUrl="/en/projects">
+<BaseLayout
+  title="Projetos"
+  description="Sistemas, sites e experiências digitais construídos para necessidades reais de negócio."
+  alternateUrl="/en/projects/"
+>
   <ProjectsList lang="pt" />
 </BaseLayout>

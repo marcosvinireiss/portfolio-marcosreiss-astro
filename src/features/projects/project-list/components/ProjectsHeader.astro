@@ -1,0 +1,64 @@
+---
+// src/features/projects/project-list/components/ProjectsHeader.astro
+
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+
+export type ProjectsLang = "pt" | "en";
+
+interface Props {
+  lang: ProjectsLang;
+  totalCount: number;
+}
+
+const { lang, totalCount } = Astro.props;
+
+const copy = {
+  pt: {
+    eyebrow: "Trabalhos selecionados",
+    heading: "Cada projeto começa com um problema diferente.",
+    introduction:
+      "Explore as entregas, os contextos e as soluções desenvolvidas em produção.",
+    singular: "projeto publicado",
+    plural: "projetos publicados",
+  },
+  en: {
+    eyebrow: "Selected work",
+    heading: "Every project starts with a different problem.",
+    introduction:
+      "Explore the work, the context and the solutions built for real operations.",
+    singular: "published project",
+    plural: "published projects",
+  },
+}[lang];
+
+const initialLabel = totalCount === 1 ? copy.singular : copy.plural;
+---
+
+<header class="mb-8 grid gap-6 sm:mb-10 lg:mb-12 lg:grid-cols-12 lg:items-end lg:gap-x-10">
+  <div class="lg:col-span-8">
+    <Eyebrow className="mb-4 text-primary-text sm:mb-6">{copy.eyebrow}</Eyebrow>
+
+    <h1
+      id="projects-catalog-title"
+      class="m-0 font-heading text-[clamp(2.25rem,5vw,4.5rem)] font-medium leading-[1.05] tracking-tighter text-foreground"
+    >
+      {copy.heading}
+    </h1>
+  </div>
+
+  <div class="flex flex-col justify-between gap-4 lg:col-span-4 lg:items-end lg:text-right">
+    <p class="m-0 max-w-md text-base leading-[1.75] text-muted sm:text-[1.05rem]">
+      {copy.introduction}
+    </p>
+
+    {totalCount > 0 && (
+      <p
+        class="m-0 font-mono text-xs uppercase tracking-[0.06em] text-muted"
+        data-project-count
+      >
+        <strong class="font-semibold text-foreground">{totalCount}</strong>{" "}
+        {initialLabel}
+      </p>
+    )}
+  </div>
+</header>

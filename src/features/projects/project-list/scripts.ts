@@ -1,4 +1,4 @@
-// src/features/projects/scripts/projects-list.ts
+// src/features/projects/scripts.ts
 
 const normalize = (value: string) =>
   value
@@ -13,25 +13,35 @@ function initCatalog(root: HTMLElement): () => void {
 
   const form = root.querySelector<HTMLFormElement>("[data-project-filters]");
   const search = root.querySelector<HTMLInputElement>("[data-project-search]");
-  const category = root.querySelector<HTMLSelectElement>(
-    "[data-project-category]",
+  const categoryButtons = Array.from(
+    root.querySelectorAll<HTMLButtonElement>("[data-category-btn]"),
   );
-  const clear = root.querySelector<HTMLButtonElement>("[data-project-clear]");
+  const clearButtons = Array.from(
+    root.querySelectorAll<HTMLButtonElement>("[data-project-clear]"),
+  );
   const count = root.querySelector<HTMLElement>("[data-project-count]");
   const status = root.querySelector<HTMLElement>("[data-project-status]");
   const empty = root.querySelector<HTMLElement>("[data-project-empty]");
 
-  if (!form || !search || !category) return () => controller.abort();
+  if (!form || !search) return () => controller.abort();
 
   const items = Array.from(
     root.querySelectorAll<HTMLElement>("[data-project-item]"),
   ).map((element) => ({
     element,
-    category: element.dataset.category,
+    category: element.dataset.category ?? "",
     search: normalize(element.dataset.search ?? ""),
   }));
 
+  let activeCategory = "all";
   let timer: number | undefined;
+
+  const syncButtons = () => {
+    categoryButtons.forEach((btn) => {
+      const isSelected = btn.dataset.categoryBtn === activeCategory;
+      btn.setAttribute("aria-pressed", String(isSelected));
+    });
+  };
 
   const updateUrl = () => {
     const url = new URL(window.location.href);
@@ -39,8 +49,8 @@ function initCatalog(root: HTMLElement): () => void {
     if (search.value.trim()) url.searchParams.set("q", search.value.trim());
     else url.searchParams.delete("q");
 
-    if (category.value !== "all") {
-      url.searchParams.set("category", category.value);
+    if (activeCategory !== "all") {
+      url.searchParams.set("category", activeCategory);
     } else {
       url.searchParams.delete("category");
     }
@@ -54,8 +64,7 @@ function initCatalog(root: HTMLElement): () => void {
 
     items.forEach((item) => {
       const matchesCategory =
-        category.value === "all" || item.category === category.value;
-
+        activeCategory === "all" || item.category === activeCategory;
       const matchesSearch = terms.every((term) => item.search.includes(term));
       const matches = matchesCategory && matchesSearch;
 
@@ -63,16 +72,27 @@ function initCatalog(root: HTMLElement): () => void {
       if (matches) visible++;
     });
 
-    const message = `${visible} ${root.dataset.resultsLabel ?? ""}`;
+    const isFiltered = Boolean(search.value.trim()) || activeCategory !== "all";
+    const singular = isFiltered
+      ? (root.dataset.resultSingular ?? "")
+      : (root.dataset.initialSingular ?? "");
+    const plural = isFiltered
+      ? (root.dataset.resultPlural ?? "")
+      : (root.dataset.initialPlural ?? "");
 
-    if (count) count.textContent = message;
-    if (empty) empty.hidden = visible > 0;
+    const label = visible === 1 ? singular : plural;
 
-    if (clear) {
-      clear.hidden = !search.value && category.value === "all";
+    if (count) {
+      count.innerHTML = `<strong class="font-semibold text-foreground">${visible}</strong> ${label}`;
     }
 
-    if (status && announce) status.textContent = message;
+    if (empty) empty.hidden = visible > 0;
+
+    clearButtons.forEach((btn) => {
+      btn.hidden = !isFiltered;
+    });
+
+    if (status && announce) status.textContent = `${visible} ${label}`;
     if (syncUrl) updateUrl();
   };
 
@@ -82,12 +102,15 @@ function initCatalog(root: HTMLElement): () => void {
     const params = new URL(window.location.href).searchParams;
     search.value = params.get("q") ?? "";
 
-    const requestedCategory = params.get("category");
-    const validCategory = Array.from(category.options).some(
-      (option) => option.value === requestedCategory,
-    );
+    const requestedCategory = params.get("category") ?? "all";
+    const isValid =
+      categoryButtons.length === 0 ||
+      categoryButtons.some(
+        (btn) => btn.dataset.categoryBtn === requestedCategory,
+      );
 
-    category.value = validCategory ? requestedCategory! : "all";
+    activeCategory = isValid ? requestedCategory : "all";
+    syncButtons();
     apply(false, false);
   };
 
@@ -100,7 +123,17 @@ function initCatalog(root: HTMLElement): () => void {
     { signal },
   );
 
-  category.addEventListener("change", () => apply(true, true), { signal });
+  categoryButtons.forEach((btn) => {
+    btn.addEventListener(
+      "click",
+      () => {
+        activeCategory = btn.dataset.categoryBtn ?? "all";
+        syncButtons();
+        apply(true, true);
+      },
+      { signal },
+    );
+  });
 
   form.addEventListener(
     "submit",
@@ -112,18 +145,20 @@ function initCatalog(root: HTMLElement): () => void {
     { signal },
   );
 
-  clear?.addEventListener(
-    "click",
-    () => {
-      if (timer !== undefined) window.clearTimeout(timer);
-
-      search.value = "";
-      category.value = "all";
-      apply(true, true);
-      search.focus();
-    },
-    { signal },
-  );
+  clearButtons.forEach((btn) => {
+    btn.addEventListener(
+      "click",
+      () => {
+        if (timer !== undefined) window.clearTimeout(timer);
+        search.value = "";
+        activeCategory = "all";
+        syncButtons();
+        apply(true, true);
+        search.focus();
+      },
+      { signal },
+    );
+  });
 
   window.addEventListener("popstate", restore, { signal });
 

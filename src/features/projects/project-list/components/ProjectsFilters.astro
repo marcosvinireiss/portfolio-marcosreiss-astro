@@ -1,0 +1,121 @@
+---
+// src/features/projects/project-list/components/ProjectsFilters.astro
+
+import type { CollectionEntry } from "astro:content";
+import { Search, X } from "lucide-react";
+
+export type ProjectsLang = "pt" | "en";
+export type ProjectCategory = CollectionEntry<"projects">["data"]["category"];
+
+interface Props {
+  lang: ProjectsLang;
+  categories: ProjectCategory[];
+}
+
+const { lang, categories } = Astro.props;
+
+const copy = {
+  pt: {
+    all: "Todos",
+    categoryLabel: "Filtrar por categoria",
+    searchLabel: "Buscar projetos",
+    placeholder: "Buscar por nome, cliente ou tecnologia...",
+    clear: "Limpar filtros",
+    categories: {
+      "web-system": "Sistemas web",
+      "institutional-site": "Sites institucionais",
+      "landing-page": "Landing pages",
+      "saas-platform": "Plataformas SaaS",
+      "api-integration": "APIs e integrações",
+      "internal-application": "Aplicações internas",
+      other: "Outros projetos",
+    },
+  },
+  en: {
+    all: "All",
+    categoryLabel: "Filter by category",
+    searchLabel: "Search projects",
+    placeholder: "Search by name, client or technology...",
+    clear: "Clear filters",
+    categories: {
+      "web-system": "Web systems",
+      "institutional-site": "Business websites",
+      "landing-page": "Landing pages",
+      "saas-platform": "SaaS platforms",
+      "api-integration": "APIs and integrations",
+      "internal-application": "Internal applications",
+      other: "Other projects",
+    },
+  },
+}[lang];
+---
+
+<form
+  class="flex flex-col gap-5 border-y border-border py-6"
+  data-project-filters
+  hidden
+  role="search"
+>
+  <!-- Linha superior: busca + botão limpar -->
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="relative flex-1 sm:max-w-md">
+      <label for="projects-search" class="sr-only">
+        {copy.searchLabel}
+      </label>
+
+      <Search
+        className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted"
+        aria-hidden="true"
+      />
+
+      <input
+        id="projects-search"
+        name="q"
+        type="search"
+        placeholder={copy.placeholder}
+        autocomplete="off"
+        data-project-search
+        class="min-h-11 w-full rounded-none border border-border-strong bg-background py-2.5 pr-4 pl-10 text-sm text-foreground placeholder:text-muted focus:border-primary-text focus:outline-none"
+      />
+    </div>
+
+    <button
+      type="button"
+      class="inline-flex min-h-10 cursor-pointer items-center gap-1.5 self-start border-0 bg-transparent px-0 font-mono text-xs uppercase tracking-[0.06em] text-primary-text underline decoration-primary-text/40 underline-offset-[0.35em] transition-colors hover:decoration-primary-text sm:self-auto"
+      data-project-clear
+      hidden
+    >
+      <X className="size-3.5 shrink-0" aria-hidden="true" />
+      <span>{copy.clear}</span>
+    </button>
+  </div>
+
+  <!-- Chips de categoria (scroll horizontal no mobile, wrap no desktop) -->
+  {categories.length > 1 && (
+    <div
+      role="group"
+      aria-label={copy.categoryLabel}
+      class="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+    >
+      <button
+        type="button"
+        data-category-btn="all"
+        aria-pressed="true"
+        class="min-h-9 shrink-0 cursor-pointer border border-border-strong bg-transparent px-3.5 py-1.5 font-mono text-xs tracking-[0.02em] text-muted transition-colors hover:border-primary-text hover:text-foreground aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary"
+      >
+        {copy.all}
+      </button>
+
+      {categories.map((category) => (
+        <button
+          type="button"
+          data-category-btn={category}
+          aria-pressed="false"
+          class="min-h-9 shrink-0 cursor-pointer border border-border-strong bg-transparent px-3.5 py-1.5 font-mono text-xs tracking-[0.02em] text-muted transition-colors hover:border-primary-text hover:text-foreground aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary"
+        >
+          {copy.categories[category]}
+        </button>
+      ))}
+    </div>
+  )}
+</form>

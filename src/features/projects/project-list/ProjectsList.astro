@@ -1,205 +1,115 @@
 ---
-import "./projects-list.css";
+// src/features/projects/project-list/ProjectsList.astro
+
+import { X } from "lucide-react";
 
 import Container from "@/components/ui/Container.astro";
-import Eyebrow from "@/components/ui/Eyebrow.astro";
-
-import ProjectCard from "./ProjectCard.astro";
-
-import {
-  projectsListCopy,
-  type ProjectsLang,
-  type ProjectCategory,
-} from "./i18n";
 
 import { getProjectsList } from "./get-projects-list";
+import ProjectCard from "./components/ProjectCard.astro";
+import ProjectsFilters, {
+  type ProjectCategory,
+} from "./components/ProjectsFilters.astro";
+import ProjectsHeader, {
+  type ProjectsLang,
+} from "./components/ProjectsHeader.astro";
 
 interface Props {
   lang: ProjectsLang;
 }
 
 const { lang } = Astro.props;
-const copy = projectsListCopy[lang];
+
+const copy = {
+  pt: {
+    resultSingular: "projeto encontrado",
+    resultPlural: "projetos encontrados",
+    initialSingular: "projeto publicado",
+    initialPlural: "projetos publicados",
+    clear: "Limpar filtros",
+    empty: "Nenhum projeto corresponde à sua busca.",
+    emptyHint: "Experimente outro termo ou volte para todas as categorias.",
+    noProjects: "Novos projetos serão apresentados por aqui.",
+  },
+  en: {
+    resultSingular: "project found",
+    resultPlural: "projects found",
+    initialSingular: "published project",
+    initialPlural: "published projects",
+    clear: "Clear filters",
+    empty: "No projects match your search.",
+    emptyHint: "Try another term or switch back to all categories.",
+    noProjects: "New projects will be presented here.",
+  },
+}[lang];
+
 const projects = await getProjectsList(lang);
 
-const categories = (Object.keys(copy.categories) as ProjectCategory[]).filter(
-  (category) => projects.some((project) => project.category === category),
+const categoryOrder: ProjectCategory[] = [
+  "web-system",
+  "institutional-site",
+  "landing-page",
+  "saas-platform",
+  "api-integration",
+  "internal-application",
+  "other",
+];
+
+const categories = categoryOrder.filter((category) =>
+  projects.some((project) => project.category === category),
 );
-
-const fieldLabelClasses = [
-  "text-[color:var(--muted)]",
-  "[font-family:var(--font-code)] text-[0.7rem] leading-[1.5]",
-];
-
-const fieldControlClasses = [
-  "w-full min-h-[3rem] p-[0.75rem]",
-  "rounded-none border border-solid border-[color:var(--border-strong)]",
-  "bg-[color:var(--background)] text-[color:var(--foreground)]",
-  "[font:inherit] text-[1rem]",
-];
-
-const emptyClasses = ["pl-empty", "py-[3rem]", "text-[color:var(--muted)]"];
-
-const eyebrowClasses = ["mb-6", "text-primary-text"];
 ---
 
 <section
-  class:list={["projects-catalog", "py-[clamp(4rem,8vw,7rem)]"]}
+  class="py-[clamp(4rem,8vw,7rem)]"
   aria-labelledby="projects-catalog-title"
   data-projects-catalog
-  data-results-label={copy.results}
+  data-result-singular={copy.resultSingular}
+  data-result-plural={copy.resultPlural}
+  data-initial-singular={copy.initialSingular}
+  data-initial-plural={copy.initialPlural}
 >
   <Container size="wide">
-    <header class:list={["pl-header", "max-w-7xl mb-[clamp(2.5rem,5vw,4rem)]"]}>
-      <Eyebrow className={eyebrowClasses.join(" ")}>{copy.eyebrow}</Eyebrow>
-
-      <h1
-        id="projects-catalog-title"
-        class:list={[
-          "m-0",
-          "text-foreground",
-          "font-heading text-[clamp(2.5rem,5.5vw,5rem)]",
-          "font-medium leading-[1.05] tracking-[-0.055em]",
-        ]}
-      >
-        {copy.heading}
-      </h1>
-
-      <p
-        class:list={[
-          "m-0 mt-6",
-          "text-muted",
-          "text-[1.05rem] leading-[1.8]",
-        ]}
-      >
-        {copy.introduction}
-      </p>
-    </header>
+    <ProjectsHeader lang={lang} totalCount={projects.length} />
 
     {projects.length > 0 ? (
       <>
-        <form
-          class:list={[
-            "pl-filters",
-            "flex flex-wrap items-end gap-x-6 gap-y-4",
-            "py-6",
-            "border-y border-solid border-border",
-          ]}
-          data-project-filters
-          hidden
-          role="search"
-        >
-          <div
-            class:list={[
-              "pl-field pl-field--search",
-              "flex min-w-0 flex-[2_1_15rem] flex-col gap-[0.6rem]",
-            ]}
-          >
-            <label for="projects-search" class:list={fieldLabelClasses}>
-              {copy.search}
-            </label>
+        <ProjectsFilters lang={lang} categories={categories} />
 
-            <input
-              id="projects-search"
-              name="q"
-              type="search"
-              placeholder={copy.placeholder}
-              autocomplete="off"
-              data-project-search
-              class:list={[...fieldControlClasses, "placeholder:text-muted"]}
-            />
-          </div>
+        <p class="sr-only" role="status" data-project-status />
 
-          <div
-            class:list={[
-              "pl-field",
-              "flex min-w-0 flex-[1_1_15rem] flex-col gap-[0.6rem]",
-            ]}
-          >
-            <label for="projects-category" class:list={fieldLabelClasses}>
-              {copy.category}
-            </label>
-
-            <select
-              id="projects-category"
-              name="category"
-              data-project-category
-              class:list={fieldControlClasses}
-            >
-              <option value="all" class:list={[]}>
-                {copy.all}
-              </option>
-
-              {categories.map((category) => (
-                <option value={category} class:list={[]}>
-                  {copy.categories[category]}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <button
-            type="button"
-            class:list={[
-              "pl-clear",
-              "min-h-12 px-0 py-[0.65rem]",
-              "border-0 bg-transparent text-primary-text",
-              "text-[0.85rem] underline underline-offset-[0.35em]",
-            ]}
-            data-project-clear
-            hidden
-          >
-            {copy.clear}
-          </button>
-        </form>
-
-        <p
-          class:list={[
-            "pl-count",
-            "mx-0 mt-6 mb-8",
-            "text-muted",
-            "font-mono text-[0.7rem] leading-[1.6]",
-          ]}
-          data-project-count
-        >
-          {projects.length} {copy.initialResults}
-        </p>
-
-        <p
-          class:list={["pl-sr-only", "sr-only"]}
-          role="status"
-          data-project-status
-        ></p>
-
-        <ul
-          class:list={[
-            "pl-grid",
-            "grid grid-cols-1 gap-x-8 gap-y-14",
-            "md:grid-cols-2 md:gap-y-16",
-            "m-0 list-none p-0",
-          ]}
-        >
+        <ul class="m-0 mt-10 grid list-none grid-cols-1 gap-x-8 gap-y-14 p-0 sm:mt-12 md:grid-cols-2 md:gap-y-16">
           {projects.map((project, index) => (
             <ProjectCard project={project} lang={lang} priority={index < 2} />
           ))}
         </ul>
 
-        <div class:list={emptyClasses} data-project-empty hidden>
-          <h2
-            class:list={[
-              "m-0",
-              "text-foreground",
-              "font-heading text-[1.4rem] font-medium",
-            ]}
-          >
+        <!-- Estado vazio com ação direta de reset -->
+        <div
+          class="border-y border-border py-14 text-muted"
+          data-project-empty
+          hidden
+        >
+          <h2 class="m-0 font-heading text-[1.4rem] font-medium text-foreground">
             {copy.empty}
           </h2>
 
-          <p class:list={["mt-3", "leading-[1.7]"]}>{copy.emptyHint}</p>
+          <p class="mt-2.5 mb-0 text-[0.95rem] leading-[1.7]">
+            {copy.emptyHint}
+          </p>
+
+          <button
+            type="button"
+            class="mt-6 inline-flex min-h-10 cursor-pointer items-center gap-1.5 border border-border-strong bg-transparent px-4 py-2 font-mono text-xs uppercase tracking-[0.06em] text-primary-text transition-colors hover:border-primary-text hover:bg-primary-soft"
+            data-project-clear
+          >
+            <X className="size-3.5 shrink-0" aria-hidden="true" />
+            <span>{copy.clear}</span>
+          </button>
         </div>
       </>
     ) : (
-      <p class:list={emptyClasses}>{copy.noProjects}</p>
+      <p class="border-t border-border py-12 text-muted">{copy.noProjects}</p>
     )}
   </Container>
 </section>
