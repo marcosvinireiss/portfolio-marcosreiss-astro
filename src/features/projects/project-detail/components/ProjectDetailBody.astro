@@ -1,10 +1,10 @@
 ---
-// src/features/projects/project-detail/components/ProjectDetailBody.astro
-
-import { Plus } from "lucide-react";
-
-import ProjectMarkdown from "../../components/ProjectMarkdown.astro";
 import type { ProjectLang } from "../get-project-detail";
+import ProjectCoverAndHighlight from "./body-sections/ProjectCoverAndHighlight.astro";
+import ProjectFeaturesAndResults from "./body-sections/ProjectFeaturesAndResults.astro";
+import ProjectMediaGallery from "./body-sections/ProjectMediaGallery.astro";
+import ProjectNarrative from "./body-sections/ProjectNarrative.astro";
+import ProjectTechnicalDetails from "./body-sections/ProjectTechnicalDetails.astro";
 
 interface Metric {
   label: string;
@@ -56,302 +56,40 @@ const {
   video,
   stack,
 } = Astro.props;
-
-const copy = {
-  pt: {
-    context: "O contexto",
-    challenge: "O problema a resolver",
-    solution: "A solução construída",
-    features: "O que faz parte da entrega",
-    results: "O que mudou",
-    gallery: "O projeto em uso",
-    technical: "Decisões e detalhes técnicos",
-    role: "Minha participação",
-    architecture: "Arquitetura e decisões",
-    challenges: "Desafios técnicos",
-    stack: "Tecnologias",
-    openImage: "Abrir imagem:",
-    openVideo: "Abrir vídeo do projeto",
-  },
-  en: {
-    context: "The context",
-    challenge: "The problem to solve",
-    solution: "The solution",
-    features: "What was delivered",
-    results: "What changed",
-    gallery: "The project in use",
-    technical: "Technical decisions and details",
-    role: "My contribution",
-    architecture: "Architecture and decisions",
-    challenges: "Technical challenges",
-    stack: "Technologies",
-    openImage: "Open image:",
-    openVideo: "Open project video",
-  },
-}[lang];
-
-const narrative = [
-  { id: "context", title: copy.context, content: caseStudy.context },
-  { id: "challenge", title: copy.challenge, content: caseStudy.challenge },
-  { id: "solution", title: copy.solution, content: caseStudy.solution },
-].filter((section) => section.content?.trim());
-
-const hasTechnical =
-  Boolean(caseStudy.role?.trim()) ||
-  Boolean(caseStudy.architecture?.trim()) ||
-  caseStudy.challenges.length > 0 ||
-  stack.length > 0;
 ---
 
-{coverSrc && (
-  <figure class="m-0 overflow-hidden border border-border bg-surface-elevated">
-    <img
-      class="block aspect-16/10 h-auto w-full object-cover object-top"
-      src={coverSrc}
-      alt={coverAlt}
-      width="1440"
-      height="900"
-      loading="eager"
-      decoding="async"
-    />
-  </figure>
-)}
+<ProjectCoverAndHighlight
+  lang={lang}
+  coverSrc={coverSrc}
+  coverAlt={coverAlt}
+  highlight={highlight}
+/>
 
-{highlight?.outcome && (
-  <section
-    class="mb-[clamp(3rem,6vw,5rem)] grid gap-8 border-b border-border py-8 min-[900px]:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] min-[900px]:items-start min-[900px]:gap-12"
-    aria-labelledby="project-outcome-title"
-  >
-    <div>
-      <p class="mb-3 font-mono text-[0.65rem] uppercase leading-[1.6] tracking-wider text-muted">
-        {copy.results}
-      </p>
-      <h2
-        id="project-outcome-title"
-        class="m-0 max-w-[35ch] font-heading text-[clamp(1.3rem,2vw,1.75rem)] font-medium leading-[1.4] tracking-tight text-foreground"
-      >
-        {highlight.outcome}
-      </h2>
-    </div>
+<ProjectNarrative
+  lang={lang}
+  context={caseStudy.context}
+  challenge={caseStudy.challenge}
+  solution={caseStudy.solution}
+/>
 
-    {highlight.metrics.length > 0 && (
-      <dl class="m-0 flex flex-wrap gap-x-10 gap-y-6">
-        {highlight.metrics.map((metric) => (
-          <div class="flex flex-col gap-2">
-            <dt class="max-w-[20ch] text-[0.8rem] leading-normal text-muted">
-              {metric.label}
-            </dt>
-            <dd class="order-first m-0 font-heading text-[clamp(2rem,4vw,3rem)] leading-none tracking-[-0.045em] text-primary-text tabular-nums">
-              {metric.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    )}
-  </section>
-)}
+<ProjectFeaturesAndResults
+  lang={lang}
+  variant="features"
+  items={caseStudy.features}
+/>
 
-{narrative.length > 0 && (
-  <div class="my-[clamp(3rem,6vw,5rem)] grid gap-[clamp(3rem,6vw,5rem)]">
-    {narrative.map((section, index) => (
-      <section
-        class="grid gap-5 min-[900px]:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] min-[900px]:gap-12"
-        aria-labelledby={`project-section-${section.id}`}
-      >
-        <div>
-          <span
-            class="mb-2.5 block font-mono text-[0.65rem] uppercase leading-[1.6] tracking-wider text-muted"
-            aria-hidden="true"
-          >
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <h2
-            id={`project-section-${section.id}`}
-            class="m-0 font-heading text-[clamp(1.4rem,2.4vw,2rem)] font-medium leading-tight tracking-[-0.035em] text-foreground"
-          >
-            {section.title}
-          </h2>
-        </div>
+<ProjectMediaGallery lang={lang} title={title} images={images} video={video} />
 
-        <ProjectMarkdown content={section.content} />
-      </section>
-    ))}
-  </div>
-)}
+<ProjectFeaturesAndResults
+  lang={lang}
+  variant="results"
+  items={caseStudy.results}
+/>
 
-{caseStudy.features.length > 0 && (
-  <section
-    class="my-[clamp(3rem,6vw,5rem)]"
-    aria-labelledby="project-features-title"
-  >
-    <h2
-      id="project-features-title"
-      class="m-0 font-heading text-[clamp(1.4rem,2.4vw,2rem)] font-medium leading-tight tracking-[-0.035em] text-foreground"
-    >
-      {copy.features}
-    </h2>
-
-    <ul class="mt-6 grid list-none gap-0 p-0 min-[900px]:grid-cols-2 min-[900px]:gap-x-8">
-      {caseStudy.features.map((feature) => (
-        <li class="border-b border-border py-4">
-          <ProjectMarkdown content={feature} />
-        </li>
-      ))}
-    </ul>
-  </section>
-)}
-
-{images.length > 0 && (
-  <section
-    class="my-[clamp(3rem,6vw,5rem)]"
-    aria-labelledby="project-gallery-title"
-  >
-    <h2
-      id="project-gallery-title"
-      class="m-0 font-heading text-[clamp(1.4rem,2.4vw,2rem)] font-medium leading-tight tracking-[-0.035em] text-foreground"
-    >
-      {copy.gallery}
-    </h2>
-
-    <div class="mt-6 grid gap-10">
-      {images.map((image) => {
-        const label = image.alt || image.title || title;
-
-        return (
-          <figure class="m-0 min-w-0">
-            <a
-              class="block bg-surface-elevated"
-              href={image.src}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${copy.openImage} ${label}`}
-            >
-              <img
-                class="block h-auto w-full border border-border"
-                src={image.src}
-                alt={label}
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-
-            {(image.title || image.description) && (
-              <figcaption class="mt-4 max-w-[65ch]">
-                {image.title && (
-                  <h3 class="m-0 text-[0.9rem] font-medium text-foreground">
-                    {image.title}
-                  </h3>
-                )}
-                {image.description && (
-                  <p class="mt-2 mb-0 text-[0.85rem] leading-[1.7] text-muted">
-                    {image.description}
-                  </p>
-                )}
-              </figcaption>
-            )}
-          </figure>
-        );
-      })}
-    </div>
-  </section>
-)}
-
-{video?.src && (
-  <div class="my-[clamp(3rem,6vw,5rem)]">
-    <video
-      class="block max-h-[80vh] w-full bg-surface-elevated"
-      controls
-      playsinline
-      preload="none"
-      poster={video.poster || undefined}
-      aria-label={title}
-    >
-      <source src={video.src} />
-      <a href={video.src}>{copy.openVideo}</a>
-    </video>
-  </div>
-)}
-
-{caseStudy.results.length > 0 && (
-  <section
-    class="my-[clamp(3rem,6vw,5rem)]"
-    aria-labelledby="project-results-title"
-  >
-    <h2
-      id="project-results-title"
-      class="m-0 font-heading text-[clamp(1.4rem,2.4vw,2rem)] font-medium leading-tight tracking-[-0.035em] text-foreground"
-    >
-      {copy.results}
-    </h2>
-
-    <ul class="mt-6 grid list-none gap-0 p-0">
-      {caseStudy.results.map((result) => (
-        <li class="border-b border-border py-4">
-          <ProjectMarkdown content={result} />
-        </li>
-      ))}
-    </ul>
-  </section>
-)}
-
-{hasTechnical && (
-  <details class="group my-[clamp(3rem,6vw,5rem)] border-y border-border-strong">
-    <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 font-heading text-[1.15rem] text-foreground [&::-webkit-details-marker]:hidden">
-      <span>{copy.technical}</span>
-      <Plus
-        className="size-5 shrink-0 text-primary-text transition-transform duration-200 group-open:rotate-45"
-        aria-hidden="true"
-      />
-    </summary>
-
-    <div class="grid gap-8 pb-8 min-[900px]:ml-auto min-[900px]:max-w-208">
-      {caseStudy.role && (
-        <section>
-          <h3 class="mb-3.5 font-heading text-[1.1rem] font-medium text-foreground">
-            {copy.role}
-          </h3>
-          <ProjectMarkdown content={caseStudy.role} />
-        </section>
-      )}
-
-      {caseStudy.architecture && (
-        <section>
-          <h3 class="mb-3.5 font-heading text-[1.1rem] font-medium text-foreground">
-            {copy.architecture}
-          </h3>
-          <ProjectMarkdown content={caseStudy.architecture} />
-        </section>
-      )}
-
-      {caseStudy.challenges.length > 0 && (
-        <section>
-          <h3 class="mb-3.5 font-heading text-[1.1rem] font-medium text-foreground">
-            {copy.challenges}
-          </h3>
-          <ul class="pl-5 text-muted">
-            {caseStudy.challenges.map((challenge) => (
-              <li>
-                <ProjectMarkdown content={challenge} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {stack.length > 0 && (
-        <section>
-          <h3 class="mb-3.5 font-heading text-[1.1rem] font-medium text-foreground">
-            {copy.stack}
-          </h3>
-          <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
-            {stack.map((technology) => (
-              <li class="border border-border px-2.5 py-1.5 font-mono text-[0.7rem] text-muted">
-                {technology}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-    </div>
-  </details>
-)}
+<ProjectTechnicalDetails
+  lang={lang}
+  role={caseStudy.role}
+  architecture={caseStudy.architecture}
+  challenges={caseStudy.challenges}
+  stack={stack}
+/>

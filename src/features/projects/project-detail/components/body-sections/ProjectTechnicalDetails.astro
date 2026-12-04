@@ -1,0 +1,106 @@
+---
+// src/features/projects/project-detail/components/body-sections/ProjectTechnicalDetails.astro
+import { Plus } from "lucide-react";
+
+import ProjectMarkdown from "../../../components/ProjectMarkdown.astro";
+import type { ProjectLang } from "../../get-project-detail";
+
+interface Props {
+  lang: ProjectLang;
+  role?: string;
+  architecture?: string;
+  challenges: (string | undefined)[];
+  stack: string[];
+}
+
+const { lang, role, architecture, challenges, stack } = Astro.props;
+
+const copy = {
+  pt: {
+    technical: "Decisões e detalhes técnicos",
+    role: "Minha participação",
+    architecture: "Arquitetura e decisões",
+    challenges: "Desafios técnicos",
+    stack: "Tecnologias",
+  },
+  en: {
+    technical: "Technical decisions and details",
+    role: "My contribution",
+    architecture: "Architecture and decisions",
+    challenges: "Technical challenges",
+    stack: "Technologies",
+  },
+}[lang];
+
+const validChallenges = challenges.filter((item): item is string =>
+  Boolean(item?.trim()),
+);
+
+const hasTechnical =
+  Boolean(role?.trim()) ||
+  Boolean(architecture?.trim()) ||
+  validChallenges.length > 0 ||
+  stack.length > 0;
+---
+
+{hasTechnical && (
+  <details class="group my-[clamp(3rem,6vw,5rem)] border-y border-border-strong">
+    <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 font-heading text-[1.15rem] text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-text [&::-webkit-details-marker]:hidden">
+      <span>{copy.technical}</span>
+      <Plus
+        className="size-5 shrink-0 text-primary-text transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
+        aria-hidden="true"
+      />
+    </summary>
+
+    <div class="grid gap-8 pb-8 min-[900px]:ml-auto min-[900px]:max-w-208">
+      {role?.trim() && (
+        <section>
+          <h3 class="mb-3.5 font-heading text-[1.1rem] font-medium text-foreground">
+            {copy.role}
+          </h3>
+          <ProjectMarkdown content={role} />
+        </section>
+      )}
+
+      {architecture?.trim() && (
+        <section>
+          <h3 class="mb-3.5 font-heading text-[1.1rem] font-medium text-foreground">
+            {copy.architecture}
+          </h3>
+          <ProjectMarkdown content={architecture} />
+        </section>
+      )}
+
+      {validChallenges.length > 0 && (
+        <section>
+          <h3 class="mb-3.5 font-heading text-[1.1rem] font-medium text-foreground">
+            {copy.challenges}
+          </h3>
+          <ul class="pl-5 text-muted">
+            {validChallenges.map((challenge) => (
+              <li>
+                <ProjectMarkdown content={challenge} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {stack.length > 0 && (
+        <section>
+          <h3 class="mb-3.5 font-heading text-[1.1rem] font-medium text-foreground">
+            {copy.stack}
+          </h3>
+          <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+            {stack.map((technology) => (
+              <li class="border border-border px-2.5 py-1.5 font-mono text-[0.7rem] text-muted">
+                {technology}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  </details>
+)}

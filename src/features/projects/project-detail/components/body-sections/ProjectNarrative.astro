@@ -1,0 +1,61 @@
+---
+// src/features/projects/project-detail/components/body-sections/ProjectNarrative.astro
+import ProjectMarkdown from "../../../components/ProjectMarkdown.astro";
+import type { ProjectLang } from "../../get-project-detail";
+
+interface Props {
+  lang: ProjectLang;
+  context?: string;
+  challenge?: string;
+  solution?: string;
+}
+
+const { lang, context, challenge, solution } = Astro.props;
+
+const copy = {
+  pt: {
+    context: "O contexto",
+    challenge: "O problema a resolver",
+    solution: "A solução construída",
+  },
+  en: {
+    context: "The context",
+    challenge: "The problem to solve",
+    solution: "The solution",
+  },
+}[lang];
+
+const narrative = [
+  { id: "context", title: copy.context, content: context },
+  { id: "challenge", title: copy.challenge, content: challenge },
+  { id: "solution", title: copy.solution, content: solution },
+].filter((section) => section.content?.trim());
+---
+
+{narrative.length > 0 && (
+  <div class="my-[clamp(3rem,6vw,5rem)] grid gap-[clamp(3rem,6vw,5rem)]">
+    {narrative.map((section, index) => (
+      <section
+        class="grid gap-5 min-[900px]:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] min-[900px]:gap-12"
+        aria-labelledby={`project-section-${section.id}`}
+      >
+        <div>
+          <span
+            class="mb-2.5 block font-mono text-[0.65rem] uppercase leading-[1.6] tracking-wider text-muted"
+            aria-hidden="true"
+          >
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <h2
+            id={`project-section-${section.id}`}
+            class="m-0 font-heading text-[clamp(1.4rem,2.4vw,2rem)] font-medium leading-tight tracking-[-0.035em] text-foreground"
+          >
+            {section.title}
+          </h2>
+        </div>
+
+        <ProjectMarkdown content={section.content} />
+      </section>
+    ))}
+  </div>
+)}

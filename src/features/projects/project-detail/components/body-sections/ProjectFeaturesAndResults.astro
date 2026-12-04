@@ -1,0 +1,55 @@
+---
+// src/features/projects/project-detail/components/body-sections/ProjectFeaturesAndResults.astro
+import ProjectMarkdown from "../../../components/ProjectMarkdown.astro";
+import type { ProjectLang } from "../../get-project-detail";
+
+interface Props {
+  lang: ProjectLang;
+  variant: "features" | "results";
+  items: (string | undefined)[];
+}
+
+const { lang, variant, items } = Astro.props;
+
+const copy = {
+  pt: {
+    features: "O que faz parte da entrega",
+    results: "O que mudou",
+  },
+  en: {
+    features: "What was delivered",
+    results: "What changed",
+  },
+}[lang];
+
+const validItems = items.filter((item): item is string =>
+  Boolean(item?.trim()),
+);
+const sectionId =
+  variant === "features" ? "project-features-title" : "project-results-title";
+const heading = copy[variant];
+---
+
+{validItems.length > 0 && (
+  <section class="my-[clamp(3rem,6vw,5rem)]" aria-labelledby={sectionId}>
+    <h2
+      id={sectionId}
+      class="m-0 font-heading text-[clamp(1.4rem,2.4vw,2rem)] font-medium leading-tight tracking-[-0.035em] text-foreground"
+    >
+      {heading}
+    </h2>
+
+    <ul
+      class:list={[
+        "mt-6 grid list-none gap-0 p-0",
+        variant === "features" && "min-[900px]:grid-cols-2 min-[900px]:gap-x-8",
+      ]}
+    >
+      {validItems.map((item) => (
+        <li class="border-b border-border py-4">
+          <ProjectMarkdown content={item} />
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

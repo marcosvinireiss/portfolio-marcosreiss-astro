@@ -1,41 +1,12 @@
 ---
 // src/features/home/components/projects/components/ProjectShowcase.astro
 
-import type { Chapter } from "../chapter";
-import type { Lang } from "../i18n";
-
-interface Props {
-  chapter: Chapter;
-  lang: Lang;
-}
-
 const { chapter, lang } = Astro.props;
 const [primary, secondary, detail] = chapter.images;
 
 if (!primary) {
   throw new Error(`Projeto "${chapter.id}" não possui imagem principal.`);
 }
-
-const labels = {
-  pt: {
-    modules: "Visão dos módulos",
-    conceptual: "Representação conceitual",
-    core: "API de gestão",
-    modulesList: ["Clientes", "Produtos", "Vendas", "Pagamentos", "Fluxo de caixa"],
-    tenants: "Dados e permissões separados por ótica",
-    mobile: `Versão mobile de ${chapter.title}`,
-    frontend: "Experiência frontend · interfaces demonstrativas",
-  },
-  en: {
-    modules: "Module overview",
-    conceptual: "Conceptual representation",
-    core: "Management API",
-    modulesList: ["Customers", "Products", "Sales", "Payments", "Cash flow"],
-    tenants: "Separate data and permissions for each optical shop",
-    mobile: `Mobile version of ${chapter.title}`,
-    frontend: "Frontend experience · illustrative interfaces",
-  },
-}[lang];
 ---
 
 <div
