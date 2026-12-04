@@ -64,7 +64,6 @@ highlight:
     outcome: A published digital presence designed to communicate value and turn
       interest into contact opportunities.
     metrics: []
-
 status: live
 featured: true
 published: true
@@ -83,7 +82,8 @@ launchDate: 30-09-2025
 thumb:
   desktop: /uploads/inflow-capa.png
   mobile: /uploads/inflow-hero-mobile.png
-links: {}
+links:
+  liveUrl: https://inflowconnect.vercel.app/
 gallery:
   - src: /uploads/inflow-capa.png
     alt: Hero da landing page com dashboard demonstrativo
