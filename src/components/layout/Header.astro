@@ -19,7 +19,24 @@ const { lang = "pt-br", alternateUrl } = Astro.props;
 
 const isEnglish = lang === "en";
 const homePath = isEnglish ? "/en/" : "/";
-const isHome = Astro.url.pathname === homePath;
+const projectsPath = isEnglish ? "/en/projects/" : "/projetos/";
+const currentPath = Astro.url.pathname;
+const isHome = currentPath === homePath;
+
+function resolveAlternateUrl(pathname: string, toEnglish: boolean): string {
+  if (toEnglish) {
+    if (pathname === "/projetos" || pathname.startsWith("/projetos/")) {
+      return pathname.replace(/^\/projetos/, "/en/projects");
+    }
+    return pathname === "/" ? "/en/" : `/en${pathname}`;
+  }
+
+  if (pathname === "/en/projects" || pathname.startsWith("/en/projects/")) {
+    return pathname.replace(/^\/en\/projects/, "/projetos");
+  }
+  const stripped = pathname.replace(/^\/en(?=\/|$)/, "");
+  return stripped || "/";
+}
 
 const labels = isEnglish
   ? {
@@ -51,28 +68,26 @@ const labels = isEnglish
       openNavigation: "Abrir navegação",
     };
 
-const navigation = [
-  { label: labels.projects, href: `${homePath}#projetos`, primary: true },
-  { label: labels.services, href: `${homePath}#servicos`, primary: true },
-  { label: labels.process, href: `${homePath}#processo`, primary: false },
-  { label: labels.about, href: `${homePath}#sobre`, primary: true },
-  {
-    label: labels.questions,
-    href: `${homePath}#credibilidade`,
-    primary: false,
-  },
-  {
-    label: labels.testimonials,
-    href: `${homePath}#depoimentos`,
-    primary: false,
-  },
+const sectionLinks = [
+  { label: labels.services, hash: "#servicos", primary: true },
+  { label: labels.process, hash: "#processo", primary: false },
+  { label: labels.about, hash: "#sobre", primary: true },
+  { label: labels.questions, hash: "#credibilidade", primary: false },
+  { label: labels.testimonials, hash: "#depoimentos", primary: false },
 ].map((item) => ({
-  ...item,
-  href: isHome ? item.href.replace(homePath, "") : item.href,
+  label: item.label,
+  href: isHome ? item.hash : `${homePath}${item.hash}`,
+  primary: item.primary,
 }));
 
+const navigation = [
+  { label: labels.projects, href: projectsPath, primary: true },
+  ...sectionLinks,
+];
+
 const logoHref = isHome ? "#inicio" : homePath;
-const languageUrl = alternateUrl ?? (isEnglish ? "/" : "/en/");
+const languageUrl =
+  alternateUrl ?? resolveAlternateUrl(currentPath, !isEnglish);
 
 const whatsappNumber = siteSettings.contact.whatsapp?.replace(/\D/g, "");
 const whatsappUrl = whatsappNumber
@@ -132,6 +147,7 @@ const logoDark = siteSettings.branding.logoDark;
     <div class="flex shrink-0 items-center gap-3">
       <a
         href={languageUrl}
+        data-lang-switch
         aria-label={labels.switchLanguage}
         title={labels.switchLanguage}
         class="text-xs font-semibold text-muted transition-colors duration-180 hover:text-primary-text focus-visible:text-primary-text"
@@ -204,3 +220,40 @@ const logoDark = siteSettings.branding.logoDark;
     display: block;
   }
 </style>
+
+<script>
+  const SCROLL_STORAGE_KEY = "lang-switch-scroll-y";
+
+  function restoreLanguageSwitchScroll() {
+    const savedScroll = sessionStorage.getItem(SCROLL_STORAGE_KEY);
+    if (savedScroll === null) return;
+
+    sessionStorage.removeItem(SCROLL_STORAGE_KEY);
+    const targetY = Number(savedScroll);
+
+    if (!Number.isNaN(targetY) && targetY > 0) {
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: targetY, behavior: "instant" });
+      });
+    }
+  }
+
+  function initLanguageSwitchScroll() {
+    const switchLink =
+      document.querySelector<HTMLAnchorElement>("[data-lang-switch]");
+    if (!switchLink || switchLink.dataset.scrollBound === "true") return;
+
+    switchLink.dataset.scrollBound = "true";
+    switchLink.addEventListener("click", () => {
+      sessionStorage.setItem(SCROLL_STORAGE_KEY, String(window.scrollY));
+    });
+  }
+
+  restoreLanguageSwitchScroll();
+  initLanguageSwitchScroll();
+
+  document.addEventListener("astro:page-load", () => {
+    restoreLanguageSwitchScroll();
+    initLanguageSwitchScroll();
+  });
+</script>
