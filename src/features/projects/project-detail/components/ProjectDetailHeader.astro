@@ -1,0 +1,191 @@
+---
+// src/features/projects/project-detail/components/ProjectDetailHeader.astro
+
+import type { CollectionEntry } from "astro:content";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+
+import Eyebrow from "@/components/ui/Eyebrow.astro";
+import type { ProjectLang } from "../get-project-detail";
+
+type ProjectData = CollectionEntry<"projects">["data"];
+
+interface Props {
+  lang: ProjectLang;
+  backHref: string;
+  category: ProjectData["category"];
+  status: ProjectData["status"];
+  title: string;
+  subtitle: string;
+  description?: string;
+  client?: string;
+  launchDate?: string;
+  isoDate?: string;
+  liveUrl?: string;
+  repoUrl?: string;
+}
+
+const {
+  lang,
+  backHref,
+  category,
+  status,
+  title,
+  subtitle,
+  description,
+  client,
+  launchDate,
+  isoDate,
+  liveUrl,
+  repoUrl,
+} = Astro.props;
+
+const copy = {
+  pt: {
+    back: "Todos os projetos",
+    live: "Visitar o projeto",
+    repository: "Ver repositório",
+    client: "Cliente",
+    launched: "Lançamento",
+    categories: {
+      "web-system": "Sistema web",
+      "institutional-site": "Site institucional",
+      "landing-page": "Landing page",
+      "saas-platform": "Plataforma SaaS",
+      "api-integration": "API e integração",
+      "internal-application": "Aplicação interna",
+      other: "Projeto",
+    },
+    status: {
+      live: "No ar",
+      migrating: "Em migração",
+      private: "Acesso restrito",
+      offline: "Fora do ar",
+    },
+  },
+  en: {
+    back: "All projects",
+    live: "Visit the project",
+    repository: "View repository",
+    client: "Client",
+    launched: "Launched",
+    categories: {
+      "web-system": "Web system",
+      "institutional-site": "Business website",
+      "landing-page": "Landing page",
+      "saas-platform": "SaaS platform",
+      "api-integration": "API and integration",
+      "internal-application": "Internal application",
+      other: "Project",
+    },
+    status: {
+      live: "Live",
+      migrating: "Migrating",
+      private: "Restricted access",
+      offline: "Offline",
+    },
+  },
+}[lang];
+---
+
+<a
+  class="group inline-flex min-h-11 items-center gap-2 text-[0.85rem] text-primary-text underline decoration-primary-text/40 underline-offset-[0.35em] transition-colors hover:decoration-primary-text"
+  href={backHref}
+>
+  <ArrowLeft
+    className="size-4 shrink-0 transition-transform duration-180 group-hover:-translate-x-0.5"
+    aria-hidden="true"
+  />
+  <span>{copy.back}</span>
+</a>
+
+<header class="mt-8 mb-10 max-w-260">
+  <Eyebrow className="mb-5 text-primary-text sm:mb-6">
+    {copy.categories[category]}
+  </Eyebrow>
+
+  <h1
+    id="project-title"
+    class="m-0 font-heading text-[clamp(2.5rem,6vw,5.5rem)] font-medium leading-[1.04] tracking-[-0.055em] text-foreground"
+  >
+    {title}
+  </h1>
+
+  <p class="mt-5 max-w-[36ch] font-heading text-[clamp(1.25rem,2.4vw,1.9rem)] leading-[1.35] tracking-tight text-foreground sm:mt-6">
+    {subtitle}
+  </p>
+
+  {description && (
+    <p class="mt-5 max-w-[65ch] text-base leading-[1.8] text-muted">
+      {description}
+    </p>
+  )}
+
+  <div class="mt-8 flex flex-wrap items-start gap-x-8 gap-y-5">
+    <span class="inline-flex items-center gap-2 font-mono text-[0.7rem] leading-[1.6] text-muted">
+      <i
+        class:list={[
+          "size-1.5 rounded-full",
+          status === "live"
+            ? "bg-success"
+            : status === "migrating"
+              ? "bg-warning"
+              : "bg-muted",
+        ]}
+        aria-hidden="true"
+      />
+      {copy.status[status]}
+    </span>
+
+    {client && (
+      <p class="m-0 flex flex-col gap-1 text-[0.85rem] leading-normal text-foreground">
+        <span class="font-mono text-[0.65rem] uppercase leading-[1.6] tracking-wider text-muted">
+          {copy.client}
+        </span>
+        {client}
+      </p>
+    )}
+
+    {launchDate && (
+      <p class="m-0 flex flex-col gap-1 text-[0.85rem] leading-normal text-foreground">
+        <span class="font-mono text-[0.65rem] uppercase leading-[1.6] tracking-wider text-muted">
+          {copy.launched}
+        </span>
+        <time datetime={isoDate}>{launchDate}</time>
+      </p>
+    )}
+  </div>
+
+  {(liveUrl || repoUrl) && (
+    <div class="mt-6 flex flex-wrap gap-x-7 gap-y-2">
+      {liveUrl && (
+        <a
+          class="group inline-flex min-h-11 items-center gap-1.5 text-[0.85rem] text-primary-text underline decoration-primary-text/40 underline-offset-[0.35em] transition-colors hover:decoration-primary-text"
+          href={liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>{copy.live}</span>
+          <ArrowUpRight
+            className="size-4 shrink-0 transition-transform duration-180 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
+        </a>
+      )}
+
+      {repoUrl && (
+        <a
+          class="group inline-flex min-h-11 items-center gap-1.5 text-[0.85rem] text-primary-text underline decoration-primary-text/40 underline-offset-[0.35em] transition-colors hover:decoration-primary-text"
+          href={repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>{copy.repository}</span>
+          <ArrowUpRight
+            className="size-4 shrink-0 transition-transform duration-180 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
+        </a>
+      )}
+    </div>
+  )}
+</header>

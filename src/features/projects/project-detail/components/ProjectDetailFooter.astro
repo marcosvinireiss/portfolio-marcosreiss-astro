@@ -1,0 +1,116 @@
+---
+// src/features/projects/project-detail/components/ProjectDetailFooter.astro
+
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+
+import { siteSettings } from "@/data/site-settings";
+import type { ProjectLang } from "../get-project-detail";
+
+interface Props {
+  lang: ProjectLang;
+  projectTitle: string;
+  backHref: string;
+  next?: {
+    title: string;
+    href: string;
+  };
+}
+
+const { lang, projectTitle, backHref, next } = Astro.props;
+
+const copy = {
+  pt: {
+    back: "Todos os projetos",
+    next: "Próximo projeto",
+    contactTitle: "Seu negócio enfrenta um desafio parecido?",
+    contactDescription:
+      "Me conte o que precisa melhorar. A primeira conversa é para entender se posso ajudar.",
+    contactCta: "Conversar sobre meu projeto",
+    contactMessage: (title: string) =>
+      `Olá, Marcos! Vi o projeto ${title} no seu portfólio e gostaria de conversar sobre uma necessidade do meu negócio.`,
+  },
+  en: {
+    back: "All projects",
+    next: "Next project",
+    contactTitle: "Does your business face a similar challenge?",
+    contactDescription:
+      "Tell me what needs to improve. The first conversation is about understanding whether I can help.",
+    contactCta: "Discuss my project",
+    contactMessage: (title: string) =>
+      `Hi Marcos! I saw ${title} in your portfolio and would like to discuss something my business needs.`,
+  },
+}[lang];
+
+const whatsapp = siteSettings.contact.whatsapp?.replace(/\D/g, "");
+const email = siteSettings.contact.email.trim();
+const message = copy.contactMessage(projectTitle);
+
+const contactHref = whatsapp
+  ? `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`
+  : email
+    ? `mailto:${email}?body=${encodeURIComponent(message)}`
+    : undefined;
+---
+
+{contactHref && (
+  <section
+    class="mt-[clamp(3rem,6vw,5rem)] flex flex-wrap items-center justify-between gap-8 bg-surface-elevated p-[clamp(1.5rem,4vw,3rem)]"
+    aria-labelledby="project-contact-title"
+  >
+    <div>
+      <h2
+        id="project-contact-title"
+        class="m-0 max-w-[26ch] font-heading text-[clamp(1.5rem,2.5vw,2rem)] font-medium leading-[1.2] tracking-[-0.035em] text-foreground"
+      >
+        {copy.contactTitle}
+      </h2>
+      <p class="mt-4 mb-0 max-w-[45ch] leading-[1.7] text-muted">
+        {copy.contactDescription}
+      </p>
+    </div>
+
+    <a
+      class="group inline-flex min-h-12 w-full items-center justify-center gap-3 bg-accent px-5 py-3.5 text-[0.9rem] font-semibold text-on-accent no-underline transition-colors hover:bg-accent-hover sm:w-auto"
+      href={contactHref}
+      target={whatsapp ? "_blank" : undefined}
+      rel={whatsapp ? "noopener noreferrer" : undefined}
+    >
+      <span>{copy.contactCta}</span>
+      <ArrowUpRight
+        className="size-4 shrink-0 transition-transform duration-180 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        aria-hidden="true"
+      />
+    </a>
+  </section>
+)}
+
+<footer class="mt-[clamp(3rem,6vw,5rem)] flex flex-wrap items-center justify-between gap-8 border-t border-border pt-8">
+  <a
+    class="group inline-flex min-h-11 items-center gap-2 text-[0.85rem] text-primary-text underline decoration-primary-text/40 underline-offset-[0.35em] transition-colors hover:decoration-primary-text"
+    href={backHref}
+  >
+    <ArrowLeft
+      className="size-4 shrink-0 transition-transform duration-180 group-hover:-translate-x-0.5"
+      aria-hidden="true"
+    />
+    <span>{copy.back}</span>
+  </a>
+
+  {next?.href && (
+    <a
+      class="group flex flex-col gap-2 text-foreground no-underline min-[900px]:text-right"
+      href={next.href}
+    >
+      <span class="font-mono text-[0.65rem] uppercase leading-[1.6] tracking-wider text-muted">
+        {copy.next}
+      </span>
+      <span class="inline-flex items-baseline gap-1.5 font-heading text-[1.35rem] text-primary-text min-[900px]:justify-end">
+        <span>{next.title}</span>
+        <ArrowUpRight
+          className="size-4 shrink-0 self-center transition-transform duration-180 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          aria-hidden="true"
+        />
+      </span>
+    </a>
+  )}
+</footer>

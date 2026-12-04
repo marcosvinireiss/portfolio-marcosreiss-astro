@@ -1,17 +1,20 @@
-// src/features/projects/lib/get-project-detail.ts
+// src/features/projects/project-detail/get-project-detail.ts
 
-import type { CollectionEntry } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 
-import type { ProjectsLang } from "../project-list/i18n";
-import { getProjectsList } from "../project-list/get-projects-list";
-
+export type ProjectLang = "pt" | "en";
 type Project = CollectionEntry<"projects">;
 
-export async function getProjectDetail(entry: Project, lang: ProjectsLang) {
+function dateValue(value?: string): number {
+  if (!value) return 0;
+  const [day, month, year] = value.split("-").map(Number);
+  return Date.UTC(year, month - 1, day);
+}
+
+export async function getProjectDetail(entry: Project, lang: ProjectLang) {
   const { data } = entry;
 
   const title = lang === "en" ? data.presentation.title : data.title;
-
   const presentation = lang === "en" ? data.presentation : data.apresentacao;
 
   const caseStudy = data.caseStudy[lang];
@@ -27,20 +30,48 @@ export async function getProjectDetail(entry: Project, lang: ProjectsLang) {
   const remainingImages = cover?.src ? gallery.slice(1) : gallery;
 
   const canVisit = data.status === "live" || data.status === "migrating";
+  const base = lang === "en" ? "/en/projects/" : "/projetos/";
 
-  const all = await getProjectsList(lang);
+  // Busca autossuficiente dos projetos detalhados publicados para definir o próximo
+  const publishedEntries = await getCollection(
+    "projects",
+    ({ data: item }) => item.published && item.kind === "detailed",
+  );
 
-  // detailed tem destino interno; external não participa dessa sequência.
-  const detailed = all.filter((project) => !project.external);
-  const currentIndex = detailed.findIndex((project) => project.id === entry.id);
+  const collator = new Intl.Collator(lang === "en" ? "en" : "pt-BR", {
+    sensitivity: "base",
+    numeric: true,
+  });
 
-  const next =
-    detailed.length > 1 && currentIndex >= 0
-      ? detailed[(currentIndex + 1) % detailed.length]
+  publishedEntries.sort(
+    (a, b) =>
+      Number(b.data.featured) - Number(a.data.featured) ||
+      dateValue(b.data.launchDate ?? b.data.startDate) -
+        dateValue(a.data.launchDate ?? a.data.startDate) ||
+      collator.compare(a.data.title, b.data.title) ||
+      a.id.localeCompare(b.id),
+  );
+
+  const currentIndex = publishedEntries.findIndex(
+    (item) => item.id === entry.id,
+  );
+
+  const nextEntry =
+    publishedEntries.length > 1 && currentIndex >= 0
+      ? publishedEntries[(currentIndex + 1) % publishedEntries.length]
       : undefined;
 
-  const date = data.launchDate;
+  const next = nextEntry
+    ? {
+        title:
+          lang === "en"
+            ? nextEntry.data.presentation.title
+            : nextEntry.data.title,
+        href: `${base}${nextEntry.id}/`,
+      }
+    : undefined;
 
+  const date = data.launchDate;
   const isoDate = date ? date.split("-").reverse().join("-") : undefined;
 
   return {
