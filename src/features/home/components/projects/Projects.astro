@@ -33,7 +33,7 @@ const copy = {
 const basePath = lang === "en" ? "/en/projects/" : "/projetos/";
 const allProjectsHref = basePath;
 
-const targetIds = ["sindjus-ma", "prismaflow", "inflow-connect"] as const;
+const targetIds = ["sindjus-ma", "prismaflow", "inflow-connect", "gestão-treinamento"] as const;
 const allEntries = await getCollection("projects");
 
 const cards = targetIds
@@ -91,8 +91,8 @@ const cards = targetIds
       </a>
     </header>
 
-    <!-- 3 cards quadrados em uma única linha no desktop -->
-    <div class="mt-12 grid grid-cols-1 gap-8 sm:mt-14 sm:grid-cols-3 sm:gap-6 lg:gap-8">
+    <!-- cards em duas linhas desktop -->
+    <div class="mt-12 grid grid-cols-1 gap-8 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:gap-8">
       {cards.map((project) => (
         <article class="group flex flex-col">
           <a
@@ -101,8 +101,8 @@ const cards = targetIds
             rel={project.external ? "noopener noreferrer" : undefined}
             class="flex flex-col no-underline"
           >
-            {/* Imagem quadrada 1:1 */}
-            <div class="relative aspect-square w-full overflow-hidden border border-border-strong bg-surface">
+            {/* Imagem */}
+            <div class="relative aspect-video w-full overflow-hidden border border-border bg-surface">
               {project.image && (
                 <img
                   src={project.image}

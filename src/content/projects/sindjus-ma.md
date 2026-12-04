@@ -251,17 +251,10 @@ startDate: 05-12-2025
 launchDate: 30-03-2026
 thumb:
   desktop: /uploads/sindjusma-capa.png
+  mobile: /uploads/sindjusma-capa-mobile.png
 links:
   liveUrl: https://sindjusma.com.br
 gallery:
-  - src: /uploads/sindjusma-capa.png
-    title: Página inicial
-    description: >
-      A página inicial reúne os principais conteúdos e informações
-      institucionais do sindicato em uma experiência organizada, facilitando o
-      acesso dos visitantes às notícias e demais áreas do site.
-    alt: Página inicial do site institucional do SINDJUS-MA, com cabeçalho,
-      navegação e seções de conteúdo.
   - src: /uploads/sindjusma-cms.png
     title: Gestão de conteúdo
     description: >
