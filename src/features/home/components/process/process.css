@@ -1,52 +1,38 @@
 /* src/features/home/components/process/process.css */
 
-/* Shared easing curve for project-step transitions. */
-[data-process] {
-  --process-ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Keeps the selector hidden until its interaction script is ready. */
-[data-process-tabs][hidden] {
-  display: none !important;
-}
-
-/* Connects the numbered steps vertically on small screens. */
-.process-step::before {
+/* Linha conectora vertical entre os steps no mobile */
+.process-mobile-step::before {
   content: "";
   position: absolute;
-  top: 1.8rem;
+  top: 1.85rem;
   bottom: 0;
-  left: 0.9rem;
+  left: 0.85rem;
   width: 1px;
   background: var(--border-strong);
 }
 
-.process-step:last-child::before {
+.process-mobile-step:last-child::before {
   display: none;
 }
 
-/* Connects the numbered steps horizontally on desktop. */
+/* Linha conectora horizontal entre os steps no desktop */
 @media (min-width: 1024px) {
-  .process-step::before {
+  .process-desktop-step::before {
+    content: "";
+    position: absolute;
     top: 0.9rem;
     right: 0;
-    bottom: auto;
-    left: 1.8rem;
-    width: auto;
+    left: 1.85rem;
     height: 1px;
+    background: var(--border-strong);
+  }
+
+  .process-desktop-step:last-child::before {
+    display: none;
   }
 }
 
-/* Maintains spacing between panels before and after initialization. */
-.process-panel + .process-panel {
-  margin-top: 4rem;
-}
-
-[data-process][data-process-ready] .process-panel {
-  margin-top: 2rem;
-}
-
-/* Plus icon for closed agreement details. */
+/* Ícone + / - para <details> (accordion e acordos) */
 .process-details-icon::before,
 .process-details-icon::after {
   content: "";
@@ -60,46 +46,39 @@
 
 .process-details-icon::after {
   rotate: 90deg;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
 }
 
-/* Changes the plus icon into a minus when an agreement is expanded. */
-details[open] .process-details-icon::after {
-  display: none;
+details[open] > summary .process-details-icon::after {
+  opacity: 0;
+  transform: rotate(90deg);
 }
 
-/* Animates each step when the selected project type changes. */
-.process-panel.is-entering .process-step {
-  animation: process-step-in 450ms var(--process-ease) both;
+/* Fluidez nativa na abertura e fechamento de <details> */
+.process-accordion-item {
+  interpolate-size: allow-keywords;
 }
 
-.process-panel.is-entering .process-step:nth-child(2) {
-  animation-delay: 45ms;
+.process-accordion-item::details-content {
+  overflow: hidden;
+  block-size: 0;
+  opacity: 0;
+  transition:
+    block-size 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease,
+    content-visibility 0.38s allow-discrete;
 }
 
-.process-panel.is-entering .process-step:nth-child(3) {
-  animation-delay: 90ms;
+.process-accordion-item[open]::details-content {
+  block-size: auto;
+  opacity: 1;
 }
 
-.process-panel.is-entering .process-step:nth-child(4) {
-  animation-delay: 135ms;
-}
-
-/* Step entrance: subtle upward movement with a fade-in. */
-@keyframes process-step-in {
-  from {
-    opacity: 0;
-    transform: translateY(0.65rem);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Disables entrance animation when reduced motion is preferred. */
 @media (prefers-reduced-motion: reduce) {
-  .process-panel.is-entering .process-step {
-    animation: none;
+  .process-accordion-item::details-content,
+  .process-details-icon::after {
+    transition: none;
   }
 }

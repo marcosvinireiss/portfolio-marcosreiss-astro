@@ -1,5 +1,3 @@
-// src/features/home/components/process/i18n.ts
-
 export type Lang = "pt" | "en";
 
 export type ProcessId = "landing" | "website" | "system";
@@ -20,11 +18,15 @@ type ProcessOption = {
   message: string;
 };
 
+type MobileStep = {
+  title: string;
+  summary: string;
+  delivery: string;
+};
+
 type ProcessCopy = {
   eyebrow: string;
   title: string;
-  description: string;
-  selectorLabel: string;
   deliveryLabel: string;
   timeLabel: string;
   priceLabel: string;
@@ -32,6 +34,13 @@ type ProcessCopy = {
   conversation: {
     title: string;
     description: string;
+    mobileDescription: string;
+  };
+  mobile: {
+    stepsTitle: string;
+    steps: MobileStep[];
+    pricingTitle: string;
+    pricingNote: string;
   };
   agreements: {
     title: string;
@@ -45,9 +54,6 @@ export const processCopy: Record<Lang, ProcessCopy> = {
   pt: {
     eyebrow: "Como vamos trabalhar",
     title: "Você acompanha o projeto. Não precisa adivinhar o próximo passo.",
-    description:
-      "Escolha o que pretende desenvolver e veja como saímos da primeira conversa até a entrega.",
-    selectorLabel: "Tipo de projeto",
     deliveryLabel: "Você recebe",
     timeLabel: "Prazo inicial",
     priceLabel: "Investimento inicial",
@@ -56,6 +62,36 @@ export const processCopy: Record<Lang, ProcessCopy> = {
       title: "Primeiro, uma conversa sem compromisso.",
       description:
         "Agendamos pelo WhatsApp uma chamada de vídeo gratuita. Geralmente dura de 50 minutos a 1 hora, com o tempo necessário para entender seu negócio. O que conversamos vira um resumo para alinhar os próximos passos.",
+      mobileDescription:
+        "Chamada gratuita de até 1h pelo WhatsApp para entender seu negócio e alinhar os próximos passos por escrito.",
+    },
+    mobile: {
+      stepsTitle: "Como funciona na prática",
+      steps: [
+        {
+          title: "Alinhamento",
+          summary:
+            "Entendemos o problema, o objetivo e o que precisa ser entregue.",
+          delivery: "Resumo escrito",
+        },
+        {
+          title: "Proposta",
+          summary: "Defino escopo, prazo, valor e parcelas antes de começar.",
+          delivery: "Escopo aprovado",
+        },
+        {
+          title: "Construção",
+          summary: "Desenvolvo em etapas com validações diretas com você.",
+          delivery: "Prévias testáveis",
+        },
+        {
+          title: "Entrega",
+          summary: "Publicação, acessos, orientações e 30 dias de suporte.",
+          delivery: "Projeto no ar",
+        },
+      ],
+      pricingTitle: "Referência por tipo de projeto",
+      pricingNote: "Prazo e valor finais são fechados após o alinhamento.",
     },
     agreements: [
       {
@@ -182,9 +218,6 @@ export const processCopy: Record<Lang, ProcessCopy> = {
   en: {
     eyebrow: "How we'll work",
     title: "Follow your project without guessing what happens next.",
-    description:
-      "Choose what you want to build and see how we move from the first conversation to delivery.",
-    selectorLabel: "Project type",
     deliveryLabel: "You receive",
     timeLabel: "Starting timeline",
     priceLabel: "Starting investment",
@@ -193,6 +226,36 @@ export const processCopy: Record<Lang, ProcessCopy> = {
       title: "First, a conversation with no commitment.",
       description:
         "We schedule a free video call over WhatsApp. It usually takes 50 minutes to an hour, with enough time to understand your business. The conversation becomes a written summary to align the next steps.",
+      mobileDescription:
+        "Free video call up to 1h on WhatsApp to understand your business and align the next steps in writing.",
+    },
+    mobile: {
+      stepsTitle: "How it works in practice",
+      steps: [
+        {
+          title: "Alignment",
+          summary: "We clarify the problem, goal and what needs to be built.",
+          delivery: "Written summary",
+        },
+        {
+          title: "Proposal",
+          summary: "Scope, timeline, price and milestones agreed upfront.",
+          delivery: "Approved scope",
+        },
+        {
+          title: "Build",
+          summary: "Staged development with direct reviews along the way.",
+          delivery: "Testable previews",
+        },
+        {
+          title: "Delivery",
+          summary: "Launch, credentials, guidance and 30 days of support.",
+          delivery: "Live project",
+        },
+      ],
+      pricingTitle: "Starting reference by project",
+      pricingNote:
+        "Final timeline and price are defined after scope alignment.",
     },
     agreements: [
       {
