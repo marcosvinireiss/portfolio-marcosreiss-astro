@@ -1,5 +1,4 @@
 ---
-// src/features/projects/project-detail/components/body-sections/ProjectCoverAndHighlight.astro
 import type { ProjectLang } from "../../get-project-detail";
 
 interface Metric {
@@ -33,10 +32,15 @@ const copy = {
 ---
 
 {coverSrc && (
-  <div class:list={["relative", mobileSrc && "pb-6 sm:pb-10 md:pr-8 lg:pr-12"]}>
+  <div
+    class:list={[
+      "relative mx-auto max-w-3xl lg:max-w-4xl",
+      mobileSrc && "pb-4 sm:pb-8 md:pr-6 lg:pr-8",
+    ]}
+  >
     {/* Mockup Desktop (Monitor) */}
     <figure class="m-0 flex flex-col items-center">
-      <div class="w-full overflow-hidden rounded-t-lg border border-border-strong bg-surface-elevated p-1.5 sm:p-2.5">
+      <div class="w-full overflow-hidden rounded-t-lg border border-border-strong bg-surface-elevated p-1.5 sm:p-2">
         <div class="overflow-hidden rounded-sm border border-border bg-surface">
           <img
             class="block aspect-video h-auto w-full object-cover object-top"
@@ -52,24 +56,24 @@ const copy = {
 
       {/* Pedestal do monitor */}
       <div
-        class="h-4 w-16 border-x border-border-strong bg-surface-elevated sm:h-6 sm:w-20"
+        class="h-3.5 w-14 border-x border-border-strong bg-surface-elevated sm:h-5 sm:w-16"
         aria-hidden="true"
       />
       <div
-        class="h-1.5 w-32 rounded-t-sm border border-b-0 border-border-strong bg-surface-elevated sm:w-44"
+        class="h-1.5 w-28 rounded-t-sm border border-b-0 border-border-strong bg-surface-elevated sm:w-36"
         aria-hidden="true"
       />
     </figure>
 
     {/* Mockup Mobile (Smartphone sobreposto quando existir) */}
     {mobileSrc && (
-      <figure class="m-0 mt-6 ml-auto w-[42%] max-w-44 sm:w-[30%] sm:max-w-52 md:absolute md:right-0 md:bottom-0 md:mt-0 md:w-[24%] md:max-w-56">
-        <div class="overflow-hidden rounded-[1.25rem] border-2 border-border-strong bg-surface-elevated p-1.5 shadow-xl sm:rounded-3xl sm:p-2">
+      <figure class="m-0 mt-5 ml-auto w-[38%] max-w-36 sm:w-[28%] sm:max-w-44 md:absolute md:right-0 md:bottom-0 md:mt-0 md:w-[23%] md:max-w-48">
+        <div class="overflow-hidden rounded-[1.1rem] border-2 border-border-strong bg-surface-elevated p-1.5 shadow-xl sm:rounded-[1.35rem]">
           <div
-            class="mx-auto mb-1.5 h-1 w-8 rounded-full bg-border-strong"
+            class="mx-auto mb-1 h-1 w-7 rounded-full bg-border-strong"
             aria-hidden="true"
           />
-          <div class="overflow-hidden rounded-[0.9rem] border border-border bg-surface sm:rounded-[1.1rem]">
+          <div class="overflow-hidden rounded-[0.8rem] border border-border bg-surface sm:rounded-2xl">
             <img
               class="block aspect-9/19 h-auto w-full object-cover object-top"
               src={mobileSrc}
