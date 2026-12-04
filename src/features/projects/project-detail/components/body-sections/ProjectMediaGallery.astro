@@ -47,7 +47,7 @@ const hasMultiple = totalImages > 1;
 
 {totalImages > 0 && (
   <section
-    class="my-[clamp(3rem,6vw,5rem)]"
+    class="mx-auto my-[clamp(3rem,6vw,5rem)] max-w-3xl lg:max-w-4xl"
     aria-labelledby="project-gallery-title"
   >
     <div class="flex flex-wrap items-end justify-between gap-4">
@@ -120,9 +120,11 @@ const hasMultiple = totalImages > 1;
                 aria-label={`${copy.openImage} ${label}`}
               >
                 <img
-                  class="block aspect-16/10 h-auto w-full object-cover object-top"
+                  class="block aspect-video h-auto w-full object-cover object-top"
                   src={image.src}
                   alt={label}
+                  width="1440"
+                  height="810"
                   loading={isFirst ? "eager" : "lazy"}
                   decoding="async"
                 />
@@ -172,18 +174,32 @@ const hasMultiple = totalImages > 1;
 )}
 
 {video?.src && (
-  <div class="my-[clamp(3rem,6vw,5rem)]">
-    <video
-      class="block max-h-[80vh] w-full border border-border bg-surface-elevated"
-      controls
-      playsinline
-      preload="none"
-      poster={video.poster || undefined}
-      aria-label={title}
-    >
-      <source src={video.src} />
-      <a href={video.src}>{copy.openVideo}</a>
-    </video>
+  <div class="mx-auto my-[clamp(3rem,6vw,5rem)] max-w-3xl lg:max-w-4xl">
+    {video.src.includes("vimeo.com") ? (
+      <iframe
+        src={
+          video.src.includes("player.vimeo.com")
+            ? video.src
+            : `https://player.vimeo.com/video/${video.src.split("/").pop()}`
+        }
+        class="block aspect-video w-full border border-border bg-surface-elevated"
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowfullscreen
+        title={title}
+      />
+    ) : (
+      <video
+        class="block aspect-video w-full border border-border bg-surface-elevated object-cover"
+        controls
+        playsinline
+        preload="none"
+        poster={video.poster || undefined}
+        aria-label={title}
+      >
+        <source src={video.src} />
+        <a href={video.src}>{copy.openVideo}</a>
+      </video>
+    )}
   </div>
 )}
 

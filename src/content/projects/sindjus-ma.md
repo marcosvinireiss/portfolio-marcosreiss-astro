@@ -12,7 +12,8 @@ apresentacao:
     sua organização cresce.
 presentation:
   title: Sindjus-MA
-  subtitle: An institutional website with independent content management and room
+  subtitle:
+    An institutional website with independent content management and room
     to grow.
   description: >
     A digital platform to centralize institutional communication and give your
@@ -253,5 +254,30 @@ thumb:
 links:
   liveUrl: https://sindjusma.com.br
 gallery:
-  - src: /uploads/sindjusma-cms.png
+  - src: /uploads/sindjusma-popup.png
+    title: "Comunicados em destaque na abertura"
+    description: "Exibição de avisos institucionais prioritários na entrada do portal, garantindo visibilidade imediata para convocações e informativos urgentes da categoria."
+    alt: "Tela inicial do portal Sindjus-MA exibindo modal de comunicado em destaque"
+  - src: /uploads/sindjusma-clube-de-descontos.png
+    title: "Clube de Descontos e Convênios"
+    description: "Catálogo organizado de benefícios e parcerias disponíveis para filiados, com navegação intuitiva por categorias e detalhes de acesso."
+    alt: "Página do Clube de Descontos do Sindjus-MA listando convênios e parcerias"
+  - src: /uploads/sindjusma-noticias.png
+    title: "Portal de Notícias e Atualizações"
+    description: "Listagem editorial de notícias, conquistas jurídicas e informativos sindicais com leitura fluida e estrutura responsiva."
+    alt: "Página de notícias do portal Sindjus-MA com listagem de matérias recentes"
+  - src: /uploads/sindjusma-painel-home.png
+    title: "Visão geral do painel administrativo"
+    description: "Ambiente interno de gestão desenvolvido para centralizar a operação editorial e administrativa do sindicato com acesso rápido aos módulos."
+    alt: "Tela inicial do painel administrativo do Sindjus-MA"
+  - src: /uploads/sindjusma-painel-modelo-noticias.png
+    title: "Gestão e listagem de publicações"
+    description: "Interface administrativa para consulta, filtragem e gerenciamento do acervo de notícias publicadas e em rascunho no portal."
+    alt: "Tela de listagem e gerenciamento de notícias no painel administrativo"
+  - src: /uploads/sindjusma-painel-cadastrar-noticia.png
+    title: "Editor e cadastro de notícias"
+    description: "Fluxo estruturado de publicação de conteúdo com preenchimento guiado, organização de mídia e controle de status antes da ida ao ar."
+    alt: "Formulário de cadastro e edição de notícias no painel administrativo"
+video:
+  src: https://player.vimeo.com/video/1252584212
 ---
