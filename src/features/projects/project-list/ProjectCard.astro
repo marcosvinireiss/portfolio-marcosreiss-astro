@@ -33,9 +33,9 @@ const isLinked = Boolean(project.href);
     <div
       class:list={[
         "pc-media",
-        "relative aspect-[16/10] overflow-hidden",
-        "border border-solid border-[color:var(--border)]",
-        "bg-[color:var(--surface-elevated)]",
+        "relative aspect-16/10 overflow-hidden",
+        "border border-solid border-border",
+        "bg-surface-elevated",
       ]}
     >
       {project.image ? (
@@ -58,8 +58,8 @@ const isLinked = Boolean(project.href);
         >
           <span
             class:list={[
-              "text-[color:var(--muted)]",
-              "[font-family:var(--font-code)] text-[0.65rem]",
+              "text-muted",
+              "font-mono text-[0.65rem]",
             ]}
           >
             {copy.imageFallback}
@@ -67,9 +67,9 @@ const isLinked = Boolean(project.href);
 
           <p
             class:list={[
-              "m-0 mt-[1rem]",
-              "text-[color:var(--foreground)]",
-              "[font-family:var(--font-heading)] text-[clamp(1.5rem,3vw,2.5rem)]",
+              "m-0 mt-4",
+              "text-foreground",
+              "font-heading text-[clamp(1.5rem,3vw,2.5rem)]",
               "leading-[1.15] tracking-[-0.04em]",
             ]}
           >
@@ -84,9 +84,9 @@ const isLinked = Boolean(project.href);
             "pc-featured",
             "absolute top-[0.85rem] left-[0.85rem]",
             "px-[0.55rem] py-[0.35rem]",
-            "border border-solid border-[color:var(--border-strong)]",
-            "bg-[color:var(--background)] text-[color:var(--foreground)]",
-            "[font-family:var(--font-code)] text-[0.6rem] leading-[1.5]",
+            "border border-solid border-border-strong",
+            "bg-background text-foreground",
+            "font-mono text-[0.6rem] leading-normal",
           ]}
         >
           {copy.featured}
@@ -97,10 +97,10 @@ const isLinked = Boolean(project.href);
     <div
       class:list={[
         "pc-meta",
-        "flex flex-wrap justify-between gap-x-[1rem] gap-y-[0.5rem]",
-        "mt-[1.25rem]",
-        "text-[color:var(--muted)]",
-        "[font-family:var(--font-code)] text-[0.65rem] leading-[1.6]",
+        "flex flex-wrap justify-between gap-x-4 gap-y-2",
+        "mt-5",
+        "text-muted",
+        "font-mono text-[0.65rem] leading-[1.6]",
       ]}
     >
       <span class:list={[]}>{copy.categories[project.category]}</span>
@@ -113,10 +113,10 @@ const isLinked = Boolean(project.href);
           class:list={[
             "h-[0.35rem] w-[0.35rem] rounded-full",
             project.status === "live"
-              ? "bg-[color:var(--success)]"
+              ? "bg-success"
               : project.status === "migrating"
-                ? "bg-[color:var(--warning)]"
-                : "bg-[color:var(--muted)]",
+                ? "bg-warning"
+                : "bg-muted",
           ]}
           aria-hidden="true"
         ></i>
@@ -128,16 +128,16 @@ const isLinked = Boolean(project.href);
     <div
       class:list={[
         "pc-title-row",
-        "flex items-baseline justify-between gap-[1rem]",
-        "mt-[0.75rem]",
+        "flex items-baseline justify-between gap-4",
+        "mt-3",
       ]}
     >
       <h2
         id={titleId}
         class:list={[
           "m-0",
-          "text-[color:var(--foreground)]",
-          "[font-family:var(--font-heading)] text-[clamp(1.4rem,2.3vw,2rem)]",
+          "text-foreground",
+          "font-heading text-[clamp(1.4rem,2.3vw,2rem)]",
           "font-medium leading-[1.2] tracking-[-0.035em]",
         ]}
       >
@@ -145,7 +145,7 @@ const isLinked = Boolean(project.href);
           <a
             class:list={[
               "text-inherit no-underline",
-              "after:absolute after:inset-0 after:z-[1] after:content-['']",
+              "after:absolute after:inset-0 after:z-1 after:content-['']",
             ]}
             href={project.href}
             target={project.external ? "_blank" : undefined}
@@ -156,7 +156,7 @@ const isLinked = Boolean(project.href);
               class:list={[
                 "pc-arrow",
                 "inline-block ml-[0.35rem]",
-                "text-[color:var(--primary-text)]",
+                "text-primary-text",
               ]}
               aria-hidden="true"
             >
@@ -173,8 +173,8 @@ const isLinked = Boolean(project.href);
           class:list={[
             "pc-year",
             "shrink-0",
-            "text-[color:var(--muted)]",
-            "[font-family:var(--font-code)] text-[0.7rem]",
+            "text-muted",
+            "font-mono text-[0.7rem]",
           ]}
         >
           {project.year}
@@ -186,7 +186,7 @@ const isLinked = Boolean(project.href);
       class:list={[
         "pc-subtitle",
         "m-0 mt-[0.85rem] max-w-[52ch]",
-        "text-[color:var(--muted)]",
+        "text-muted",
         "text-[0.95rem] leading-[1.75]",
       ]}
     >
@@ -198,9 +198,9 @@ const isLinked = Boolean(project.href);
         class:list={[
           "pc-stack",
           "flex flex-wrap gap-x-[0.85rem] gap-y-[0.35rem]",
-          "m-0 mt-[1rem] list-none p-0",
-          "text-[color:var(--muted)]",
-          "[font-family:var(--font-code)] text-[0.65rem] leading-[1.7]",
+          "m-0 mt-4 list-none p-0",
+          "text-muted",
+          "font-mono text-[0.65rem] leading-[1.7]",
         ]}
         aria-label={lang === "en" ? "Technologies" : "Tecnologias"}
       >
@@ -213,8 +213,8 @@ const isLinked = Boolean(project.href);
     <p
       class:list={[
         "pc-action",
-        "m-0 mt-[1.25rem]",
-        "text-[color:var(--primary-text)]",
+        "m-0 mt-5",
+        "text-primary-text",
         "text-[0.8rem] leading-[1.6]",
       ]}
       aria-hidden={project.href ? "true" : undefined}
