@@ -84,9 +84,5 @@ thumb:
   mobile: /uploads/inflow-hero-mobile.png
 links:
   liveUrl: https://inflowconnect.vercel.app/
-gallery:
-  - src: /uploads/inflow-capa.png
-    alt: Hero da landing page com dashboard demonstrativo
-  - src: /uploads/inflow-hero-mobile.png
-    alt: Versão mobile da landing page
+gallery: []
 ---

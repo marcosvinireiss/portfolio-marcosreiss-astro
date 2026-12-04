@@ -259,8 +259,7 @@ highlight:
         label: independent businesses using the platform
       - value: 7,500
         label: customers registered on the platform
-
-status: live
+status: private
 featured: true
 published: true
 stack:
@@ -276,7 +275,8 @@ launchDate: 20-10-2025
 thumb:
   desktop: /uploads/prismaflow-capa.png
   mobile: /uploads/prismaflow-capa-mobile.png
-links: {}
+links:
+  liveUrl: https://prismaflow.vercel.app/
 gallery:
   - src: /uploads/prismaflow-capa.png
     title: ""
