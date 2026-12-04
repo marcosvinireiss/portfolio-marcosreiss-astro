@@ -1,13 +1,14 @@
 ---
-/* src/components/layout/Header.astro */
+// src/components/layout/Header.astro
+
+import { ArrowUpRight, Menu, X } from "lucide-react";
 
 import { siteSettings } from "@/data/site-settings";
 import type { Language } from "@/i18n/utils";
 
-import Container from "../ui/Container.astro";
 import Button from "../ui/Button.astro";
+import Container from "../ui/Container.astro";
 import ThemeToggle from "../ui/ThemeToggle.astro";
-import { ArrowUpRight } from "lucide-react";
 
 interface Props {
   lang?: Language;
@@ -22,10 +23,11 @@ const isHome = Astro.url.pathname === homePath;
 
 const labels = isEnglish
   ? {
-      home: "Home",
+      homeAria: "Marcos Reis - Back to top",
       projects: "Projects",
+      services: "Services",
+      process: "Process",
       about: "About me",
-      contact: "Contact",
       questions: "Questions",
       testimonials: "Testimonials",
       talk: "Let's talk",
@@ -35,10 +37,11 @@ const labels = isEnglish
       openNavigation: "Open navigation",
     }
   : {
-      home: "Início",
+      homeAria: "Marcos Reis - Voltar ao início",
       projects: "Projetos",
+      services: "Serviços",
+      process: "Processo",
       about: "Sobre mim",
-      contact: "Contato",
       questions: "Dúvidas",
       testimonials: "Depoimentos",
       talk: "Vamos conversar",
@@ -49,19 +52,26 @@ const labels = isEnglish
     };
 
 const navigation = [
-  { label: labels.home, href: `${homePath}#inicio` },
-  { label: labels.projects, href: `${homePath}#projetos` },
-  { label: labels.about, href: `${homePath}#sobre` },
-  { label: labels.contact, href: `${homePath}#contato` },
-  { label: labels.questions, href: `${homePath}#credibilidade` },
-  { label: labels.testimonials, href: `${homePath}#depoimentos` },
-]
-  .filter((item) => item.label)
-  .map((item) => ({
-    ...item,
-    href: isHome ? item.href.replace(homePath, "") : item.href,
-  }));
+  { label: labels.projects, href: `${homePath}#projetos`, primary: true },
+  { label: labels.services, href: `${homePath}#servicos`, primary: true },
+  { label: labels.process, href: `${homePath}#processo`, primary: false },
+  { label: labels.about, href: `${homePath}#sobre`, primary: true },
+  {
+    label: labels.questions,
+    href: `${homePath}#credibilidade`,
+    primary: false,
+  },
+  {
+    label: labels.testimonials,
+    href: `${homePath}#depoimentos`,
+    primary: false,
+  },
+].map((item) => ({
+  ...item,
+  href: isHome ? item.href.replace(homePath, "") : item.href,
+}));
 
+const logoHref = isHome ? "#inicio" : homePath;
 const languageUrl = alternateUrl ?? (isEnglish ? "/" : "/en/");
 
 const whatsappNumber = siteSettings.contact.whatsapp?.replace(/\D/g, "");
@@ -73,48 +83,44 @@ const logoLight = siteSettings.branding.logoLight;
 const logoDark = siteSettings.branding.logoDark;
 ---
 
-<header
-  class:list={["sticky top-0 z-50", "border-b border-border bg-background"]}
->
+<header class="sticky top-0 z-50 isolate border-b border-border bg-background dark:bg-(--background,#0a0a0a)">
   <Container className="flex min-h-19 items-center justify-between gap-4">
+    <!-- Logo redirecionando para o início -->
     <a
-      href={homePath}
-      aria-label="Marcos Reis - Home"
-      class:list={["inline-flex shrink-0 items-center gap-2.5"]}
+      href={logoHref}
+      aria-label={labels.homeAria}
+      class="inline-flex shrink-0 items-center gap-2.5"
     >
       {logoLight && logoDark ? (
-        <span class:list={["inline-flex items-center"]}>
+        <span class="inline-flex items-center">
           <img
             src={logoLight}
             alt="Marcos Reis"
-            class:list={["brand-logo-light h-9 w-auto object-contain"]}
+            class="brand-logo-light h-9 w-auto object-contain"
           />
 
           <img
             src={logoDark}
             alt="Marcos Reis"
-            class:list={["brand-logo-dark h-9 w-auto object-contain"]}
+            class="brand-logo-dark h-9 w-auto object-contain"
           />
         </span>
       ) : (
-        <span class:list={["font-bold text-primary-text"]}>
-          marcosvinireiss
-        </span>
+        <span class="font-bold text-primary-text">marcosvinireiss</span>
       )}
     </a>
 
+    <!-- Navegação Desktop / Tablet (reduzida aos principais no tablet) -->
     <nav
       aria-label={labels.navigation}
-      class:list={["hidden items-center gap-8", "md:flex"]}
+      class="hidden items-center gap-6 md:flex xl:gap-8"
     >
       {navigation.map((item) => (
         <a
           href={item.href}
           class:list={[
-            "text-sm font-medium text-muted",
-            "transition-colors duration-180",
-            "hover:text-primary-text",
-            "focus-visible:text-primary-text",
+            "text-sm font-medium whitespace-nowrap text-muted transition-colors duration-180 hover:text-primary-text focus-visible:text-primary-text",
+            item.primary ? "inline-flex" : "hidden xl:inline-flex",
           ]}
         >
           {item.label}
@@ -122,17 +128,13 @@ const logoDark = siteSettings.branding.logoDark;
       ))}
     </nav>
 
-    <div class:list={["flex shrink-0 items-center gap-3"]}>
+    <!-- Ações + Menu Mobile -->
+    <div class="flex shrink-0 items-center gap-3">
       <a
         href={languageUrl}
         aria-label={labels.switchLanguage}
         title={labels.switchLanguage}
-        class:list={[
-          "text-xs font-semibold text-muted",
-          "transition-colors duration-180",
-          "hover:text-primary-text",
-          "focus-visible:text-primary-text",
-        ]}
+        class="text-xs font-semibold text-muted transition-colors duration-180 hover:text-primary-text focus-visible:text-primary-text"
       >
         {isEnglish ? "PT" : "EN"}
       </a>
@@ -143,50 +145,30 @@ const logoDark = siteSettings.branding.logoDark;
         <Button
           href={whatsappUrl}
           external
-          className="hidden min-w-45 px-4! py-3! text-xs sm:inline-flex"
+          className="hidden min-w-44 px-4! py-3! text-xs sm:inline-flex"
         >
-          {labels.talk}
-          <ArrowUpRight className="h-5 w-5" />
+          <span>{labels.talk}</span>
+          <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
         </Button>
       )}
 
-      <details class:list={["group relative", "md:hidden"]}>
+      <details class="group relative md:hidden">
         <summary
           aria-label={labels.openNavigation}
-          class:list={[
-            "grid size-10 cursor-pointer list-none",
-            "place-items-center border border-border",
-            "text-foreground marker:hidden",
-            "[&::-webkit-details-marker]:hidden",
-          ]}
+          class="grid size-10 cursor-pointer list-none place-items-center border border-border bg-(--background,#ffffff) text-foreground marker:hidden dark:bg-(--background,#0a0a0a) [&::-webkit-details-marker]:hidden"
         >
-          <span class:list={["font-mono text-xl", "group-open:hidden"]}>
-            ☰
-          </span>
-
-          <span class:list={["hidden font-mono text-xl", "group-open:inline"]}>
-            ×
-          </span>
+          <Menu className="size-5 group-open:hidden" aria-hidden="true" />
+          <X className="hidden size-5 group-open:block" aria-hidden="true" />
         </summary>
 
         <nav
           aria-label={labels.mobileNavigation}
-          class:list={[
-            "absolute right-0 top-14 flex min-w-56",
-            "flex-col border border-border",
-            "bg-background p-3 shadow-lg",
-          ]}
+          class="absolute right-0 top-13 z-50 flex min-w-58 flex-col border border-border bg-background p-3 shadow-xl dark:bg-(--background,#0a0a0a)"
         >
           {navigation.map((item) => (
             <a
               href={item.href}
-              class:list={[
-                "px-3 py-3 text-sm font-medium",
-                "text-muted transition-colors duration-180",
-                "hover:bg-primary-soft hover:text-primary-text",
-                "focus-visible:bg-primary-soft",
-                "focus-visible:text-primary-text",
-              ]}
+              class="px-3 py-3 text-sm font-medium text-muted transition-colors duration-180 hover:bg-primary-soft hover:text-primary-text focus-visible:bg-primary-soft focus-visible:text-primary-text"
             >
               {item.label}
             </a>
@@ -197,14 +179,10 @@ const logoDark = siteSettings.branding.logoDark;
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class:list={[
-                "mt-2 bg-primary px-3 py-3",
-                "text-sm font-semibold text-on-primary",
-                "transition-colors duration-180",
-                "hover:bg-primary-hover",
-              ]}
+              class="mt-2 inline-flex items-center justify-between bg-primary px-3 py-3 text-sm font-semibold text-on-primary transition-colors duration-180 hover:bg-primary-hover"
             >
-              {labels.talk} ↗
+              <span>{labels.talk}</span>
+              <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
             </a>
           )}
         </nav>
