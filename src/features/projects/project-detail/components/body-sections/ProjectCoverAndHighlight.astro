@@ -34,12 +34,12 @@ const copy = {
 {coverSrc && (
   <div
     class:list={[
-      "relative mx-auto max-w-3xl lg:max-w-4xl",
+      "relative mx-auto w-full max-w-3xl lg:max-w-4xl",
       mobileSrc && "pb-4 sm:pb-8 md:pr-6 lg:pr-8",
     ]}
   >
     {/* Mockup Desktop (Monitor) */}
-    <figure class="m-0 flex flex-col items-center">
+    <figure class="m-0 hidden flex-col items-center md:flex">
       <div class="w-full overflow-hidden rounded-t-lg border border-border-strong bg-surface-elevated p-1.5 sm:p-2">
         <div class="overflow-hidden rounded-sm border border-border bg-surface">
           <img
@@ -65,17 +65,17 @@ const copy = {
       />
     </figure>
 
-    {/* Mockup Mobile (Smartphone sobreposto quando existir) */}
+    {/* Mockup Mobile */}
     {mobileSrc && (
-      <figure class="m-0 mt-5 ml-auto w-[38%] max-w-36 sm:w-[28%] sm:max-w-44 md:absolute md:right-0 md:bottom-0 md:mt-0 md:w-[23%] md:max-w-48">
-        <div class="overflow-hidden rounded-[1.1rem] border-2 border-border-strong bg-surface-elevated p-1.5 shadow-xl sm:rounded-[1.35rem]">
+      <figure class="m-0 mx-auto w-[70%] md:absolute md:right-0 md:bottom-0 md:mx-0 md:w-[28%] md:max-w-56">
+        <div class="overflow-hidden rounded-[1.1rem] border-2 border-border-strong bg-surface-elevated p-2.5 shadow-xl sm:rounded-[1.35rem]">
           <div
             class="mx-auto mb-1 h-1 w-7 rounded-full bg-border-strong"
             aria-hidden="true"
           />
-          <div class="overflow-hidden rounded-[0.8rem] border border-border bg-surface sm:rounded-2xl">
+          <div class="overflow-hidden rounded-[3px] border border-border bg-surface">
             <img
-              class="block aspect-9/19 h-auto w-full object-cover object-top"
+              class="mx-auto block aspect-9/19 h-auto w-full object-contain object-top"
               src={mobileSrc}
               alt={copy.mobileAlt}
               width="390"
