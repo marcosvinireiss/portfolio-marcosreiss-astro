@@ -6,7 +6,7 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "astro dev",
+    "dev": "concurrently -n ASTRO,DECAP -c blue,green \"astro dev\" \"npx decap-server\" ",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
@@ -33,6 +33,7 @@
   },
   "devDependencies": {
     "@types/sanitize-html": "^2.16.2",
+    "concurrently": "^10.1.0",
     "decap-server": "^3.11.6"
   }
 }

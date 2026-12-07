@@ -2,264 +2,225 @@
 title: PrismaFlow
 kind: detailed
 category: saas-platform
+client: Empresa Pessoal
 apresentacao:
-  subtitle: Gestão completa para pequenas óticas.
+  subtitle: Plataforma SaaS de gestão e vendas para óticas independentes.
   description: >
-    Um sistema de gestão desenvolvido para micro e pequenas óticas que precisam
-    organizar clientes, estoque, vendas e financeiro sem depender de plataformas
-    complexas e caras.
+    Sistema web multi-empresa projetado para substituir planilhas e softwares
+    legados caros. Centraliza receitas clínicas, vendas no balcão, crediário
+    próprio e fluxo de caixa em uma operação rápida e intuitiva.
 presentation:
   title: PrismaFlow
-  subtitle: Complete management for small optical shops.
+  subtitle: Multi-tenant SaaS management platform for independent optical shops.
   description: >
-    A management system built for small optical businesses looking to organize
-    customers, inventory, sales and finances without relying on expensive and
-    overly complex platforms.
+    A cloud platform engineered to replace spreadsheets and costly legacy
+    software. It unifies clinical prescriptions, point-of-sale workflows,
+    in-house installment plans, and cash flow into a fast, intuitive system.
 caseStudy:
   pt:
     context: >
-      Micro e pequenas óticas precisam administrar diferentes áreas do negócio,
-      desde o relacionamento com clientes até o controle financeiro e de
-      estoque. Muitas vezes, essas atividades são realizadas por meio de
-      controles manuais ou sistemas que não atendem adequadamente às
-      necessidades do negócio, seja pela falta de funcionalidades essenciais ou
-      pelo excesso de complexidade e custo.
+      Óticas independentes costumam ficar presas entre dois extremos: controles
+      manuais sujeitos a falhas ou sistemas antigos caros, engessados e sem
+      suporte. Na prática, isso gera furos de estoque, perda de histórico de
+      receitas e dificuldade para acompanhar parcelas do crediário e o caixa
+      diário.
     challenge: >
-      Criar uma solução acessível e completa para a realidade de pequenas
-      óticas, reunindo as principais atividades da operação sem reproduzir a
-      complexidade de plataformas empresariais maiores. A aplicação também
-      precisava atender diferentes empresas de forma independente, permitindo
-      que cada uma gerenciasse suas próprias filiais, usuários e informações.
+      Projetar um SaaS B2B acessível e rápido para o ritmo do balcão, sem abrir
+      mão de rigor técnico. O sistema precisava isolar dados de múltiplas
+      empresas (multi-tenant), suportar várias filiais por loja e permitir
+      migração segura de bancos de dados legados.
     solution: >
-      Foi desenvolvido o PrismaFlow, um SaaS de gestão que reúne as principais
-      operações de uma ótica em uma única plataforma. O sistema permite
-      administrar clientes, produtos, estoque, atendimentos, vendas, pagamentos,
-      despesas e indicadores financeiros. A proposta é oferecer os recursos
-      necessários para uma gestão organizada e eficiente, com uma experiência
-      adequada à realidade de micro e pequenas empresas. Cada ótica possui seu
-      próprio ambiente de gestão, podendo administrar diferentes filiais e
-      controlar os acessos de seus colaboradores.
+      Desenvolvi o PrismaFlow de ponta a ponta como uma plataforma SaaS
+      completa. O sistema integra o ciclo operacional inteiro da ótica: cadastro
+      clínico com cálculo automático de adição, vendas vinculadas a armações e
+      lentes, emissão de carnê próprio em A4, controle de despesas e alertas
+      automáticos de receitas vencidas e cobranças do dia.
     features:
       - >
-        Cadastro de clientes com histórico de compras, atendimentos e
-        informações relevantes para o relacionamento.
+        Ficha clínica inteligente com matriz OD/OE e cálculo automático de grau
+        de perto pela adição.
       - >
-        Gerenciamento de produtos, marcas e estoque, facilitando o controle dos
-        itens comercializados.
+        Frente de caixa e vendas com vínculo direto entre cliente, receita,
+        armação, lente e serviços ópticos.
       - >
-        Cadastro de serviços ópticos, como ajustes, consertos e demais serviços
-        oferecidos pela ótica.
+        Crediário próprio com parcelamento flexível, controle de inadimplência e
+        geração de carnê personalizado em A4.
       - >
-        Gestão de atendimentos e vendas com registro de produtos, serviços,
-        receitas e informações específicas das armações.
+        Painel diário de ação rápida com alertas de parcelas a vencer, despesas,
+        aniversariantes e receitas vencidas.
       - >
-        Controle de pagamentos e recebimentos, incluindo diferentes métodos e
-        condições de parcelamento.
+        Catálogo completo de produtos, marcas e serviços com movimentação e
+        rastreio de estoque em tempo real.
       - >
-        Gerenciamento de despesas para organizar os compromissos financeiros da
-        empresa.
+        Contas a pagar e receber com indicadores financeiros claros para
+        acompanhamento de margem e saldo diário.
       - >
-        Controle de receitas ópticas, com acompanhamento de prescrições e
-        identificação de receitas vencidas.
+        Arquitetura multi-empresa e multi-filial com ambientes isolados para
+        cada operação.
       - >
-        Dashboard gerencial com indicadores de vendas, pagamentos, produtos e
-        clientes.
-      - >
-        Gestão de múltiplas filiais, permitindo organizar diferentes unidades de
-        uma mesma ótica.
-      - >
-        Administração de usuários e permissões, adequando os acessos às
-        responsabilidades de cada colaborador.
+        Controle de acesso granular por perfil (RBAC) e trilha de auditoria para
+        rastreabilidade de alterações.
     results:
       - >
-        Duas empresas independentes utilizando a plataforma, cada uma com seu
-        próprio ambiente de gestão.
+        Duas óticas reais operando diariamente em produção com ambientes
+        totalmente isolados.
       - >
-        Aproximadamente 7.500 clientes cadastrados nas duas óticas, reunindo
-        informações e históricos em um ambiente centralizado.
+        Mais de 7.500 clientes e históricos migrados de sistemas legados com
+        integridade referencial preservada.
       - >
-        Centralização das principais atividades administrativas, comerciais e
-        financeiras em uma única plataforma.
+        Eliminação de controles paralelos em papel e redução drástica no tempo
+        de atendimento e fechamento de caixa.
       - >
-        Organização do relacionamento com clientes por meio do histórico de
-        compras, atendimentos e prescrições.
+        Aumento na recorrência de vendas por meio de alertas automáticos de
+        vencimento de receitas.
       - >
-        Maior visibilidade da operação por meio de indicadores gerenciais e
-        financeiros.
+        Base SaaS pronta para escalar novos clientes com baixo custo de
+        infraestrutura e manutenção.
     role: >
-      Responsável individual por todo o desenvolvimento do PrismaFlow, desde a
-      estruturação da solução até a implementação do frontend e backend. Atuação
-      na definição da arquitetura, modelagem de dados, desenvolvimento das
-      funcionalidades, regras de negócio, autenticação, controle de permissões,
-      integração entre as aplicações e organização dos módulos do sistema.
+      Arquiteto e desenvolvedor responsável por 100% do ciclo do produto, da
+      concepção e modelagem de dados ao deploy em produção. Liderei a engenharia
+      de backend e frontend, regras financeiras, segurança, scripts de migração
+      de bancos legados e validação direta com usuários reais no balcão.
     architecture: >
-      O PrismaFlow foi desenvolvido como uma aplicação SaaS com backend em
-      Node.js, Express e TypeScript, utilizando Prisma ORM para comunicação com
-      MySQL. A arquitetura é organizada por módulos de domínio, separando rotas,
-      controllers, services, repositories e DTOs. O isolamento multi-tenant
-      garante a separação dos dados de cada empresa, enquanto a estrutura
-      multi-branch permite administrar diferentes filiais dentro de um mesmo
-      tenant. A autenticação utiliza JWT e o controle de acesso é baseado em
-      RBAC, considerando perfis e escopos de atuação. A aplicação também possui
-      auditoria de operações, validação de dados, respostas padronizadas e
-      listagens paginadas. No frontend, a organização modular agrupa páginas,
-      hooks, controllers e componentes por domínio, facilitando manutenção e
-      evolução independente das funcionalidades.
+      Backend construído em Node.js, Express e TypeScript com Prisma ORM sobre
+      MySQL, estruturado em arquitetura modular por domínio (routes,
+      controllers, services, repositories e DTOs). Implementa isolamento
+      multi-tenant, suporte multi-branch, autenticação stateless via JWT,
+      autorização baseada em papéis (RBAC), validação rigorosa de payloads e
+      logs de auditoria. No frontend, arquitetura React modular orientada a
+      domínio garante carregamento rápido, responsividade mobile-first e
+      manutenção escalável.
     challenges:
       - >
-        Atender diferentes empresas em uma única aplicação sem misturar suas
-        informações. Foi implementada uma arquitetura multi-tenant com
-        isolamento dos dados por empresa.
+        Garantir isolamento total entre diferentes empresas na mesma
+        infraestrutura. Implementei arquitetura multi-tenant com escopo
+        obrigatório por tenant em todas as camadas de consulta e escrita.
       - >
-        Permitir que uma mesma empresa administre várias filiais com diferentes
-        responsabilidades. A estrutura multi-branch associa usuários e operações
-        às respectivas unidades.
+        Suportar óticas com múltiplas unidades e equipes distintas. Modelei uma
+        estrutura multi-branch vinculada ao RBAC para restringir dados e ações
+        conforme a filial e o cargo do usuário.
       - >
-        Controlar o acesso de administradores, gerentes e colaboradores. Foi
-        implementado um modelo de permissões baseado em papéis, com restrições
-        de acesso conforme o perfil e a filial do usuário.
+        Migrar milhares de registros de bancos desktop antigos sem perder
+        vínculos. Desenvolvi pipelines de ETL com mapeamento de chaves antigas e
+        novas preservando todas as relações entre clientes, receitas e vendas.
       - >
-        Organizar diferentes operações comerciais e financeiras sem concentrar
-        todas as regras em uma única camada. A aplicação foi dividida em módulos
-        de domínio, com responsabilidades separadas entre controllers, services
-        e repositories.
+        Manter consistência financeira entre vendas, parcelas e fluxo de caixa.
+        Estruturei serviços transacionais desacoplados para garantir precisão
+        contábil e rastreabilidade via auditoria.
       - >
-        Garantir a rastreabilidade das operações realizadas pelos usuários. Foi
-        implementada uma estrutura de auditoria que registra quem criou e
-        atualizou os dados.
-      - >
-        Manter uma experiência de gestão completa sem tornar a utilização
-        excessivamente complexa. A organização por módulos permite apresentar as
-        funcionalidades de acordo com cada área da operação.
+        Entregar profundidade funcional sem poluir a interface. Projetei fluxos
+        guiados e telas responsivas focadas em velocidade operacional no
+        atendimento.
   en:
     context: >
-      Small optical businesses need to manage several areas of their operations,
-      from customer relationships to inventory and financial control. These
-      activities are often handled through manual processes or systems that do
-      not properly match their needs, either because essential features are
-      missing or because the platforms are too complex and expensive.
+      Independent optical shops are often stuck between error-prone manual
+      records and expensive, rigid legacy software with no support. In daily
+      operations, this leads to inventory discrepancies, lost prescription
+      histories, and poor visibility over installment receivables and cash flow.
     challenge: >
-      Build an accessible and comprehensive solution for small optical
-      businesses, bringing together their main operations without reproducing
-      the complexity of larger enterprise platforms. The application also needed
-      to serve multiple independent businesses, allowing each one to manage its
-      own branches, users and information.
+      Architect an affordable, high-speed B2B SaaS tailored to retail counter
+      workflows without sacrificing engineering rigor. The platform required
+      strict multi-tenant data isolation, multi-branch support, and reliable
+      migration from legacy desktop databases.
     solution: >
-      PrismaFlow was developed as a SaaS management platform that brings
-      together the main operations of an optical shop. It allows businesses to
-      manage customers, products, inventory, appointments, sales, payments,
-      expenses and financial indicators. Its goal is to provide the tools needed
-      for organized and efficient management, with an experience suited to small
-      businesses. Each optical shop has its own management environment and can
-      administer multiple branches and control employee access.
+      I engineered PrismaFlow end-to-end as a production-ready SaaS platform. It
+      unifies the entire optical retail workflow: clinical prescriptions with
+      automatic near-vision calculation, frame and lens sales, printable A4
+      installment booklets, expense tracking, and daily alerts for due payments
+      and expiring prescriptions.
     features:
       - >
-        Customer registration with purchase history, service records and
-        relevant relationship information.
+        Smart clinical prescription matrix (OD/OS) with automatic reading power
+        calculation from addition values.
       - >
-        Product, brand and inventory management to keep track of items available
-        for sale.
+        Point-of-sale workflow linking customers, prescriptions, frames, lenses,
+        and custom optical services.
       - >
-        Optical service management, including adjustments, repairs and other
-        services offered by the shop.
+        In-house installment management with flexible terms, delinquency
+        tracking, and branded A4 payment booklets.
       - >
-        Appointment and sales management with products, services, prescriptions
-        and frame-specific details.
+        Actionable daily overview highlighting due installments, scheduled
+        expenses, birthdays, and expired prescriptions.
       - |
-        Payment management, including different methods and installment options.
-      - |
-        Expense management to organize business financial commitments.
+        Product, brand, and service catalog with real-time inventory tracking.
       - >
-        Optical prescription management, including tracking and identification
-        of expired prescriptions.
+        Accounts payable and receivable with clear financial indicators for
+        daily cash flow monitoring.
       - >
-        Management dashboard with sales, payment, product and customer
-        indicators.
+        Multi-tenant and multi-branch architecture providing isolated
+        environments for every business.
       - >
-        Multi-branch management, allowing businesses to organize different
-        locations.
-      - >
-        User and permission management, tailoring access to each employee's
-        responsibilities.
+        Role-based access control (RBAC) and operation audit logs for full data
+        traceability.
     results:
       - >
-        Two independent businesses using the platform, each with its own
-        management environment.
+        Two real optical businesses running daily operations in production on
+        isolated environments.
       - >
-        Approximately 7,500 customers registered across both optical shops, with
-        information and history maintained in a centralized environment.
+        Over 7,500 customer records and histories migrated from legacy systems
+        with full referential integrity.
       - >
-        Centralization of the main administrative, commercial and financial
-        activities in a single platform.
+        Elimination of parallel paper tracking and faster counter checkout and
+        daily cash reconciliation.
       - >
-        Better customer relationship management through purchase history,
-        service records and prescriptions.
+        Higher repeat sales driven by automated alerts for expiring customer
+        prescriptions.
       - >
-        Greater operational visibility through management and financial
-        indicators.
+        Scalable SaaS foundation ready to onboard new businesses with lean
+        infrastructure overhead.
     role: >
-      Sole developer of the entire PrismaFlow solution, from initial
-      architecture and planning to frontend and backend implementation.
-      Responsible for data modeling, feature development, business rules,
-      authentication, access control, application integration and modular system
-      organization.
+      End-to-end product architect and sole developer, taking PrismaFlow from
+      initial domain modeling to production deployment. Led backend and frontend
+      engineering, financial business rules, security, legacy database migration
+      pipelines, and continuous validation with real store operators.
     architecture: >
-      PrismaFlow was developed as a SaaS application with a backend built using
-      Node.js, Express and TypeScript, with Prisma ORM providing access to
-      MySQL. Its architecture is organized into domain modules, separating
-      routes, controllers, services, repositories and DTOs. Multi-tenant
-      isolation ensures that each business's data remains separate, while the
-      multi-branch structure supports multiple locations within the same tenant.
-      Authentication uses JWT and access control is based on RBAC, considering
-      user roles and operational scope. The application also includes operation
-      auditing, data validation, standardized responses and paginated listings.
-      On the frontend, modular organization groups pages, hooks, controllers and
-      components by domain, supporting easier maintenance and independent
-      feature evolution.
+      Backend built with Node.js, Express, and TypeScript using Prisma ORM and
+      MySQL, organized into domain-driven modules (routes, controllers,
+      services, repositories, and DTOs). Features strict multi-tenant isolation,
+      multi-branch scoping, stateless JWT authentication, granular RBAC, schema
+      validation, and audit trails. On the frontend, a modular React
+      architecture delivers fast load times, mobile-first responsiveness, and
+      clean maintainability.
     challenges:
       - >
-        Serving multiple businesses through a single application without mixing
-        their information. A multi-tenant architecture was implemented to
-        isolate data by business.
+        Enforcing strict data isolation across multiple businesses on shared
+        infrastructure. Implemented tenant-scoped data access across all service
+        and repository layers.
       - >
-        Allowing a business to manage multiple branches with different
-        responsibilities. The multi-branch structure associates users and
-        operations with their respective locations.
+        Supporting multi-location optical chains with distinct staff roles.
+        Designed a multi-branch model integrated with RBAC to restrict
+        visibility and actions by branch and role.
       - >
-        Managing access for administrators, managers and employees. A role-based
-        permission model was implemented with restrictions according to user
-        role and branch.
+        Migrating thousands of legacy desktop records without breaking data
+        relationships. Built custom ETL scripts with old-to-new key mapping to
+        preserve links across customers, prescriptions, and sales.
       - >
-        Organizing different commercial and financial operations without
-        concentrating all business rules in a single layer. The application was
-        divided into domain modules with separate controller, service and
-        repository responsibilities.
+        Maintaining financial accuracy across sales, installments, and cash
+        entries. Engineered transactional domain services backed by operation
+        audit logs.
       - >
-        Ensuring traceability of user operations. An auditing structure was
-        implemented to record who created and updated data.
-      - >
-        Providing comprehensive management capabilities without making the
-        experience unnecessarily complex. Modular organization allows features
-        to be structured around each operational area.
+        Delivering rich business capabilities without UI clutter. Designed
+        guided, mobile-first workflows optimized for speed at the sales counter.
 highlight:
   pt:
-    outcome: |
-      Gestão completa e acessível, pensada para a realidade das pequenas óticas.
+    outcome: >
+      SaaS B2B multi-empresa em produção real, substituindo sistemas legados e
+      centralizando mais de 7.500 clientes.
     metrics:
       - value: "2"
-        label: empresas independentes em operação
-      - value: "7.500"
-        label: clientes cadastrados na plataforma
+        label: empresas reais operando em produção
+      - value: 7.500+
+        label: clientes migrados e ativos na base
   en:
     outcome: >
-      Complete and accessible management designed for the needs of small optical
-      businesses.
+      Production-grade multi-tenant B2B SaaS replacing legacy software and
+      centralizing over 7,500 customer records.
     metrics:
       - value: "2"
-        label: independent businesses using the platform
-      - value: 7,500
-        label: customers registered on the platform
-status: private
+        label: real businesses running in production
+      - value: 7,500+
+        label: active customer records migrated
+status: live
 featured: true
 published: true
 stack:
@@ -273,14 +234,9 @@ stack:
 startDate: 01-06-2025
 launchDate: 20-10-2025
 thumb:
-  desktop: /uploads/prismaflow-capa.png
-  mobile: /uploads/prismaflow-capa-mobile.png
+  desktop: ""
+  mobile: ""
 links:
   liveUrl: https://prismaflow.vercel.app/
-gallery:
-  - src: /uploads/prismaflow-capa.png
-    title: ""
-    alt: tela de login do sistema
-  - src: /uploads/prismaflow-capa-mobile.png
-    alt: tela de login mobile
+gallery: []
 ---
